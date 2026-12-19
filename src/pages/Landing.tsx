@@ -11,7 +11,7 @@ import { cardRise, listParent, wordReveal } from '../motion/variants';
 import { spring } from '../motion/motion';
 import { useStore } from '../features/store';
 
-const topics = ['Python', 'JavaScript', 'Swift', 'SQL', 'HTML and CSS', 'Rust', 'C#', 'Your own topic'];
+const topics = ['Swift', 'print', 'let and var', 'Bug fixing', 'String interpolation', 'Mini projects'];
 const sample = 'print("hello, you")';
 
 function HeroCode() {
@@ -97,8 +97,8 @@ export default function Landing() {
       </div></div></section>
 
     <section className="section"><div className="container" style={{ textAlign: 'center' }}>
-      <h2 className="display-l" style={{ marginBottom: 32 }}>Any language, any level.</h2>
-      <div className="marquee" aria-label="Topics you can learn"><div className="marquee-track">{[...topics, ...topics].map((t, i) => <span className="chip" key={i} style={{ height: 44, padding: '0 20px', fontSize: 16 }} aria-hidden={i >= topics.length}><Asset name={`topic-${t === 'HTML and CSS' ? 'html-css' : t === 'Your own topic' ? 'custom' : t === 'C#' ? 'csharp' : t.toLowerCase()}`} size={20} />{t}</span>)}</div></div>
+      <h2 className="display-l" style={{ marginBottom: 32 }}>Learn Swift, one step at a time.</h2>
+      <div className="marquee" aria-label="Topics you can learn"><div className="marquee-track">{[...topics, ...topics].map((t, i) => <span className="chip" key={i} style={{ height: 44, padding: '0 20px', fontSize: 16 }} aria-hidden={i >= topics.length}><Asset name="topic-swift" size={20} />{t}</span>)}</div></div>
     </div></section>
 
     <section className="section"><div className="container grid grid-2" style={{ alignItems: 'center', gap: 48 }}>
@@ -121,7 +121,7 @@ export default function Landing() {
 
     <footer className="footer"><div className="container"><div className="footgrid">
       <div><Lockup height={22} /><p className="muted body-s" style={{ marginTop: 12 }}>Learn to code, by you.</p></div>
-      {[['Product', ['Learn', 'Quests', 'Super']], ['Learn', ['Python', 'JavaScript', 'SQL']], ['Company', ['About', 'Contact']], ['Legal', ['Privacy Policy', 'Terms of Use', 'Accessibility statement']]].map(([h, ls]) => <div key={h as string}><b className="caption">{h as string}</b>{(ls as string[]).map(l => <a key={l} href="#" onClick={e => e.preventDefault()} className="body-s">{l}</a>)}</div>)}</div>
+      {[['Product', ['Learn', 'Quests', 'Super']], ['Learn', ['Swift basics']], ['Company', ['About', 'Contact']], ['Legal', ['Privacy Policy', 'Terms of Use', 'Accessibility statement']]].map(([h, ls]) => <div key={h as string}><b className="caption">{h as string}</b>{(ls as string[]).map(l => <a key={l} href="#" onClick={e => e.preventDefault()} className="body-s">{l}</a>)}</div>)}</div>
       <div className="row" style={{ justifyContent: 'space-between', marginTop: 32, flexWrap: 'wrap' }}><span className="body-s muted">© {new Date().getFullYear()} ByMe</span>
         <div className="row"><motion.a whileHover={{ scale: 1.1 }} href="#" aria-label="GitHub" className="btn-icon" onClick={e => e.preventDefault()}><Icon name="github" /></motion.a>
           <label className="body-s muted">Language <select defaultValue="en" style={{ marginLeft: 6, height: 32, borderRadius: 8, border: '1px solid var(--bm-ink-200)', background: 'var(--bm-surface)', color: 'var(--bm-ink-900)' }}><option value="en">English</option></select></label></div></div></div></footer>

@@ -1,33 +1,33 @@
 {
-  "topic": "SQL",
+  "topic": "Swift",
   "units": [
     {
-      "id": "sql-1",
-      "title": "SQL basics",
-      "theme": 1,
+      "id": "swift-1",
+      "title": "Swift basics",
+      "theme": 2,
       "nodes": [
         {
-          "id": "sql-1-1",
-          "title": "SELECT your first rows",
+          "id": "swift-1-1",
+          "title": "Say hello with print",
           "type": "lesson"
         },
         {
-          "id": "sql-1-2",
-          "title": "Filter with WHERE",
+          "id": "swift-1-2",
+          "title": "let and var",
           "type": "lesson"
         },
         {
-          "id": "sql-1-3",
+          "id": "swift-1-3",
           "title": "Find the bug",
           "type": "bug"
         },
         {
-          "id": "sql-1-4",
-          "title": "Top customers project",
+          "id": "swift-1-4",
+          "title": "Greeting project",
           "type": "project"
         },
         {
-          "id": "sql-1-5",
+          "id": "swift-1-5",
           "title": "Boss: basics check",
           "type": "boss"
         }

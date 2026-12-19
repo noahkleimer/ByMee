@@ -1,0 +1,45 @@
+{
+  "id": "swift-1-3",
+  "title": "Find the bug",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Reading compiler errors",
+      "body": "Swift checks your code before it runs and points at the line with the problem. Read each line like the compiler would."
+    },
+    {
+      "type": "bug",
+      "prompt": "One line has a bug. Tap it.",
+      "lines": [
+        "let name = \"Sam\"",
+        "print(\"Hi, \\(name\"",
+        "print(\"Bye\")"
+      ],
+      "bug": 1,
+      "explain": "The closing bracket of print is missing."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let x = 1",
+        "x = 2",
+        "print(x)"
+      ],
+      "bug": 1,
+      "explain": "x is a let constant, so it cannot be changed. Use var."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "var word = \"cat\"",
+        "Print(word)",
+        "print(\"ok\")"
+      ],
+      "bug": 1,
+      "explain": "Swift is case sensitive. The function is print, not Print."
+    }
+  ]
+}

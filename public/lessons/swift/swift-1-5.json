@@ -1,12 +1,12 @@
 {
-  "id": "python-1-5",
+  "id": "swift-1-5",
   "title": "Boss: basics check",
   "type": "boss",
   "steps": [
     {
       "type": "concept",
       "title": "Boss round",
-      "body": "Five quick questions using everything so far."
+      "body": "Five questions on print, let, var and interpolation."
     },
     {
       "type": "choice",
@@ -23,7 +23,7 @@
     {
       "type": "predict",
       "prompt": "What does this print?",
-      "code": "n = 3\nprint(n * 2)",
+      "code": "let n = 3\nprint(n * 2)",
       "options": [
         "32",
         "n * 2",
@@ -35,25 +35,25 @@
     },
     {
       "type": "choice",
-      "prompt": "What is wrong with print(\"Hi)?",
+      "prompt": "Which syntax puts the value of name inside text?",
       "options": [
-        "print is spelled wrong",
-        "Nothing",
-        "The closing quote is missing",
-        "Brackets are not allowed"
+        "\"Hi \\(name)\"",
+        "\"Hi {name}\"",
+        "\"Hi $name\"",
+        "\"Hi %name\""
       ],
-      "answer": 2,
-      "explain": "Every opening quote needs a closing one."
+      "answer": 0,
+      "explain": "Swift uses backslash and brackets: \\(name)."
     },
     {
       "type": "reorder",
       "prompt": "Order the lines so the program prints 10.",
       "lines": [
-        "a = 4",
-        "b = 6",
+        "let a = 4",
+        "let b = 6",
         "print(a + b)"
       ],
-      "explain": "Define both variables first, then add."
+      "explain": "Define both constants first, then add."
     }
   ]
 }

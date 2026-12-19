@@ -15,7 +15,7 @@ Routes: `/` landing, `/auth`, `/onboarding`, `/learn`, `/lesson/:id`, `/results`
 `netlify.toml` is included: build `npm run build`, publish `dist`, SPA redirect to `index.html`. Connect the repo in Netlify (or drag `dist/`) and set your site name/URL there.
 
 ## What is real and what is a stub
-- **Lessons are static files, one per lesson**, in `public/lessons/<topic>/<id>.json` plus `index.json` per topic (path). Netlify serves them; there is no server. Included: Python, JavaScript, SQL (5 lessons each). Edit or add them in `content/build-lessons.mjs`, then `node content/build-lessons.mjs`. Other topics fall back to an offline stub that builds generic practice steps. Set `VITE_GENERATOR_URL` to use your own generation service instead (`POST /path`, `POST /node`). Step shapes: `src/features/generator/types.ts`; every step passes `validator.ts`.
+- **Lessons are static files, one per lesson**, in `public/lessons/<topic>/<id>.json` plus `index.json` per topic (path). Netlify serves them; there is no server. Included: Swift (5 lessons). Edit or add them in `content/build-lessons.mjs`, then `node content/build-lessons.mjs`. Set `VITE_GENERATOR_URL` to use your own generation service instead (`POST /path`, `POST /node`). Step shapes: `src/features/generator/types.ts`; every step passes `validator.ts`.
 - **Auth** is local-only (Google/GitHub/email buttons are demo sign-ins). **Super** is a demo toggle; no Stripe. **Code sandbox** is not connected: write/project steps are checked by rules (regex) from the generator.
 - Progress persists in `localStorage` (`byme-v1`). Energy is computed from a stored timestamp (no background timer).
 

@@ -20,12 +20,12 @@ const Q: { key: keyof LearnerProfile; title: string; hint: string; options: stri
   { key: 'style', title: 'How do you learn best?', hint: 'We mix step types to match.', options: ['Reading, then trying', 'Trying first', 'Fixing broken code', 'Building small projects'] },
   { key: 'target', title: 'What is your target date?', hint: 'No pressure. This sets the pace.', options: ['In a month', 'In 3 months', 'In 6 months', 'No date'] },
 ];
-const suggestions = ['Python', 'JavaScript', 'Swift', 'SQL', 'HTML and CSS', 'Rust', 'C#', 'Web basics', 'Data analysis', 'Game logic'];
+const suggestions = ['Swift'];
 
 export default function Onboarding() {
   const user = useStore(s => s.user), setPath = useStore(s => s.setPath), nav = useNavigate(); const reduce = useReduce();
   const [step, setStep] = useState(0); const [dir, setDir] = useState(1); const [ans, setAns] = useState<Partial<LearnerProfile>>({});
-  const [topic, setTopic] = useState(''); const [phase, setPhase] = useState<'ask' | 'build' | 'done' | 'fail'>('ask'); const [built, setBuilt] = useState(0); const unitsRef = useRef<any[]>([]);
+  const [topic, setTopic] = useState('Swift'); const [phase, setPhase] = useState<'ask' | 'build' | 'done' | 'fail'>('ask'); const [built, setBuilt] = useState(0); const unitsRef = useRef<any[]>([]);
   const filtered = useMemo(() => suggestions.filter(s => s.toLowerCase().includes(topic.toLowerCase())), [topic]);
   if (!user) return <Navigate to="/auth" replace />;
   const total = Q.length; const isTopic = step === total; const q = Q[step];
@@ -48,7 +48,7 @@ export default function Onboarding() {
             <div><h1 className="h2">{q.title}</h1><p className="muted" style={{ marginTop: 4 }}>{q.hint}</p></div>
             <div className="grid grid-2" style={{ gap: 12 }}>{q.options.map((o, i) => <motion.button key={o} className={'answer' + (ans[q.key] === o ? ' selected' : '')} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .05 * i }} whileTap={{ scale: .98 }} onClick={() => setAns(a => ({ ...a, [q.key]: o }))} aria-pressed={ans[q.key] === o}><span className="letter">{String.fromCharCode(65 + i)}</span>{o}</motion.button>)}</div>
           </> : <>
-            <div><h1 className="h2">What do you want to learn?</h1><p className="muted" style={{ marginTop: 4 }}>Type anything. We decide how to teach it.</p></div>
+            <div><h1 className="h2">What do you want to learn?</h1><p className="muted" style={{ marginTop: 4 }}>ByMe teaches Swift.</p></div>
             <div className="field"><input id="topic" value={topic} onChange={e => setTopic(e.target.value)} placeholder=" " autoComplete="off" /><label htmlFor="topic">Topic</label></div>
             <motion.div layout className="row" style={{ flexWrap: 'wrap', gap: 8 }}><AnimatePresence>{filtered.map(s => <motion.button layout key={s} className={'chip' + (topic === s ? ' selected' : '')} initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .9 }} transition={{ duration: .2 }} onClick={() => setTopic(s)} aria-pressed={topic === s}>{topic === s && <Icon name="check" size={14} stroke={3} />}{s}</motion.button>)}</AnimatePresence></motion.div>
           </>}
