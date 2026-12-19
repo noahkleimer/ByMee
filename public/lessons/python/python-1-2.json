@@ -1,0 +1,59 @@
+{
+  "id": "python-1-2",
+  "title": "Store values in variables",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "A variable is a name for a value",
+      "body": "You make a variable with =. Later you can use the name instead of the value.",
+      "code": "age = 30\nprint(age)",
+      "lang": "python"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which line makes a variable called score with the value 10?",
+      "options": [
+        "10 = score",
+        "score == 10",
+        "set score 10",
+        "score = 10"
+      ],
+      "answer": 3,
+      "explain": "The name goes on the left of a single =."
+    },
+    {
+      "type": "reorder",
+      "prompt": "Put these lines in an order that works.",
+      "lines": [
+        "name = \"Ada\"",
+        "greeting = \"Hi \" + name",
+        "print(greeting)"
+      ],
+      "explain": "A variable must exist before you use it."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "x = 4\nx = x + 1\nprint(x)",
+      "options": [
+        "5",
+        "4",
+        "41",
+        "x"
+      ],
+      "answer": 0,
+      "explain": "x is changed to 5 before it is printed."
+    },
+    {
+      "type": "write",
+      "prompt": "Create a variable called age with a number, then print it.",
+      "starter": "age = \n",
+      "accept": [
+        "age\\s*=\\s*\\d+",
+        "print\\s*\\(\\s*age\\s*\\)"
+      ],
+      "explain": "Make age equal to a number, then print(age)."
+    }
+  ]
+}

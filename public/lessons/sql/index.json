@@ -1,0 +1,37 @@
+{
+  "topic": "SQL",
+  "units": [
+    {
+      "id": "sql-1",
+      "title": "SQL basics",
+      "theme": 1,
+      "nodes": [
+        {
+          "id": "sql-1-1",
+          "title": "SELECT your first rows",
+          "type": "lesson"
+        },
+        {
+          "id": "sql-1-2",
+          "title": "Filter with WHERE",
+          "type": "lesson"
+        },
+        {
+          "id": "sql-1-3",
+          "title": "Find the bug",
+          "type": "bug"
+        },
+        {
+          "id": "sql-1-4",
+          "title": "Top customers project",
+          "type": "project"
+        },
+        {
+          "id": "sql-1-5",
+          "title": "Boss: basics check",
+          "type": "boss"
+        }
+      ]
+    }
+  ]
+}

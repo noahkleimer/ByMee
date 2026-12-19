@@ -1,5 +1,5 @@
 import type { GeneratorProvider } from './types';
-import { stubProvider } from './stub';
+import { staticProvider } from './static';
 /** Calls your own generation service. Expected endpoints are documented in README.md. */
 const url = import.meta.env.VITE_GENERATOR_URL as string | undefined;
 const remote: GeneratorProvider = {
@@ -13,4 +13,4 @@ const remote: GeneratorProvider = {
     if (!r.ok) throw new Error('generation failed'); return r.json();
   },
 };
-export const provider: GeneratorProvider = url ? remote : stubProvider;
+export const provider: GeneratorProvider = url ? remote : staticProvider;

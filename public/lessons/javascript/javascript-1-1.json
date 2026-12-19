@@ -1,0 +1,61 @@
+{
+  "id": "javascript-1-1",
+  "title": "Log to the console",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "console.log shows output",
+      "body": "console.log writes a value to the browser console. It is the first tool you will use to see what your code does.",
+      "code": "console.log(\"Hello\")",
+      "lang": "javascript"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which line writes Hi to the console?",
+      "options": [
+        "console.log(\"Hi\")",
+        "print(\"Hi\")",
+        "console(\"Hi\")",
+        "log.console(\"Hi\")"
+      ],
+      "answer": 0,
+      "explain": "In JavaScript the function is console.log."
+    },
+    {
+      "type": "fill",
+      "prompt": "Complete the line.",
+      "before": "console.",
+      "after": "(\"Hello\");",
+      "tokens": [
+        "log",
+        "print",
+        "say"
+      ],
+      "answer": "log",
+      "explain": "The method that writes to the console is log."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this log?",
+      "code": "console.log(4 * 2);",
+      "options": [
+        "42",
+        "4 * 2",
+        "undefined",
+        "8"
+      ],
+      "answer": 3,
+      "explain": "Without quotes it is a calculation."
+    },
+    {
+      "type": "write",
+      "prompt": "Write a line that logs your name.",
+      "starter": "// your line\n",
+      "accept": [
+        "console\\.log\\s*\\(\\s*[\"'`][^\"'`]+[\"'`]\\s*\\)"
+      ],
+      "explain": "Call console.log with some quoted text."
+    }
+  ]
+}

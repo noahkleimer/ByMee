@@ -1,0 +1,37 @@
+{
+  "topic": "Python",
+  "units": [
+    {
+      "id": "python-1",
+      "title": "Python basics",
+      "theme": 0,
+      "nodes": [
+        {
+          "id": "python-1-1",
+          "title": "Say hello with print",
+          "type": "lesson"
+        },
+        {
+          "id": "python-1-2",
+          "title": "Store values in variables",
+          "type": "lesson"
+        },
+        {
+          "id": "python-1-3",
+          "title": "Find the bug",
+          "type": "bug"
+        },
+        {
+          "id": "python-1-4",
+          "title": "Greeter project",
+          "type": "project"
+        },
+        {
+          "id": "python-1-5",
+          "title": "Boss: basics check",
+          "type": "boss"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "sql-1-3",
+  "title": "Find the bug",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "SQL errors",
+      "body": "Typos in keywords and missing pieces cause most SQL errors."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the buggy line.",
+      "lines": [
+        "SELECT name",
+        "FORM users",
+        "WHERE age > 18;"
+      ],
+      "bug": 1,
+      "explain": "FORM is a typo for FROM."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the buggy line.",
+      "lines": [
+        "SELECT *",
+        "FROM users",
+        "WHERE name == 'Ada';"
+      ],
+      "bug": 2,
+      "explain": "SQL compares with a single =."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the buggy line.",
+      "lines": [
+        "SELECT id,",
+        "FROM users;",
+        "LIMIT 3"
+      ],
+      "bug": 0,
+      "explain": "A trailing comma after id expects another column."
+    }
+  ]
+}

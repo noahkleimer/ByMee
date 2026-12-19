@@ -1,0 +1,61 @@
+{
+  "id": "python-1-1",
+  "title": "Say hello with print",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "print shows text",
+      "body": "The print function writes whatever you give it to the screen. Text goes inside quotes.",
+      "code": "print(\"Hello, world\")",
+      "lang": "python"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which line prints the word Hi?",
+      "options": [
+        "show(\"Hi\")",
+        "print Hi",
+        "print(\"Hi\")",
+        "echo(\"Hi\")"
+      ],
+      "answer": 2,
+      "explain": "print needs parentheses, and text needs quotes."
+    },
+    {
+      "type": "fill",
+      "prompt": "Complete the line so it prints Hello.",
+      "before": "print(",
+      "after": ")",
+      "tokens": [
+        "\"Hello\"",
+        "Hello",
+        "\"Hello"
+      ],
+      "answer": "\"Hello\"",
+      "explain": "Text must be wrapped in matching quotes."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "print(2 + 3)",
+      "options": [
+        "5",
+        "23",
+        "2 + 3",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explain": "Without quotes, 2 + 3 is maths, so Python prints 5."
+    },
+    {
+      "type": "write",
+      "prompt": "Write one line that prints your name.",
+      "starter": "# your line here\n",
+      "accept": [
+        "print\\s*\\(\\s*[\"'][^\"']+[\"']\\s*\\)"
+      ],
+      "explain": "Use print with a quoted piece of text."
+    }
+  ]
+}

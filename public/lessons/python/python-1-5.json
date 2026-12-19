@@ -1,0 +1,59 @@
+{
+  "id": "python-1-5",
+  "title": "Boss: basics check",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Boss round",
+      "body": "Five quick questions using everything so far."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does print(\"a\" + \"b\") show?",
+      "options": [
+        "ab",
+        "a b",
+        "a+b",
+        "Error"
+      ],
+      "answer": 0,
+      "explain": "Adding two strings joins them."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "n = 3\nprint(n * 2)",
+      "options": [
+        "32",
+        "n * 2",
+        "6",
+        "5"
+      ],
+      "answer": 2,
+      "explain": "3 times 2 is 6."
+    },
+    {
+      "type": "choice",
+      "prompt": "What is wrong with print(\"Hi)?",
+      "options": [
+        "print is spelled wrong",
+        "Nothing",
+        "The closing quote is missing",
+        "Brackets are not allowed"
+      ],
+      "answer": 2,
+      "explain": "Every opening quote needs a closing one."
+    },
+    {
+      "type": "reorder",
+      "prompt": "Order the lines so the program prints 10.",
+      "lines": [
+        "a = 4",
+        "b = 6",
+        "print(a + b)"
+      ],
+      "explain": "Define both variables first, then add."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "javascript-1-2",
+  "title": "let and const",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Two ways to name a value",
+      "body": "Use const for values that will not change and let for values that will.",
+      "code": "const name = \"Ada\";\nlet score = 0;\nscore = score + 1;",
+      "lang": "javascript"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which value should use const?",
+      "options": [
+        "A running score",
+        "A birthday that never changes",
+        "A counter in a loop",
+        "A value you reassign"
+      ],
+      "answer": 1,
+      "explain": "const is for values you do not reassign."
+    },
+    {
+      "type": "reorder",
+      "prompt": "Order the lines so this works.",
+      "lines": [
+        "let total = 1;",
+        "total = total + 2;",
+        "console.log(total);"
+      ],
+      "explain": "Declare first, change second, then log."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this log?",
+      "code": "let n = 2;\nn = n * 5;\nconsole.log(n);",
+      "options": [
+        "2",
+        "10",
+        "25",
+        "n"
+      ],
+      "answer": 1,
+      "explain": "n becomes 10 before it is logged."
+    },
+    {
+      "type": "write",
+      "prompt": "Declare a const called city and log it.",
+      "starter": "const \n",
+      "accept": [
+        "const\\s+city\\s*=",
+        "console\\.log\\s*\\(\\s*city\\s*\\)"
+      ],
+      "explain": "const city = \"...\", then console.log(city)."
+    }
+  ]
+}

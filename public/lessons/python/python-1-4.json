@@ -1,0 +1,34 @@
+{
+  "id": "python-1-4",
+  "title": "Greeter project",
+  "type": "project",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Build a tiny greeter",
+      "body": "You will ask for a name and greet the person. input() asks a question and gives you back what they typed.",
+      "code": "name = input(\"Name? \")\nprint(\"Hi \" + name)",
+      "lang": "python"
+    },
+    {
+      "type": "project",
+      "prompt": "Write a program that asks for a name and greets that person.",
+      "starter": "name = \n",
+      "requirements": [
+        {
+          "text": "Uses input()",
+          "rule": "input\\s*\\("
+        },
+        {
+          "text": "Stores the answer in a variable",
+          "rule": "\\w+\\s*=\\s*input"
+        },
+        {
+          "text": "Prints a greeting",
+          "rule": "print\\s*\\("
+        }
+      ],
+      "explain": "input gets the name, a variable keeps it, print greets."
+    }
+  ]
+}
