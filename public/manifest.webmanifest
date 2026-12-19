@@ -1,0 +1,13 @@
+{
+  "name": "ByMe",
+  "short_name": "ByMe",
+  "description": "Learn to code, by you. Short lessons. Real code. Built for you.",
+  "start_url": "/learn",
+  "display": "standalone",
+  "background_color": "#100C24",
+  "theme_color": "#5B4CFF",
+  "icons": [
+    { "src": "/assets/brand/apple-touch-icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/brand/byme-app-icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
