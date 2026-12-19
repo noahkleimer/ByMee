@@ -1,0 +1,91 @@
+import { AnimatePresence, motion, useScroll } from 'framer-motion';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Lockup, Mark } from '../brand/Logo';
+import { Bo, type BoState } from '../brand/Bo';
+import { Icon, Asset } from './Icon';
+import { Pill, Button } from './ui';
+import { useStore, ENERGY_MAX, ENERGY_REFILL_MS } from '../features/store';
+import { useNow, useReduce } from '../motion/hooks';
+import { spring } from '../motion/motion';
+import { dayKey, fmtMs } from '../lib/util';
+import { questList } from '../features/quests';
+
+const links = [
+  { to: '/learn', label: 'Learn', icon: 'home' }, { to: '/quests', label: 'Quests', icon: 'target' },
+  { to: '/profile', label: 'Profile', icon: 'user' }, { to: '/shop', label: 'Shop', icon: 'bag' },
+];
+
+export function Counters() {
+  const s = useStore(); const now = useNow(1000);
+  const energy = s.superOn ? ENERGY_MAX : s.currentEnergy();
+  const next = !s.superOn && energy < ENERGY_MAX ? ENERGY_REFILL_MS - ((now - s.energy.ts) % ENERGY_REFILL_MS) : 0;
+  const atRisk = s.streak.count > 0 && s.streak.last !== dayKey() && new Date().getHours() >= 20;
+  return <div className="row" style={{ gap: 8, marginLeft: 'auto' }}>
+    <Pill icon={<Asset name="streak-flame" size={24} />} value={s.streak.count} label="Day streak" warn={atRisk} tip={atRisk ? 'Streak at risk. Finish a node today.' : 'Day streak'} />
+    <Pill icon={<Asset name="energy" size={24} />} value={s.superOn ? '∞' : energy} label="Energy" tip={energy === 0 ? `Energy refills in ${fmtMs(next)}` : s.superOn ? 'Unlimited energy' : `${energy} of ${ENERGY_MAX} energy`} />
+    <Pill icon={<Asset name="gem" size={24} />} value={s.gems} label="Gems" tip="Gems" />
+    <span className="hide-sm"><Pill icon={<Asset name="xp-star" size={24} />} value={s.xp} label="XP" tip="Total XP" /></span>
+  </div>;
+}
+
+export function SideNav() {
+  const { superOn } = useStore(); const nav = useNavigate(); const [spin, setSpin] = useState(0);
+  return <nav className="sidenav" aria-label="Main">
+    <a href="/learn" onClick={e => { e.preventDefault(); setSpin(n => n + 1); nav('/learn'); }} style={{ padding: '8px 10px 24px', display: 'block' }} aria-label="ByMe, back to Learn"><Lockup height={26} /></a>
+    {links.map(l => <NavLink key={l.to} to={l.to} className={({ isActive }) => 'navlink' + (isActive ? ' active' : '')}>
+      {({ isActive }) => <>{isActive && <motion.span layoutId="navpill" className="pillbg" transition={spring.settle} />}{isActive && <motion.span layoutId="navbar" className="bar" transition={spring.settle} />}<Icon name={l.icon} /><span>{l.label}</span></>}
+    </NavLink>)}
+    <div style={{ flex: 1 }} />
+    <NavLink to="/settings" className={({ isActive }) => 'navlink' + (isActive ? ' active' : '')}><Icon name="settings" /><span>Settings</span></NavLink>
+    {!superOn && <NavLink to="/super" className="card card-hover" style={{ textDecoration: 'none', padding: 14, background: 'var(--bm-accent-100)', borderColor: 'var(--bm-accent-400)', marginTop: 8 }}>
+      <div className="row"><Icon name="crown" style={{ color: 'var(--bm-warning-500)' }} /><b style={{ color: 'var(--bm-ink-900)' }}>Super</b></div><p className="body-s" style={{ color: 'var(--bm-ink-700)' }}>Unlimited energy. 7 days free.</p></NavLink>}
+  </nav>;
+}
+
+function TabBar() {
+  const [hidden, setHidden] = useState(false); const last = useRef(0);
+  useEffect(() => { const f = () => { const y = scrollY; if (y > 80 && y > last.current + 4) setHidden(true); else if (y < last.current - 4) setHidden(false); last.current = y; }; addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f); }, []);
+  return <motion.nav className="tabbar" aria-label="Main" animate={{ y: hidden ? '100%' : 0 }} transition={{ duration: hidden ? .24 : .2 }}>
+    {links.map(l => <NavLink key={l.to} to={l.to} className={({ isActive }) => 'tab' + (isActive ? ' active' : '')}>
+      {({ isActive }) => <><motion.span animate={{ scale: isActive ? 1.1 : 1 }} transition={spring.snappy} style={{ display: 'inline-flex' }}><Icon name={l.icon} /></motion.span><span>{l.label}</span></>}</NavLink>)}
+  </motion.nav>;
+}
+
+const titles: Record<string, string> = { '/learn': 'Learn', '/quests': 'Quests', '/profile': 'Profile', '/shop': 'Shop', '/settings': 'Settings', '/super': 'Super', '/review': 'Review', '/events': 'Events' };
+const order = ['/learn', '/quests', '/profile', '/shop'];
+
+/** BoDock: Bo sits bottom-right, click for a random tip (D4). Bo never gives answers. */
+export function BoDock() {
+  const { bo, speech } = useStore(); const [tip, setTip] = useState<string | null>(null); const [st, setSt] = useState<BoState>('idle');
+  const tips = ['Small steps count. One node today is a win.', 'Stuck? Read the message, then try one change.', 'Predict first, run second. You learn more.', 'Short breaks help code stick.', 'Mistakes are how this works.'];
+  if (!bo) return null;
+  return <div className="boDock">
+    <AnimatePresence>{tip && speech && <motion.div className="speech" role="status" initial={{ opacity: 0, scale: .6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .9, transition: { duration: .18 } }} style={{ transformOrigin: 'bottom right' }} transition={spring.bouncy}>{tip}</motion.div>}</AnimatePresence>
+    <button aria-label="Bo, tap for a tip" style={{ background: 'none', border: 0, padding: 0 }} onClick={() => { setTip(tips[Math.floor(Math.random() * tips.length)]); setSt('happy'); setTimeout(() => { setTip(null); setSt('idle'); }, 4500); }}><Bo state={st} size={96} /></button>
+  </div>;
+}
+
+export function Shell() {
+  const loc = useLocation(); const reduce = useReduce(); const prev = useRef(loc.pathname); const dir = order.indexOf(loc.pathname) - order.indexOf(prev.current);
+  useEffect(() => { prev.current = loc.pathname; }, [loc.pathname]);
+  const title = titles[loc.pathname] ?? '';
+  return <div className="shell">
+    <SideNav />
+    <div className="main">
+      <header className="topbar">
+        <a href="/learn" className="show-sm" aria-label="ByMe"><Mark size={32} /></a>
+        <h1 className="h4 show-sm" style={{ margin: 0 }}>{title}</h1>
+        <Counters />
+      </header>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.main key={loc.pathname} className="page" id="main" initial={reduce ? { opacity: 0 } : { opacity: 0, x: dir ? Math.sign(dir) * 24 : 0, y: dir ? 0 : 12 }} animate={{ opacity: 1, x: 0, y: 0 }} exit={{ opacity: 0, transition: { duration: .12 } }} transition={{ duration: .24, ease: [0, 0, .2, 1] }}>
+          <Outlet />
+        </motion.main>
+      </AnimatePresence>
+    </div>
+    <TabBar />
+    <BoDock />
+  </div>;
+}
+export { Button };

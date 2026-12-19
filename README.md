@@ -1,1 +1,32 @@
-# ByMee
+# ByMe
+
+Gamified coding-learning website. React 18 + TypeScript + Vite + Framer Motion + Zustand. Dark theme is the default (Light / System in Settings).
+
+## Run
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # typecheck + production build to dist/
+npm run assets     # regenerate SVG brand/mascot/icon assets in public/assets
+```
+Routes: `/` landing, `/auth`, `/onboarding`, `/learn`, `/lesson/:id`, `/results`, `/review`, `/quests`, `/profile`, `/shop`, `/super`, `/events`, `/settings`, `/dev/components`.
+
+## Deploy (Netlify)
+`netlify.toml` is included: build `npm run build`, publish `dist`, SPA redirect to `index.html`. Connect the repo in Netlify (or drag `dist/`) and set your site name/URL there.
+
+## What is real and what is a stub
+- **Lessons are never hardcoded.** Content comes from a `GeneratorProvider` (`src/features/generator`). With no backend, an **offline stub** builds generic practice scaffolding from your topic so the app is usable. Set `VITE_GENERATOR_URL` to use your service (`POST /path`, `POST /node`; step shapes in `generator/types.ts`). Every step passes `validator.ts`; questions seen in the last 30 days are excluded.
+- **Auth** is local-only (Google/GitHub/email buttons are demo sign-ins). **Super** is a demo toggle; no Stripe. **Code sandbox** is not connected: write/project steps are checked by rules (regex) from the generator.
+- Progress persists in `localStorage` (`byme-v1`). Energy is computed from a stored timestamp (no background timer).
+
+## Design system
+Tokens: `src/theme/tokens.css` (`--bm-*`, dark via `data-theme="dark"`). Motion tokens: `src/motion/motion.ts`; keyframes `src/motion/keyframes.css` (`bm-*`); variants `src/motion/variants.ts`.
+Reduced motion: OS setting or Settings → Reduce motion (System/On/Off) → `data-motion` attribute + `MotionConfig`; loops, confetti, rays, blobs and parallax are removed.
+- Add an event: append to `src/features/events.ts`, art in `public/assets/events/<id>/`.
+- Add a unit theme: `unitThemes` in `src/lib/util.ts`.
+- Change the logo: `src/brand/Logo.tsx`, then `npm run assets` and `node scripts/rasterize.mjs` (needs Playwright) for PNGs.
+- Mascot Bo: `src/brand/Bo.tsx` (9 states).
+- Ranges in the spec resolved to the middle value (e.g. word stagger 50 ms, typewriter 20 ms).
+
+## Known gaps vs. the spec
+Illustrations are simple generated placeholders; hero photo/WebP backgrounds, Lottie logo export, sound effects, tilt cards, cursor trail, aurora, pull-to-refresh, long-press preview and the 4-width responsive audit/Lighthouse report are not done. Bug-step wavy underline appears only after a wrong answer (so it doesn't leak the answer). Wordmark in exported SVG lockups uses `<text>` (needs the font installed). Domain: not chosen.

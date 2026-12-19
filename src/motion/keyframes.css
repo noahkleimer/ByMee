@@ -1,0 +1,56 @@
+/* ByMe keyframe library (I3 + F-catalogue). Names: bm-* kebab case. */
+@keyframes bm-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+@keyframes bm-float-chest { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes bm-blink { 0%,96%,100% { transform: scaleY(1) } 98% { transform: scaleY(.1) } }
+@keyframes bm-shine { from { transform: translateX(-120%) skewX(-20deg) } to { transform: translateX(380%) skewX(-20deg) } }
+@keyframes bm-pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(91,76,255,.45) } 70% { box-shadow: 0 0 0 14px rgba(91,76,255,0) } 100% { box-shadow: 0 0 0 0 rgba(91,76,255,0) } }
+@keyframes bm-glow-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,201,60,0) } 50% { box-shadow: 0 0 16px 4px rgba(255,201,60,.55) } }
+@keyframes bm-shake { 0%,100% { transform: translateX(0) } 20% { transform: translateX(-8px) } 40% { transform: translateX(8px) } 60% { transform: translateX(-6px) } 80% { transform: translateX(6px) } }
+@keyframes bm-draw { from { stroke-dashoffset: 100 } to { stroke-dashoffset: 0 } }
+@keyframes bm-wobble { 0% { transform: rotate(0) } 25% { transform: rotate(-6deg) } 75% { transform: rotate(6deg) } 100% { transform: rotate(0) } }
+@keyframes bm-spin { to { transform: rotate(360deg) } }
+@keyframes bm-ripple { to { transform: scale(4); opacity: 0 } }
+@keyframes bm-dots { 0%,100% { transform: translateY(0); opacity:.6 } 40% { transform: translateY(-5px); opacity:1 } }
+@keyframes bm-skel { from { background-position: 200% 0 } to { background-position: -200% 0 } }
+@keyframes bm-blink-cursor { 0%,50% { opacity:1 } 51%,100% { opacity:0 } }
+@keyframes bm-focus { from { outline-offset: 5px; opacity:.4 } to { outline-offset: 2px; opacity:1 } }
+@keyframes bm-pulse-ok { 0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,0) } 50% { box-shadow: 0 0 0 6px rgba(34,197,94,.25) } }
+@keyframes bm-dash-flow { to { stroke-dashoffset: -24 } }
+@keyframes bm-flame { 0%,100% { transform: scale(.96) } 50% { transform: scale(1.04) } }
+@keyframes bm-rays { to { transform: rotate(360deg) } }
+@keyframes bm-twinkle { 0%,100% { opacity:.3 } 50% { opacity:1 } }
+@keyframes bm-drift-a { 0% { transform: translate(0,0) } 25% { transform: translate(60px,30px) } 50% { transform: translate(20px,80px) } 75% { transform: translate(-40px,30px) } 100% { transform: translate(0,0) } }
+@keyframes bm-drift-b { 0% { transform: translate(0,0) } 33% { transform: translate(-70px,40px) } 66% { transform: translate(30px,-30px) } 100% { transform: translate(0,0) } }
+@keyframes bm-gradient-drift { from { background-position: 0% 50% } to { background-position: 100% 50% } }
+@keyframes bm-marquee { to { transform: translateX(-50%) } }
+@keyframes bm-conic { to { --bm-angle: 360deg } }
+@keyframes bm-rise-particle { from { transform: translateY(0); opacity:0 } 10% { opacity:.8 } to { transform: translateY(-110vh); opacity:0 } }
+@keyframes bm-countdown-pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } }
+@keyframes bm-bounce-dot { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes bm-breathe { 0%,100% { transform: scale(1) } 50% { transform: scale(1.03) } }
+@keyframes bm-wavy { to { background-position: 12px 0 } }
+@keyframes bm-zzz { 0% { transform: translate(0,0) scale(.6); opacity:0 } 20% { opacity:1 } 100% { transform: translate(14px,-34px) scale(1.1); opacity:0 } }
+@keyframes bm-tail { 0%,100% { transform: rotate(-8deg) } 50% { transform: rotate(8deg) } }
+@keyframes bm-sway { 0%,100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
+
+@property --bm-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.bm-conic-border { position:relative; border-radius: var(--bm-r-card); padding:2px; background: conic-gradient(from var(--bm-angle), #5B4CFF, #FFC93C, #8B7CFF, #5B4CFF); animation: bm-conic 8s linear infinite; }
+.bm-conic-border > .inner { background: var(--bm-surface); border-radius: calc(var(--bm-r-card) - 2px); }
+
+/* Ambient layer (Part G / F8): all slow, low contrast; paused when hidden or reduced */
+.ambient { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.blob { position:absolute; width:420px; height:420px; border-radius:50%; filter: blur(70px); opacity:.12; }
+.blob.a { background: var(--bm-primary-500); left:-80px; top:-60px; animation: bm-drift-a 18s ease-in-out infinite; }
+.blob.b { background: var(--bm-accent-400); right:-60px; top:120px; animation: bm-drift-b 18s ease-in-out infinite; }
+.bm-paused * , .bm-paused { animation-play-state: paused !important; }
+
+/* Reduced motion (G4): remove loops except logo loader; keep colour feedback */
+[data-motion="reduce"] *, [data-motion="reduce"] *::before, [data-motion="reduce"] *::after {
+  animation-duration: 160ms !important; animation-iteration-count: 1 !important; transition-duration: 160ms !important; scroll-behavior: auto !important;
+}
+[data-motion="reduce"] .ambient, [data-motion="reduce"] .rays, [data-motion="reduce"] .starfield, [data-motion="reduce"] .no-reduce { display:none !important; }
+@media (prefers-reduced-motion: reduce) {
+  [data-motion="auto"] *, [data-motion="auto"] *::before, [data-motion="auto"] *::after { animation-duration: 160ms !important; animation-iteration-count: 1 !important; transition-duration: 160ms !important; }
+  [data-motion="auto"] .ambient, [data-motion="auto"] .rays, [data-motion="auto"] .starfield, [data-motion="auto"] .no-reduce { display:none !important; }
+}
+[data-motion="reduce"] .logo-loader *, [data-motion="reduce"] .logo-loader { animation: none !important; }
