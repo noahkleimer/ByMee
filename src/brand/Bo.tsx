@@ -1,72 +1,74 @@
 import { motion, useAnimation } from 'framer-motion';
-import { useReduce } from '../motion/hooks';
 import { useEffect } from 'react';
+import { useReduce } from '../motion/hooks';
 import { ease } from '../motion/motion';
 
 export type BoState = 'idle' | 'listening' | 'thinking' | 'happy' | 'proud' | 'oops' | 'sleepy' | 'celebrating' | 'waving';
 export const BO_STATES: BoState[] = ['idle', 'listening', 'thinking', 'happy', 'proud', 'oops', 'sleepy', 'celebrating', 'waving'];
-const INK = '#1B1640';
+const INK = '#2B2340', YEL = '#FFC93C', BELLY = '#FFE79A', FEET = '#F7931E', CHEEK = '#FF7A59';
 const label: Record<BoState, string> = { idle: 'idle', listening: 'listening', thinking: 'thinking', happy: 'happy', proud: 'proud', oops: 'surprised', sleepy: 'sleepy', celebrating: 'celebrating', waving: 'waving hello' };
 const star = (cx: number, cy: number, r: number) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; return `${cx + Math.cos(a) * rr},${cy + Math.sin(a) * rr}`; }).join(' ');
+const LX = 45, RX = 75, EY = 60;
 
-function Face({ s }: { s: BoState }) {
-  const L = 48, R = 72, Y = 68;
-  const eye = (cx: number, ry = 9, rx = 7) => <g className="bo-eye" key={cx}><ellipse cx={cx} cy={Y} rx={rx} ry={ry} fill={INK} /><circle cx={cx - 2.5} cy={Y - ry * .45} r={2} fill="#fff" /></g>;
-  const arc = (cx: number) => <path key={cx} d={`M${cx - 7} ${Y + 3} Q${cx} ${Y - 9} ${cx + 7} ${Y + 3}`} stroke={INK} strokeWidth={3} strokeLinecap="round" fill="none" />;
-  let eyes: JSX.Element, mouth: JSX.Element;
-  const smile = <path d="M52 84 Q60 91 68 84" stroke={INK} strokeWidth={2.5} strokeLinecap="round" fill="none" />;
+function Eyes({ s }: { s: BoState }) {
+  const open = (cx: number, big = 0, px = 0, py = 0) => <g key={cx}><ellipse cx={cx} cy={EY} rx={11 + big} ry={13 + big} fill="#fff" stroke={INK} strokeWidth={3} /><circle cx={cx + px} cy={EY + py} r={6} fill={INK} /><circle cx={cx + px + 2} cy={EY + py - 2.4} r={2} fill="#fff" /></g>;
+  const arc = (cx: number) => <path key={cx} d={`M${cx - 9} ${EY + 4} Q${cx} ${EY - 11} ${cx + 9} ${EY + 4}`} stroke={INK} strokeWidth={4.5} strokeLinecap="round" fill="none" />;
   switch (s) {
-    case 'listening': eyes = <>{eye(L, 10, 8)}{eye(R, 10, 8)}</>; mouth = smile; break;
-    case 'thinking': eyes = <><ellipse cx={L + 1} cy={Y - 1} rx={7} ry={4} fill={INK} />{eye(R + 2, 9)}</>; mouth = <path d="M53 86 H67" stroke={INK} strokeWidth={2.5} strokeLinecap="round" />; break;
-    case 'happy': case 'proud': case 'waving': eyes = <>{arc(L)}{arc(R)}</>; mouth = <path d="M50 82 Q60 97 70 82 Z" fill={INK} stroke={INK} strokeWidth={2} strokeLinejoin="round" />; break;
-    case 'oops': eyes = <>{eye(L, 11, 8)}{eye(R, 11, 8)}</>; mouth = <ellipse cx={60} cy={88} rx={4} ry={5} fill={INK} />; break;
-    case 'sleepy': eyes = <>{[L, R].map(cx => <path key={cx} d={`M${cx - 7} ${Y} Q${cx} ${Y + 7} ${cx + 7} ${Y}`} stroke={INK} strokeWidth={3} strokeLinecap="round" fill="none" />)}</>; mouth = <path d="M56 86 Q60 88 64 86" stroke={INK} strokeWidth={2.5} strokeLinecap="round" fill="none" />; break;
-    case 'celebrating': eyes = <><polygon points={star(L, Y, 9)} fill={INK} /><polygon points={star(R, Y, 9)} fill={INK} /></>; mouth = <path d="M48 82 Q60 100 72 82 Z" fill={INK} />; break;
-    default: eyes = <>{eye(L)}{eye(R)}</>; mouth = smile;
+    case 'happy': case 'proud': case 'waving': return <>{arc(LX)}{arc(RX)}</>;
+    case 'listening': return <>{open(LX, 1.5)}{open(RX, 1.5)}</>;
+    case 'thinking': return <>{open(LX, 0, 4, -5)}{open(RX, 0, 4, -5)}<path d="M33 41 Q45 34 55 40" stroke={INK} strokeWidth={3.5} strokeLinecap="round" fill="none" /></>;
+    case 'oops': return <>{open(LX, 1.5, 0, 0)}{open(RX, 1.5, 0, 0)}<circle cx={LX} cy={EY} r={3} fill={INK} /><circle cx={RX} cy={EY} r={3} fill={INK} /></>;
+    case 'sleepy': return <>{[LX, RX].map(cx => <path key={cx} d={`M${cx - 9} ${EY} Q${cx} ${EY + 8} ${cx + 9} ${EY}`} stroke={INK} strokeWidth={4} strokeLinecap="round" fill="none" />)}</>;
+    case 'celebrating': return <><polygon points={star(LX, EY, 12)} fill={INK} /><polygon points={star(RX, EY, 12)} fill={INK} /></>;
+    default: return <>{open(LX, 0, 0, 1)}{open(RX, 0, 0, 1)}</>;
   }
-  return <>{eyes}{mouth}</>;
+}
+function Mouth({ s }: { s: BoState }) {
+  switch (s) {
+    case 'happy': case 'proud': case 'waving': return <g><path d="M47 80 Q60 98 73 80 Z" fill={INK} stroke={INK} strokeWidth={3} strokeLinejoin="round" /><path d="M53 88 Q60 94 67 88 Q60 84 53 88Z" fill="#FF7A8A" /></g>;
+    case 'celebrating': return <g><path d="M44 78 Q60 104 76 78 Z" fill={INK} stroke={INK} strokeWidth={3} strokeLinejoin="round" /><path d="M51 91 Q60 99 69 91 Q60 85 51 91Z" fill="#FF7A8A" /></g>;
+    case 'oops': return <ellipse cx={60} cy={86} rx={5} ry={6.5} fill={INK} />;
+    case 'thinking': return <path d="M52 86 Q58 83 68 87" stroke={INK} strokeWidth={3.5} strokeLinecap="round" fill="none" />;
+    case 'sleepy': return <ellipse cx={60} cy={85} rx={4} ry={3} fill={INK} />;
+    default: return <path d="M51 82 Q60 90 69 82" stroke={INK} strokeWidth={3.5} strokeLinecap="round" fill="none" />;
+  }
 }
 
-export function Bo({ state = 'idle', size = 96, animated = true, className, sweat = true }: { state?: BoState; size?: 48 | 96 | 120 | 160 | number; animated?: boolean; className?: string; sweat?: boolean }) {
-  const reduce = useReduce();
-  const live = animated && !reduce;
-  const ctl = useAnimation();
+/** Bo: the ByMe dot, come to life. A round yellow creature with a curl on its head and a {} badge on its belly. */
+export function Bo({ state = 'idle', size = 96, animated = true, className }: { state?: BoState; size?: 48 | 96 | 120 | 160 | number; animated?: boolean; className?: string; sweat?: boolean }) {
+  const reduce = useReduce(); const live = animated && !reduce; const ctl = useAnimation();
   useEffect(() => {
     if (!live) return;
     if (state === 'happy' || state === 'proud') ctl.start({ y: [0, -18, 0], scaleY: [1, 1, .92, 1], transition: { duration: .48, ease: ease.bounce as any } });
-    else if (state === 'oops') ctl.start({ x: [0, -4, 4, -4, 4, 0], scaleX: [1.04, 1, 1, 1, 1, 1], scaleY: [.96, 1, 1, 1, 1, 1], transition: { duration: .36 } });
+    else if (state === 'oops') ctl.start({ x: [0, -4, 4, -4, 4, 0], transition: { duration: .36 } });
     else if (state === 'celebrating') ctl.start({ y: [0, -28, 0], rotate: [0, 360], transition: { duration: .7 } });
     else if (state === 'listening') ctl.start({ rotate: 4, transition: { duration: .24 } });
-    else if (state === 'thinking') ctl.start({ rotate: 8, transition: { duration: .24 } });
+    else if (state === 'thinking') ctl.start({ rotate: -6, transition: { duration: .24 } });
     else ctl.start({ rotate: 0, x: 0, y: 0, scaleX: 1, scaleY: 1, transition: { duration: .2 } });
   }, [state, live, ctl]);
-  const cheek = state === 'happy' || state === 'proud' || state === 'celebrating' ? .6 : .45;
+  const up = state === 'celebrating' || state === 'proud'; const wave = state === 'waving';
+  const armL = up ? -150 : state === 'happy' ? -25 : state === 'oops' ? -60 : 10; const armR = up ? 150 : wave ? 140 : state === 'happy' ? 25 : state === 'oops' ? 60 : -10;
   return (
     <motion.svg viewBox="0 0 120 130" width={size} height={size * 130 / 120} role="img" aria-label={`Bo, the ByMe mascot, is ${label[state]}`} className={className}
       initial={live ? { y: -40, opacity: 0 } : false} animate={live ? { y: 0, opacity: 1 } : undefined} transition={{ type: 'spring', stiffness: 300, damping: 14, mass: .9 }}>
       <title>{`Bo, the ByMe mascot, is ${label[state]}`}</title>
-      <defs><linearGradient id="bo-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8B7CFF" /><stop offset="1" stopColor="#5B4CFF" /></linearGradient></defs>
-      <ellipse cx={60} cy={124} rx={40} ry={6} fill={INK} opacity={.14} />
+      <ellipse cx={60} cy={124} rx={36} ry={5} fill={INK} opacity={.15} />
       <motion.g animate={ctl} style={{ transformOrigin: '60px 118px', transformBox: 'view-box' as any }}>
         <g style={live ? { animation: 'bm-float 2.2s ease-in-out infinite', transformOrigin: '60px 118px' } : undefined}>
-          {/* tail: keyboard key */}
-          <g style={{ transformOrigin: '92px 100px', animation: live ? (state === 'waving' ? 'bm-tail .5s ease-in-out infinite' : 'bm-tail .9s ease-in-out infinite') : undefined }}>
-            <rect x={92} y={92} width={20} height={20} rx={4} fill="#E7E5F2" stroke={INK} strokeWidth={2} strokeOpacity={.85} />
-            <text x={102} y={106} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight={700} fontSize={13} fill={INK}>]</text>
-          </g>
-          {/* antenna */}
-          <g style={{ transformOrigin: '60px 24px', animation: live ? 'bm-sway 1.8s ease-in-out infinite' : undefined }}>
-            <line x1={60} y1={24} x2={60} y2={9} stroke={INK} strokeWidth={2} strokeLinecap="round" />
-            <circle cx={60} cy={8} r={5} fill="#FFC93C" stroke={INK} strokeWidth={1.2} strokeOpacity={.6} />
-          </g>
-          <circle cx={60} cy={72} r={50} fill="url(#bo-body)" stroke={INK} strokeOpacity={.85} strokeWidth={3} />
-          <circle cx={36} cy={82} r={6} fill="#FF8FB1" opacity={cheek} /><circle cx={84} cy={82} r={6} fill="#FF8FB1" opacity={cheek} />
-          <g style={live ? { animation: 'bm-blink 4s infinite', transformOrigin: '60px 68px' } : undefined}><Face s={state} /></g>
-          {state === 'proud' && [[28, 22, 6], [96, 20, 5], [82, 8, 4], [40, 6, 4]].map(([x, y, r], i) =>
-            <motion.polygon key={i} points={star(x, y, r)} fill="#FFC93C" initial={live ? { scale: 0 } : false} animate={live ? { scale: [0, 1.2, 1], opacity: [0, 1, .9] } : undefined} transition={{ delay: i * .08, duration: .7 }} style={{ transformOrigin: `${x}px ${y}px` }} />)}
-          {state === 'oops' && sweat && <motion.path d="M96 46 q5 8 0 12 q-5 -4 0 -12z" fill="#7DD3FC" initial={{ y: 0, opacity: 1 }} animate={live ? { y: 14, opacity: 0 } : { opacity: 1 }} transition={{ duration: .6, ease: 'easeIn' }} />}
-          {state === 'sleepy' && ['z', 'Z', 'z'].map((c, i) => <text key={i} x={92} y={30} fontFamily="Fredoka, sans-serif" fontWeight={500} fontSize={11 + i * 2} fill="#5B4CFF" style={live ? { animation: `bm-zzz 1.8s ${i * .6}s infinite`, opacity: 0 } : { opacity: .8 }}>{c}</text>)}
-          {state === 'thinking' && [0, 1, 2].map(i => <circle key={i} cx={86 + i * 8} cy={12} r={2.4} fill={INK} opacity={.5} style={live ? { animation: `bm-dots 900ms ${i * 300}ms infinite` } : undefined} />)}
+          <ellipse cx={44} cy={115} rx={11} ry={6} fill={FEET} stroke={INK} strokeWidth={3} /><ellipse cx={76} cy={115} rx={11} ry={6} fill={FEET} stroke={INK} strokeWidth={3} />
+          <g style={{ transformOrigin: '16px 80px', transform: `rotate(${armL}deg)`, transition: 'transform .3s' }}><ellipse cx={11} cy={84} rx={8} ry={13} fill={YEL} stroke={INK} strokeWidth={3} /></g>
+          <g style={{ transformOrigin: '104px 80px', transform: `rotate(${armR}deg)`, transition: 'transform .3s', animation: live && (wave || state === 'celebrating') ? 'bm-wave-arm .5s ease-in-out infinite alternate' : undefined }}><ellipse cx={109} cy={84} rx={8} ry={13} fill={YEL} stroke={INK} strokeWidth={3} /></g>
+          <path d="M60 30 C50 20 58 8 70 13 C62 15 62 22 68 28" stroke={INK} strokeWidth={4} strokeLinecap="round" fill="none" style={live ? { transformOrigin: '60px 30px', animation: 'bm-sway 1.8s ease-in-out infinite' } : undefined} />
+          <ellipse cx={60} cy={72} rx={49} ry={46} fill={YEL} stroke={INK} strokeWidth={3.5} />
+          <ellipse cx={60} cy={93} rx={27} ry={18} fill={BELLY} />
+          <text x={60} y={104} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight={700} fontSize={13} fill={INK} opacity={.55}>{'{ }'}</text>
+          <circle cx={26} cy={78} r={6} fill={CHEEK} opacity={.55} /><circle cx={94} cy={78} r={6} fill={CHEEK} opacity={.55} />
+          <g style={live ? { animation: 'bm-blink 4s infinite', transformOrigin: '60px 60px' } : undefined}><Eyes s={state} /></g>
+          <Mouth s={state} />
+          {state === 'proud' && [[22, 26, 6], [98, 22, 5], [84, 8, 4], [36, 8, 4]].map(([x, y, r], i) => <motion.polygon key={i} points={star(x, y, r)} fill="#F7931E" initial={live ? { scale: 0 } : false} animate={live ? { scale: [0, 1.2, 1] } : undefined} transition={{ delay: i * .08, duration: .7 }} style={{ transformOrigin: `${x}px ${y}px` }} />)}
+          {state === 'oops' && <motion.path d="M98 36 q6 9 0 14 q-6 -5 0 -14z" fill="#7DD3FC" stroke={INK} strokeWidth={1.5} initial={{ y: 0, opacity: 1 }} animate={live ? { y: 14, opacity: 0 } : { opacity: 1 }} transition={{ duration: .6, ease: 'easeIn' }} />}
+          {state === 'sleepy' && ['z', 'Z', 'z'].map((c, i) => <text key={i} x={96} y={30} fontFamily="Nunito, sans-serif" fontWeight={900} fontSize={11 + i * 3} fill="#5B4CFF" style={live ? { animation: `bm-zzz 1.8s ${i * .6}s infinite`, opacity: 0 } : { opacity: .8 }}>{c}</text>)}
+          {state === 'thinking' && [0, 1, 2].map(i => <circle key={i} cx={88 + i * 9} cy={14} r={2.8} fill={INK} opacity={.6} style={live ? { animation: `bm-dots 900ms ${i * 300}ms infinite` } : undefined} />)}
         </g>
       </motion.g>
     </motion.svg>

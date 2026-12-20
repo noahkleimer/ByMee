@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Lockup, Mark } from '../brand/Logo';
 import { Bo, type BoState } from '../brand/Bo';
 import { Icon, Asset } from './Icon';
-import { Pill, Button } from './ui';
+import { Pill, Button, Progress } from './ui';
 import { useStore, ENERGY_MAX, ENERGY_REFILL_MS } from '../features/store';
 import { useNow, useReduce } from '../motion/hooks';
 import { spring } from '../motion/motion';
@@ -21,7 +21,7 @@ export function Counters() {
   const energy = s.superOn ? ENERGY_MAX : s.currentEnergy();
   const next = !s.superOn && energy < ENERGY_MAX ? ENERGY_REFILL_MS - ((now - s.energy.ts) % ENERGY_REFILL_MS) : 0;
   const atRisk = s.streak.count > 0 && s.streak.last !== dayKey() && new Date().getHours() >= 20;
-  return <div className="row" style={{ gap: 8, marginLeft: 'auto' }}>
+  return <div className="row counters" style={{ gap: 8, marginLeft: 'auto' }}>
     <Pill icon={<Asset name="streak-flame" size={24} />} value={s.streak.count} label="Day streak" warn={atRisk} tip={atRisk ? 'Streak at risk. Finish a node today.' : 'Day streak'} />
     <Pill icon={<Asset name="energy" size={24} />} value={s.superOn ? '∞' : energy} label="Energy" tip={energy === 0 ? `Energy refills in ${fmtMs(next)}` : s.superOn ? 'Unlimited energy' : `${energy} of ${ENERGY_MAX} energy`} />
     <Pill icon={<Asset name="gem" size={24} />} value={s.gems} label="Gems" tip="Gems" />
@@ -29,6 +29,17 @@ export function Counters() {
   </div>;
 }
 
+export function Rail() {
+  const s = useStore(); const qs = questList(s); const done = qs.filter(q => q.progress >= q.target).length;
+  return <aside className="rail" aria-label="Your stats">
+    <div className="railstats"><Counters /></div>
+    <div className="card"><div className="row" style={{ justifyContent: 'space-between' }}><h2 className="h4">Daily quests</h2><NavLink to="/quests" className="body-s" style={{ fontWeight: 900, textDecoration: 'none', textTransform: 'uppercase', letterSpacing: '.06em' }}>View all</NavLink></div>
+      <div className="stack" style={{ gap: 14, marginTop: 14 }}>{qs.map(q => <div key={q.id}><div className="row" style={{ justifyContent: 'space-between' }}><span className="body-s" style={{ fontWeight: 800, color: 'var(--bm-ink-900)' }}>{q.label}</span><span className="body-s num muted">{Math.min(q.progress, q.target)}/{q.target}</span></div><div style={{ marginTop: 6 }}><Progress value={Math.min(1, q.progress / q.target)} gold={q.progress >= q.target} label={q.label} /></div></div>)}</div>
+      <p className="body-s muted" style={{ marginTop: 12 }}>{done} of 3 done today</p></div>
+    {!s.superOn && <NavLink to="/super" className="card card-hover" style={{ textDecoration: 'none', background: 'var(--bm-primary-500)', borderColor: 'var(--bm-primary-500)', color: '#fff' }}>
+      <div className="row"><Bo state="proud" size={48} /><div><h2 className="h4" style={{ color: '#fff' }}>Try Super</h2><p className="body-s" style={{ color: '#fff', opacity: .9 }}>No waiting for energy. 7 days free.</p></div></div></NavLink>}
+  </aside>;
+}
 export function SideNav() {
   const { superOn } = useStore(); const nav = useNavigate(); const [spin, setSpin] = useState(0);
   return <nav className="sidenav" aria-label="Main">
@@ -38,7 +49,7 @@ export function SideNav() {
     </NavLink>)}
     <div style={{ flex: 1 }} />
     <NavLink to="/settings" className={({ isActive }) => 'navlink' + (isActive ? ' active' : '')}><Icon name="settings" /><span>Settings</span></NavLink>
-    {!superOn && <NavLink to="/super" className="card card-hover" style={{ textDecoration: 'none', padding: 14, background: 'var(--bm-accent-100)', borderColor: 'var(--bm-accent-400)', marginTop: 8 }}>
+    {false && <NavLink to="/super" className="card card-hover">
       <div className="row"><Icon name="crown" style={{ color: 'var(--bm-warning-500)' }} /><b style={{ color: 'var(--bm-ink-900)' }}>Super</b></div><p className="body-s" style={{ color: 'var(--bm-ink-700)' }}>Unlimited energy. 7 days free.</p></NavLink>}
   </nav>;
 }
@@ -84,6 +95,7 @@ export function Shell() {
         </motion.main>
       </AnimatePresence>
     </div>
+    <Rail />
     <TabBar />
     <BoDock />
   </div>;

@@ -63,16 +63,13 @@ export default function Landing() {
             </motion.h1>
             <motion.p className="body-l" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .4 }} style={{ maxWidth: 520 }}>Short lessons, real code, and a path that builds itself around what you already know.</motion.p>
             <motion.div className="row" style={{ flexWrap: 'wrap' }} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .5 }}>
-              <Button lg magnetic to={cta.to}>{cta.label}</Button><Button lg variant="ghost" onClick={() => document.getElementById('how')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })}>See how it works</Button></motion.div>
+              <Button lg to={cta.to}>{cta.label}</Button><Button lg variant="secondary" onClick={() => document.getElementById('how')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })}>See how it works</Button></motion.div>
             <p className="body-s muted">No credit card. Your first unit is free.</p>
           </div>
-          <motion.div style={{ y: hy, position: 'relative', minHeight: 360 }} onMouseEnter={() => { if (Date.now() - lastWave.current > 10000) { lastWave.current = Date.now(); setBoWave('waving'); } }}>
-            <div style={{ display: 'grid', gap: 16 }}>
-              <HeroCode />
-              <div className="card" style={{ display: 'grid', gap: 10 }}><div className="row" style={{ justifyContent: 'space-between' }}><b className="h4">Today's session</b><span className="chip chip-reward">+10 XP</span></div>
-                <HeroProgress /><span className="body-s muted">3 of 5 steps</span></div>
-            </div>
-            <div style={{ position: 'absolute', right: -8, bottom: -56 }}><Bo state={boWave} size={160} /></div>
+          <motion.div style={{ y: hy, position: 'relative', minHeight: 380, display: 'grid', placeItems: 'center' }} onMouseEnter={() => { if (Date.now() - lastWave.current > 10000) { lastWave.current = Date.now(); setBoWave('waving'); } }}>
+            <motion.div className="speech" initial={{ opacity: 0, scale: .6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: .8, ...spring.bouncy }} style={{ position: 'absolute', top: 12, left: 8, maxWidth: 220, fontSize: 18 }}>Hi, I'm Bo! Ready for five minutes of Swift?</motion.div>
+            <Bo state={boWave} size={240} />
+            <div className="codewin" style={{ position: 'absolute', right: -8, bottom: -36, width: 240, transform: 'rotate(2deg)' }} aria-label="Sample code"><div className="bar"><i /><i /><i /></div><pre style={{ margin: 0, padding: '0 16px 16px' }}><span className="kw">let</span> you = <span className="st">"ready"</span>{'\n'}<span className="fn">print</span>(you)</pre></div>
           </motion.div>
         </div>
       </div>

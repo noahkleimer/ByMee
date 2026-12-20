@@ -15,14 +15,14 @@ import { useNow } from '../motion/hooks';
 import { fmtMs } from '../lib/util';
 
 type Status = 'locked' | 'available' | 'current' | 'done';
-const ROW = 140, OFFS = [0, 70, 110, 70, 0, -70, -110, -70];
+const ROW = 150, OFFS = [0, 55, 85, 55, 0, -55, -85, -55];
 const icon: Record<string, string> = { lesson: 'node-lesson', bug: 'node-bug', project: 'node-project', boss: 'node-boss' };
 
 function UnitHead({ unit, idx, done }: { unit: Unit; idx: number; done: number }) {
   const [compact, setCompact] = useState(false); const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { const f = () => { const r = ref.current?.getBoundingClientRect(); if (r) setCompact(r.top <= 66); }; f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f); }, []);
   const [a, b] = unitThemes[unit.theme % 6]; const pat = patterns[Math.floor(idx / 6) % 3];
-  return <motion.div ref={ref} className="unit-head" animate={{ height: compact ? 56 : 120 }} transition={spring.settle} style={{ background: `linear-gradient(135deg, ${a}, ${b})`, padding: compact ? '0 24px' : '24px 28px' }}>
+  return <motion.div ref={ref} className="unit-head" animate={{ height: compact ? 56 : 96 }} transition={spring.settle} style={{ ['--u1' as any]: a, padding: compact ? '0 24px' : '16px 20px' }}>
     <div className="pat" style={{ backgroundImage: `url(/assets/bg/unit-pattern-${pat}.svg)` }} aria-hidden />
     <div className="row" style={{ justifyContent: 'space-between' }}><h2 className="h2" style={{ color: '#fff', fontSize: compact ? 18 : undefined, lineHeight: compact ? '24px' : undefined }}>Unit {idx + 1}: {unit.title}</h2>
       {compact && <span className="body-s num">{done}/{unit.nodes.length}</span>}</div>
@@ -36,19 +36,20 @@ function NodeButton({ node, status, theme, stars, onGo, launching }: { node: Pat
   return <div className="nodebox">
     {status === 'done' && <div className="stars" aria-hidden>{[0, 1, 2].slice(0, stars).map(i => <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: i * .15, ...spring.bouncy }} style={{ transform: `translateY(${i === 1 ? -6 : 0}px)` }}><Asset name="xp-star" size={14} /></motion.span>)}</div>}
     <motion.button className={cx('node', status)} aria-label={`${node.title}, ${node.type} node, ${status === 'done' ? `completed with ${stars} stars` : status === 'locked' ? 'locked' : status === 'current' ? 'current, start' : 'available'}`} aria-disabled={locked}
-      style={{ background: locked ? undefined : `linear-gradient(135deg, ${a}, ${b})` }} onClick={onGo} whileHover={locked ? undefined : { scale: 1.06 }} whileTap={locked ? undefined : { scale: .94 }}
+      style={{ ['--n1' as any]: a, ['--n2' as any]: b }} onClick={onGo} whileHover={locked ? undefined : { scale: 1.06 }} whileTap={locked ? undefined : { scale: .94 }}
       animate={launching ? { scale: 1.4 } : { scale: 1 }} transition={spring.snappy}>
-      <Asset name={locked ? 'node-locked' : icon[node.type]} size={32} />
+      <Asset name={locked ? 'node-locked' : icon[node.type]} size={38} />
       {status === 'current' && <span className="glowring" aria-hidden />}
     </motion.button>
+    {status === 'current' && <span className="startpill" style={{ ['--n1' as any]: a }}>Start</span>}
     <span className="node-title">{node.title}</span>
-    {status === 'current' && <span className="startpill">Start</span>}
+    
   </div>;
 }
 
 function UnitPath({ unit, ui, startIdx, statusOf, stars, onGo, launching }: { unit: Unit; ui: number; startIdx: number; statusOf: (i: number) => Status; stars: Record<string, number>; onGo: (n: PathNode, s: Status) => void; launching: string | null }) {
   const mobile = typeof matchMedia !== 'undefined' && matchMedia('(max-width:767px)').matches; const reduce = useReduce();
-  const pts = unit.nodes.map((_, i) => ({ x: 200 + (mobile ? 0 : OFFS[i % OFFS.length]), y: i * ROW + 60 }));
+  const pts = unit.nodes.map((_, i) => ({ x: 200 + OFFS[i % OFFS.length], y: i * ROW + 76 }));
   const ref = useRef<SVGSVGElement>(null);
   const seg = (i: number) => { const p = pts[i], q = pts[i + 1], m = (p.y + q.y) / 2; return `M${p.x} ${p.y} C${p.x} ${m}, ${q.x} ${m}, ${q.x} ${q.y}`; };
   return <div className="nodes" style={{ height: unit.nodes.length * ROW + 8, padding: 0 }}>
@@ -82,11 +83,8 @@ export default function Learn() {
   return <div>
     <motion.div animate={{ opacity: launching ? .25 : 1, filter: launching ? 'blur(4px)' : 'blur(0px)' }} transition={{ duration: .3 }}>
       <h1 className="h1" style={{ marginBottom: 20 }}>{hi}</h1>
-      {cur ? <div className="bm-conic-border" style={{ marginBottom: 20 }}><div className="inner herocard">
-        <Asset name={icon[cur.type]} size={56} /><div style={{ flex: 1 }}><p className="caption">Today's session</p><h2 className="h3">{cur.title}</h2><p className="muted">About 5 minutes · {cur.type} node · {s.topic}</p></div>
-        <Button lg magnetic onClick={() => go(cur, 'current')}>Start</Button></div></div>
-        : <div className="card" style={{ marginBottom: 20 }}><h2 className="h3">Path complete. 🎉</h2><p className="muted">You finished every node on this path.</p><Button to="/onboarding" style={{ marginTop: 12 }}>Start a new topic</Button></div>}
-      {ev && <Link to="/events" className="card card-hover row" style={{ textDecoration: 'none', marginBottom: 20, color: '#fff', background: `linear-gradient(135deg, ${ev.colors[0]}, ${ev.colors[1]})`, border: 0 }}>
+      {!cur && <div className="card" style={{ marginBottom: 20 }}><h2 className="h3">Path complete.</h2><p className="muted">You finished every node on this path.</p></div>}
+      {ev && <Link to="/events" className="card card-hover row" style={{ textDecoration: 'none', marginBottom: 20, color: '#fff', background: ev.colors[0], borderColor: ev.colors[0] }}>
         <motion.span animate={reduce ? {} : { y: [0, -6, 0] }} transition={{ duration: 1.6, repeat: Infinity }} style={{ display: 'inline-flex' }}><Icon name="gift" size={36} /></motion.span>
         <div style={{ flex: 1 }}><h2 className="h3" style={{ color: '#fff' }}>{ev.name}</h2><p className="body-s" style={{ opacity: .9 }}>{ev.rewards}</p></div><span className="btn btn-accent">See today's gift</span></Link>}
       {!s.superOn && energy < 5 && <p className="body-s muted" style={{ marginBottom: 12 }}>Next energy in <b className="num">{fmtMs(next)}</b>.</p>}

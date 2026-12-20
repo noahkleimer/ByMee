@@ -54,3 +54,6 @@
   [data-motion="auto"] .ambient, [data-motion="auto"] .rays, [data-motion="auto"] .starfield, [data-motion="auto"] .no-reduce { display:none !important; }
 }
 [data-motion="reduce"] .logo-loader *, [data-motion="reduce"] .logo-loader { animation: none !important; }
+@keyframes bm-wave-arm { from { transform: rotate(125deg) } to { transform: rotate(165deg) } }
+@keyframes bm-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes bm-pop { 0% { transform: scale(.6); opacity: 0 } 70% { transform: scale(1.08) } 100% { transform: scale(1); opacity: 1 } }

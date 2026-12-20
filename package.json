@@ -16,6 +16,7 @@
     "@fontsource/fredoka": "^5.0.0",
     "@fontsource/inter": "^5.0.0",
     "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/nunito": "^5.3.1",
     "@fontsource/plus-jakarta-sans": "^5.0.0",
     "framer-motion": "^11.0.0",
     "react": "^18.3.1",

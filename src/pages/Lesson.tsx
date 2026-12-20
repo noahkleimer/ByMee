@@ -14,6 +14,8 @@ import { useReduce } from '../motion/hooks';
 import { spring } from '../motion/motion';
 import { stepSlide } from '../motion/variants';
 
+import { createContext, useContext } from 'react';
+const BoCtx = createContext<BoState>('idle');
 const good = ['Nice. You kept going.', 'That one is yours.', 'Clean work.', 'Good. Keep that rhythm.'];
 const bad = ['Close. Read the note below.', 'Mistakes are how this works.', 'Look at the note, then go on.'];
 const baseXp = { lesson: 10, bug: 15, project: 25, boss: 10 } as const;
@@ -64,18 +66,16 @@ export default function Lesson() {
       <button className="btn-icon" aria-label="Close lesson" onClick={() => setLeave(true)}><Icon name="x" /></button>
       <div style={{ flex: 1 }}><Progress value={steps ? (done + (verdict?.ok ? .999 : 0)) / total : 0} label="Lesson progress" /></div>
       <div className="pill" aria-label="Energy"><Asset name="energy" size={22} /><b className="num">{st.superOn ? '∞' : st.currentEnergy()}</b></div>
-      <div style={{ position: 'relative' }}><Bo state={bo} size={48} />
-        <AnimatePresence>{say && <motion.div className="speech" role="status" style={{ position: 'absolute', right: 0, top: 64, width: 240, zIndex: 5, transformOrigin: 'top right' }} initial={{ opacity: 0, scale: .6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .9, transition: { duration: .18 } }} transition={spring.bouncy}><span style={{ display: 'block' }}>{say}</span></motion.div>}</AnimatePresence></div>
     </div>
     <div className="lesson-stage"><div className="lesson-inner">
       {err && <div className="stack" style={{ alignItems: 'center', textAlign: 'center', paddingTop: 64 }}><Bo state="oops" size={120} /><h1 className="h2">We could not build this lesson yet.</h1><p className="muted">Try another topic or try again in a moment.</p><div className="row"><Button onClick={() => { setErr(false); buildNode(st.topic, node, st.profile, st.seen).then(setSteps).catch(() => setErr(true)); }}>Try again</Button><Button variant="secondary" to="/onboarding">Pick another topic</Button></div></div>}
       {!steps && !err && <LogoLoader />}
       <AnimatePresence mode="wait" initial={false}>{step && <motion.div key={i} {...(reduce ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: .16 } } : { ...stepSlide, exit: { x: -48, opacity: 0, transition: { duration: .16 } } })} className="stack" style={{ gap: 20 }}>
-        <StepView step={step} answer={answer} setAnswer={a => { setAnswer(a); setBo('listening'); }} verdict={verdict} locked={showFeedback} />
+        <BoCtx.Provider value={bo}><StepView step={step} answer={answer} setAnswer={a => { setAnswer(a); setBo('listening'); }} verdict={verdict} locked={showFeedback} /></BoCtx.Provider>
         <div>{gradable && !showFeedback && <HintBox hint={hint} used={hintUsed} text={hintFor(step)} onOpen={() => { setHint(true); setHintUsed(true); }} />}</div>
       </motion.div>}</AnimatePresence>
     </div></div>
-    <div className="lesson-bar" aria-live={verdict && !verdict.ok ? 'assertive' : 'polite'}>
+    <div className={'lesson-bar' + (verdict ? (verdict.ok ? ' ok' : ' bad') : '')} aria-live={verdict && !verdict.ok ? 'assertive' : 'polite'}>
       <AnimatePresence>{verdict && <motion.div key="fb" className={'feedback ' + (verdict.ok ? 'ok' : 'bad')} style={{ maxWidth: 720, margin: '0 auto 12px' }} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} transition={spring.sheet}>
         <div className="row" style={{ alignItems: 'flex-start' }}><Icon name={verdict.ok ? 'check' : 'x'} style={{ color: verdict.ok ? 'var(--bm-success-500)' : 'var(--bm-danger-500)', flex: 'none' }} stroke={3} />
           <div style={{ flex: 1 }}><div className="row" style={{ justifyContent: 'space-between' }}><b className="h4" style={{ color: verdict.ok ? 'var(--bm-success-500)' : 'var(--bm-danger-500)' }}>{verdict.ok ? 'Correct!' : 'Not yet'}{verdict.ok && <span className="num" style={{ marginLeft: 10, color: 'var(--bm-ink-700)', fontSize: 15 }}>+{hintUsed ? 1 : 2} XP</span>}</b>
@@ -98,11 +98,11 @@ function HintBox({ hint, used, text, onOpen }: { hint: boolean; used: boolean; t
 }
 
 /* ---------- Step views ---------- */
-function Prompt({ children }: { children: React.ReactNode }) { return <motion.h1 className="h2" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>{children}</motion.h1>; }
+function Prompt({ children }: { children: React.ReactNode }) { const bo = useContext(BoCtx); return <div className="promptrow"><Bo state={bo} size={96} /><motion.h1 className="bubble" style={{ flex: 1 }} initial={{ opacity: 0, scale: .92, x: -8 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={spring.bouncy}>{children}</motion.h1></div>; }
 export function StepView({ step, answer, setAnswer, verdict, locked }: { step: Step; answer: Answer; setAnswer: (a: Answer) => void; verdict: Verdict | null; locked: boolean }) {
   const reduce = useReduce();
   switch (step.type) {
-    case 'concept': return <div className="stack"><p className="caption">Concept</p><h1 className="h1"><Typewriter text={step.title} /></h1><motion.p className="body-l" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : .9 }}>{step.body}</motion.p>{step.code && <CodeBlock code={step.code} lang={step.lang} />}</div>;
+    case 'concept': return <div className="stack"><p className="caption">New idea</p><Prompt><Typewriter text={step.title} /></Prompt><motion.p className="body-l" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : .9 }}>{step.body}</motion.p>{step.code && <CodeBlock code={step.code} lang={step.lang} />}</div>;
     case 'choice': case 'predict': {
       const ok = verdict?.ok; const sel = answer as number | null;
       return <div className="stack"><Prompt>{step.prompt}</Prompt>

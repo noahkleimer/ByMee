@@ -9,7 +9,7 @@ const out = (p: string, s: string) => { mkdirSync(p.split('/').slice(0, -1).join
 const strip = (s: string, xmlns = true) => (xmlns ? s.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ') : s);
 const A = 'public/assets';
 const INK = '#1B1640', P = '#5B4CFF', Y = '#FFC93C';
-const marks = (v: 'full' | 'mono' | 'reversed') => strip(renderToStaticMarkup(h(Mark, { variant: v, size: 512 })));
+const marks = (v: 'full' | 'mono' | 'reversed') => strip(renderToStaticMarkup(h(Mark, { variant: v, size: 512 })).replace(/var\(--bm-ink-900\)/g, INK));
 const inner = (s: string) => s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/<title>.*?<\/title>/, '');
 const wm = (x: number, y: number, size: number, rev = false, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="${size}" letter-spacing="${-size * .02}"><tspan fill="${rev ? '#fff' : INK}">By</tspan><tspan fill="${rev ? '#fff' : P}">Me</tspan></text>`;
 

@@ -25,7 +25,7 @@ export const Button = forwardRef<HTMLButtonElement, BtnProps>(function Button({ 
   const move = (e: React.MouseEvent) => { if (!magnetic || reduce || !ref.current) return; const r = ref.current.getBoundingClientRect(); const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); mx.set(Math.max(-6, Math.min(6, dx / 8))); my.set(Math.max(-6, Math.min(6, dy / 8))); };
   const leave = () => { mx.set(0); my.set(0); };
   const cls = cx('btn', `btn-${variant}`, lg && 'btn-lg', block && 'btn-block', className);
-  const common = { whileHover: reduce || rest.disabled ? undefined : { y: -2 }, whileTap: rest.disabled ? undefined : { scale: .98 }, transition: spring.snappy, style: { x: mx, y: my, width: w } as any, onMouseMove: move, onMouseLeave: leave, className: cls };
+  const common = { whileHover: undefined, whileTap: rest.disabled ? undefined : { y: 4 }, transition: spring.snappy, style: { x: mx, y: my, width: w } as any, onMouseMove: move, onMouseLeave: leave, className: cls };
   const inner = <>
     <span style={{ opacity: loading || success ? 0 : 1, display: 'inline-flex', alignItems: 'center', gap: 8, transition: 'opacity .16s' }}>{children}</span>
     {loading && <span className="dots" style={{ position: 'absolute' }} aria-label="Loading"><i /><i /><i /></span>}
