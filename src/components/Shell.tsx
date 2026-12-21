@@ -77,6 +77,20 @@ export function BoDock() {
   </div>;
 }
 
+/** Phone header (like the mobile reference): avatar, name, level with XP bar, streak and gems. Hidden on tablets and up. */
+export function MobileHeader() {
+  const s = useStore(); const level = Math.floor(s.xp / 100) + 1; const pct = (s.xp % 100) / 100;
+  return <header className="mhead">
+    <div className="avatar" aria-hidden>{(s.user?.name || 'B').charAt(0).toUpperCase()}</div>
+    <div style={{ flex: 1, minWidth: 0 }}>
+      <div className="row" style={{ gap: 8 }}><b className="h4" style={{ color: 'var(--bm-ink-900)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.user?.name || 'Guest'}</b><span className="lvl">Lv {level}</span></div>
+      <div className="xpbar" role="progressbar" aria-label="Level progress" aria-valuenow={Math.round(pct * 100)} aria-valuemin={0} aria-valuemax={100}><i style={{ transform: `scaleX(${Math.max(pct, .02)})` }} /></div>
+    </div>
+    <span className="mstat" aria-label={`${s.streak.count} day streak`}><Asset name="streak-flame" size={22} />{s.streak.count}</span>
+    <span className="mstat" aria-label={`${s.gems} gems`}><Asset name="gem" size={22} />{s.gems}</span>
+  </header>;
+}
+
 export function Shell() {
   const loc = useLocation(); const reduce = useReduce(); const prev = useRef(loc.pathname); const dir = order.indexOf(loc.pathname) - order.indexOf(prev.current);
   useEffect(() => { prev.current = loc.pathname; }, [loc.pathname]);
@@ -84,6 +98,7 @@ export function Shell() {
   return <div className="shell">
     <SideNav />
     <div className="main">
+      <MobileHeader />
       <header className="topbar">
         <a href="/learn" className="show-sm" aria-label="ByMe"><Mark size={32} /></a>
         <h1 className="h4 show-sm" style={{ margin: 0 }}>{title}</h1>

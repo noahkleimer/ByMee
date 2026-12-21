@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Bo } from '../brand/Bo';
 import { Asset, Icon } from '../components/Icon';
-import { Button, EmptyState, Skeleton } from '../components/ui';
+import { Button, EmptyState, Ring, Skeleton } from '../components/ui';
 import { useStore } from '../features/store';
 import type { PathNode, Unit } from '../features/generator';
 import { useReduce, useAmbientPause } from '../motion/hooks';
@@ -38,7 +38,8 @@ function NodeButton({ node, status, theme, stars, onGo, launching }: { node: Pat
     <motion.button className={cx('node', status)} aria-label={`${node.title}, ${node.type} node, ${status === 'done' ? `completed with ${stars} stars` : status === 'locked' ? 'locked' : status === 'current' ? 'current, start' : 'available'}`} aria-disabled={locked}
       style={{ ['--n1' as any]: a, ['--n2' as any]: b }} onClick={onGo} whileHover={locked ? undefined : { scale: 1.06 }} whileTap={locked ? undefined : { scale: .94 }}
       animate={launching ? { scale: 1.4 } : { scale: 1 }} transition={spring.snappy}>
-      <Asset name={locked ? 'node-locked' : icon[node.type]} size={38} />
+      <Hex fill={locked ? 'var(--bm-ink-200)' : a} shade={locked ? 'var(--bm-ink-300)' : b} current={status === 'current'} />
+      <span style={{ position: 'relative', display: 'grid', placeItems: 'center' }}><Asset name={locked ? 'node-locked' : icon[node.type]} size={38} /></span>
       {status === 'current' && <span className="glowring" aria-hidden />}
     </motion.button>
     {status === 'current' && <span className="startpill" style={{ ['--n1' as any]: a }}>Start</span>}
@@ -76,13 +77,15 @@ export default function Learn() {
     setLaunching(n.id); setTimeout(() => nav(`/lesson/${n.id}`), reduce ? 0 : 320);
   };
   const cur = flat[firstOpen]; const hour = new Date().getHours();
+  const curUi = s.path.findIndex(u => u.nodes.some(n => n.id === cur?.id)); const curU = curUi >= 0 ? s.path[curUi] : null; const curDone = curU ? curU.nodes.filter(n => n.id in s.stars).length : 0;
   const hi = s.user?.guest ? 'Welcome back.' : `Good ${hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}${s.user?.name ? `, ${s.user.name.split(' ')[0]}` : ''}.`;
   const dots = useAmbientPause<HTMLDivElement>(); const { scrollY } = useScroll(); const dy = useTransform(scrollY, [0, 3000], [0, reduce ? 0 : 1200 * .4]);
   if (!s.path.length) return <EmptyState art={<Bo state="idle" size={96} />} title="No path yet" body="Pick a topic and we will build your first path." cta="Choose a topic" to="/onboarding" />;
   const next = energy < 5 && !s.superOn ? 20 * 60 * 1000 - ((now - s.energy.ts) % (20 * 60 * 1000)) : 0;
   return <div>
     <motion.div animate={{ opacity: launching ? .25 : 1, filter: launching ? 'blur(4px)' : 'blur(0px)' }} transition={{ duration: .3 }}>
-      <h1 className="h1" style={{ marginBottom: 20 }}>{hi}</h1>
+      <h1 className="h1 greet" style={{ marginBottom: 20 }}>{hi}</h1>
+      {cur && curU && <UnitBanner node={cur} unitIdx={curUi} unit={curU} done={curDone} onGo={() => go(cur, 'current')} />}
       {!cur && <div className="card" style={{ marginBottom: 20 }}><h2 className="h3">Path complete.</h2><p className="muted">You finished every node on this path.</p></div>}
       {ev && <Link to="/events" className="card card-hover row" style={{ textDecoration: 'none', marginBottom: 20, color: '#fff', background: ev.colors[0], borderColor: ev.colors[0] }}>
         <motion.span animate={reduce ? {} : { y: [0, -6, 0] }} transition={{ duration: 1.6, repeat: Infinity }} style={{ display: 'inline-flex' }}><Icon name="gift" size={36} /></motion.span>
@@ -98,3 +101,20 @@ export default function Learn() {
   </div>;
 }
 export { Skeleton };
+
+const HEX = '50,4 92,27 92,73 50,96 8,73 8,27';
+/** Hexagon node body with a solid 3D underside (drawn, not an icon from another app). */
+function Hex({ fill, shade, current }: { fill: string; shade: string; current: boolean }) {
+  return <svg viewBox="0 0 100 104" aria-hidden style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible' }}>
+    <polygon points={HEX} transform="translate(0 7)" fill={shade} stroke={shade} strokeWidth={10} strokeLinejoin="round" />
+    <polygon points={HEX} fill={fill} stroke={fill} strokeWidth={10} strokeLinejoin="round" />
+    {current && <polygon points={HEX} transform="translate(50 52) scale(1.16) translate(-50 -52)" fill="none" stroke={fill} strokeOpacity={.4} strokeWidth={6} strokeLinejoin="round" />}
+  </svg>;
+}
+/** Big "today" banner in the unit colour; tapping it starts the current node. Shows unit progress as a ring. */
+function UnitBanner({ node, unit, unitIdx, done, onGo }: { node: PathNode; unit: Unit; unitIdx: number; done: number; onGo: () => void }) {
+  const [a, b] = unitThemes[unit.theme % 6]; const v = unit.nodes.length ? done / unit.nodes.length : 0;
+  return <button className="mbanner" style={{ background: a, boxShadow: `inset 0 -6px 0 ${b}` }} onClick={onGo} aria-label={`Start ${node.title}`}>
+    <div style={{ flex: 1, minWidth: 0 }}><p className="caption" style={{ color: 'rgba(255,255,255,.9)' }}>Unit {unitIdx + 1} · {unit.title}</p><h2 className="h2" style={{ color: '#fff', margin: '4px 0 0' }}>{node.title}</h2></div>
+    <Ring value={v} size={64} label="Unit progress" /></button>;
+}
