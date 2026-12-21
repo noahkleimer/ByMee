@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Bo } from '../brand/Bo';
 import { Asset, Icon } from '../components/Icon';
-import { Button, EmptyState, Ring, Skeleton } from '../components/ui';
+import { Button, EmptyState, Ring, Skeleton, StarField } from '../components/ui';
 import { useStore } from '../features/store';
 import type { PathNode, Unit } from '../features/generator';
 import { useReduce, useAmbientPause } from '../motion/hooks';
@@ -53,13 +53,14 @@ function UnitPath({ unit, ui, startIdx, statusOf, stars, onGo, launching }: { un
   const pts = unit.nodes.map((_, i) => ({ x: 200 + OFFS[i % OFFS.length], y: i * ROW + 76 }));
   const ref = useRef<SVGSVGElement>(null);
   const seg = (i: number) => { const p = pts[i], q = pts[i + 1], m = (p.y + q.y) / 2; return `M${p.x} ${p.y} C${p.x} ${m}, ${q.x} ${m}, ${q.x} ${q.y}`; };
-  return <div className="nodes" style={{ height: unit.nodes.length * ROW + 8, padding: 0 }}>
+  return <div className="nodes" style={{ height: unit.nodes.length * ROW + 72, padding: 0 }}>
     <div style={{ position: 'relative', width: 400, maxWidth: '100%', height: '100%', margin: '0 auto' }}>
       <svg ref={ref} width="400" height={unit.nodes.length * ROW} style={{ position: 'absolute', inset: 0 }} aria-hidden>
         {unit.nodes.slice(0, -1).map((_, i) => { const st = statusOf(startIdx + i), nx = statusOf(startIdx + i + 1); const filled = st === 'done' && nx !== 'locked' && (nx === 'done' || nx === 'current'); const flow = st === 'current' || (st === 'done' && nx === 'current');
           return <MPath key={i} d={seg(i)} fill="none" strokeWidth={6} strokeLinecap="round" stroke={filled ? 'var(--bm-accent-400)' : 'var(--bm-ink-200)'} strokeDasharray={filled ? undefined : '10 14'} style={flow && !filled && !reduce ? { animation: 'bm-dash-flow 1.2s linear infinite' } : undefined}
             pathLength={filled ? 1 : undefined} initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: (ui * 5 + i) * .08, duration: .5 }} />; })}
       </svg>
+      <img className="unitchest" src="/assets/icons/chest.svg" alt="" style={{ position: 'absolute', left: 200 - 32, top: unit.nodes.length * ROW - 8 }} width={64} height={64} />
       {unit.nodes.map((n, i) => <div key={n.id} style={{ position: 'absolute', left: pts[i].x, top: i * ROW, transform: 'translateX(-50%)', width: 120 }}>
         <NodeButton node={n} status={statusOf(startIdx + i)} theme={unit.theme} stars={stars[n.id] ?? 1} onGo={() => onGo(n, statusOf(startIdx + i))} launching={launching === n.id} /></div>)}
     </div></div>;
@@ -87,13 +88,15 @@ export default function Learn() {
       <h1 className="h1 greet" style={{ marginBottom: 20 }}>{hi}</h1>
       {cur && curU && <UnitBanner node={cur} unitIdx={curUi} unit={curU} done={curDone} onGo={() => go(cur, 'current')} />}
       {!cur && <div className="card" style={{ marginBottom: 20 }}><h2 className="h3">Path complete.</h2><p className="muted">You finished every node on this path.</p></div>}
-      {ev && <Link to="/events" className="card card-hover row" style={{ textDecoration: 'none', marginBottom: 20, color: '#fff', background: ev.colors[0], borderColor: ev.colors[0] }}>
+      {ev && <Link to="/events" className="card card-hover row evbig" style={{ textDecoration: 'none', marginBottom: 20, color: '#fff', background: ev.colors[0], borderColor: ev.colors[0] }}>
         <motion.span animate={reduce ? {} : { y: [0, -6, 0] }} transition={{ duration: 1.6, repeat: Infinity }} style={{ display: 'inline-flex' }}><Icon name="gift" size={36} /></motion.span>
         <div style={{ flex: 1 }}><h2 className="h3" style={{ color: '#fff' }}>{ev.name}</h2><p className="body-s" style={{ opacity: .9 }}>{ev.rewards}</p></div><span className="btn btn-accent">See today's gift</span></Link>}
       {!s.superOn && energy < 5 && <p className="body-s muted" style={{ marginBottom: 12 }}>Next energy in <b className="num">{fmtMs(next)}</b>.</p>}
     </motion.div>
     <div className="pathwrap" ref={dots}>
-      <motion.div className="dotgrid" style={{ y: dy }} aria-hidden />
+      <motion.div className="dotgrid" style={{ y: dy }} aria-hidden /><StarField />
+      {ev && <Link to="/events" className="sidetile" aria-label={`${ev.name} event`}><Icon name="gift" size={30} /><span>Event</span><i className="reddot" /></Link>}
+      <div className="pathbo" aria-hidden><Bo state="idle" size={96} /></div>
       <motion.div animate={{ opacity: launching ? .25 : 1, filter: launching ? 'blur(4px)' : 'blur(0px)' }} transition={{ duration: .3 }}>
         {(() => { let idx = 0; return s.path.map((u, ui) => { const start = idx; idx += u.nodes.length; const done = u.nodes.filter(n => n.id in s.stars).length;
           return <section key={u.id} className="unit" aria-label={u.title}><UnitHead unit={u} idx={ui} done={done} /><UnitPath unit={u} ui={ui} startIdx={start} statusOf={statusOf} stars={s.stars} onGo={go} launching={launching} /></section>; }); })()}

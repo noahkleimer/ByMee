@@ -119,3 +119,12 @@ h1.h1 { font-size: 30px; line-height: 36px; }
   .boDock svg { width:64px !important; height:auto !important; }
   .mbanner h2 { font-size:22px; line-height:28px; }
 }
+
+.sidetile { position:absolute; left:0; top:24px; z-index:5; width:76px; height:76px; border-radius:16px; background: var(--bm-ink-100); border:2px solid var(--bm-ink-200); box-shadow:0 4px 0 var(--bm-ink-200); display:grid; place-items:center; color: var(--bm-ink-900); text-decoration:none; font-weight:900; font-size:13px; }
+.sidetile svg { color:#F0476A; } .reddot { position:absolute; top:-5px; right:-5px; width:14px; height:14px; border-radius:50%; background:#F0476A; border:2px solid var(--bm-canvas); }
+.pathbo { position:absolute; right:4%; top:300px; z-index:4; pointer-events:none; }
+.unitchest { opacity:.85; }
+.starfield { display:none; }
+[data-theme="dark"] .starfield { display:block; }
+@media (max-width:767px) { .evbig { display:none !important; } .boDock { display:none; } }
+@media (min-width:768px) { .sidetile, .pathbo { display:none; } }
