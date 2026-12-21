@@ -74,15 +74,15 @@ export function Bo({ state = 'idle', size = 96, animated = true, className, kind
             ? [22, 40, 60, 80, 98].map((x, i) => <path key={x} d={`M${x} 100 q${i % 2 ? 6 : -6} 12 ${i % 2 ? -2 : 2} 18`} stroke={t.arm} strokeWidth={9} strokeLinecap="round" fill="none" style={live ? { transformOrigin: `${x}px 100px`, animation: `bm-sway ${1.4 + i * .15}s ease-in-out infinite` } : undefined} />)
             : <><ellipse cx={44} cy={115} rx={11} ry={6} fill={t.feet} stroke={INK} strokeWidth={3} /><ellipse cx={76} cy={115} rx={11} ry={6} fill={t.feet} stroke={INK} strokeWidth={3} /></>}
           <Behind kind={kind} t={t} live={live} />
-          <g style={{ transformOrigin: '16px 80px', transform: `rotate(${armL}deg)`, transition: 'transform .3s' }}><ellipse cx={11} cy={84} rx={8} ry={13} fill={t.arm} stroke={INK} strokeWidth={3} /></g>
-          <g style={{ transformOrigin: '104px 80px', transform: `rotate(${armR}deg)`, transition: 'transform .3s', animation: live && (wave || state === 'celebrating') ? 'bm-wave-arm .5s ease-in-out infinite alternate' : undefined }}><ellipse cx={109} cy={84} rx={8} ry={13} fill={t.arm} stroke={INK} strokeWidth={3} /></g>
+          <g style={{ transformOrigin: '16px 80px', transform: `rotate(${armL}deg)`, transition: 'transform .3s' }}>{kind === 'penguin' ? <path d="M20 64 C4 76 0 98 6 110 C14 102 22 88 24 72 Z" fill={t.arm} stroke={INK} strokeWidth={3} strokeLinejoin="round" /> : <ellipse cx={11} cy={84} rx={8} ry={13} fill={t.arm} stroke={INK} strokeWidth={3} />}</g>
+          <g style={{ transformOrigin: '104px 80px', transform: `rotate(${armR}deg)`, transition: 'transform .3s', animation: live && (wave || state === 'celebrating') ? 'bm-wave-arm .5s ease-in-out infinite alternate' : undefined }}>{kind === 'penguin' ? <path d="M100 64 C116 76 120 98 114 110 C106 102 98 88 96 72 Z" fill={t.arm} stroke={INK} strokeWidth={3} strokeLinejoin="round" /> : <ellipse cx={109} cy={84} rx={8} ry={13} fill={t.arm} stroke={INK} strokeWidth={3} />}</g>
           {kind === 'penguin' && <path d="M60 30 C50 20 58 8 70 13 C62 15 62 22 68 28" stroke={INK} strokeWidth={4} strokeLinecap="round" fill="none" style={live ? { transformOrigin: '60px 30px', animation: 'bm-sway 1.8s ease-in-out infinite' } : undefined} />}
-          <ellipse cx={60} cy={72} rx={49} ry={46} fill={t.body} stroke={INK} strokeWidth={3.5} />
+          {kind === 'penguin' ? <path d="M60 18 C90 18 104 46 104 78 C104 106 86 120 60 120 C34 120 16 106 16 78 C16 46 30 18 60 18 Z" fill={t.body} stroke={INK} strokeWidth={3.5} /> : <ellipse cx={60} cy={72} rx={49} ry={46} fill={t.body} stroke={INK} strokeWidth={3.5} />}
           <Face kind={kind} t={t} />
           <text x={60} y={104} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight={700} fontSize={13} fill={INK} opacity={.55}>{'{ }'}</text>
           <circle cx={30} cy={80} r={6} fill={CHEEK} opacity={.5} /><circle cx={90} cy={80} r={6} fill={CHEEK} opacity={.5} />
           <g style={live ? { animation: 'bm-blink 4s infinite', transformOrigin: '60px 60px' } : undefined}><Eyes s={state} /></g>
-          <Mouth s={state} />
+          {kind === 'penguin' ? <Beak s={state} /> : <Mouth s={state} />}
           <Front kind={kind} />
           {state === 'proud' && [[22, 26, 6], [98, 22, 5], [84, 8, 4], [36, 8, 4]].map(([x, y, r], i) => <motion.polygon key={i} points={star(x, y, r)} fill="#F7931E" initial={live ? { scale: 0 } : false} animate={live ? { scale: [0, 1.2, 1] } : undefined} transition={{ delay: i * .08, duration: .7 }} style={{ transformOrigin: `${x}px ${y}px` }} />)}
           {state === 'oops' && <motion.path d="M98 36 q6 9 0 14 q-6 -5 0 -14z" fill="#7DD3FC" stroke={INK} strokeWidth={1.5} initial={{ y: 0, opacity: 1 }} animate={live ? { y: 14, opacity: 0 } : { opacity: 1 }} transition={{ duration: .6, ease: 'easeIn' }} />}
@@ -107,7 +107,7 @@ function Behind({ kind, t, live }: { kind: TeacherKind; t: Look; live: boolean }
 /** Face and belly patch on top of the body. */
 function Face({ kind, t }: { kind: TeacherKind; t: Look }) {
   switch (kind) {
-    case 'penguin': return <path d="M60 40 C40 30 18 46 20 74 C22 104 40 116 60 116 C80 116 98 104 100 74 C102 46 80 30 60 40 Z" fill={t.belly} />;
+    case 'penguin': return <><path d="M60 50 C54 40 44 37 37 40 C27 44 24 56 27 68 C22 80 24 100 34 110 C42 117 52 118 60 118 C68 118 78 117 86 110 C96 100 98 80 93 68 C96 56 93 44 83 40 C76 37 66 40 60 50 Z" fill={t.belly} /></>;
     case 'owl': return <><ellipse cx={60} cy={92} rx={28} ry={22} fill={t.belly} /><circle cx={45} cy={60} r={18} fill={t.belly} /><circle cx={75} cy={60} r={18} fill={t.belly} /></>;
     case 'fox': return <path d="M22 66 C34 70 46 78 60 96 C74 78 86 70 98 66 C100 100 82 116 60 116 C38 116 20 100 22 66 Z" fill={t.belly} />;
     case 'robot': return <><rect x={26} y={42} width={68} height={52} rx={16} fill="#D8F1FF" stroke={INK} strokeWidth={3} /><circle cx={22} cy={100} r={3} fill={INK} /><circle cx={98} cy={100} r={3} fill={INK} /></>;
@@ -117,8 +117,22 @@ function Face({ kind, t }: { kind: TeacherKind; t: Look }) {
 /** Small details in front: beaks, noses, whiskers. */
 function Front({ kind }: { kind: TeacherKind }) {
   switch (kind) {
-    case 'penguin': case 'owl': return <path d="M53 73 L60 68 L67 73 L60 79 Z" fill={ORANGE} stroke={INK} strokeWidth={2} strokeLinejoin="round" />;
+    case 'owl': return <path d="M53 73 L60 68 L67 73 L60 79 Z" fill={ORANGE} stroke={INK} strokeWidth={2} strokeLinejoin="round" />;
     case 'fox': case 'cat': return <><ellipse cx={60} cy={74} rx={4.5} ry={3.5} fill={INK} />{kind === 'cat' && <g stroke={INK} strokeWidth={2} strokeLinecap="round" opacity={.7}><line x1={20} y1={76} x2={36} y2={78} /><line x1={20} y1={84} x2={36} y2={82} /><line x1={100} y1={76} x2={84} y2={78} /><line x1={100} y1={84} x2={84} y2={82} /></g>}</>;
     default: return null;
   }
+}
+
+/** Penguin beak: closed when calm, open when happy or surprised. */
+function Beak({ s }: { s: BoState }) {
+  const open = s === 'happy' || s === 'proud' || s === 'waving' || s === 'celebrating' || s === 'oops';
+  if (!open) return <path d="M48 76 Q60 66 72 76 Q60 86 48 76 Z" fill={ORANGE} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />;
+  const drop = s === 'oops' ? 8 : s === 'celebrating' ? 16 : 13;
+  return <g strokeLinejoin="round">
+    <path d={`M50 80 Q60 ${80 + drop + 6} 70 80 Z`} fill="#7A2E1F" />
+    <path d={`M52 81 Q60 ${80 + drop} 68 81 Q60 ${86} 52 81 Z`} fill="#FF7A8A" />
+    <path d={`M48 77 Q60 ${80 + drop + 8} 72 77`} fill="none" stroke={INK} strokeWidth={2.5} />
+    <path d="M46 77 Q60 64 74 77 Q60 82 46 77 Z" fill={ORANGE} stroke={INK} strokeWidth={2.5} />
+    <path d={`M50 81 Q60 ${80 + drop + 7} 70 81 L67 80 Q60 ${80 + drop + 3} 53 80 Z`} fill={ORANGE} stroke={INK} strokeWidth={2} />
+  </g>;
 }
