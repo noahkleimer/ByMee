@@ -28,6 +28,7 @@ interface State {
   addXp: (n: number) => void; addGems: (n: number) => void; addCorrect: () => void;
   claimQuest: (id: string, gems: number) => void; buy: (id: string, price: number) => boolean; claimChest: () => void;
   openChest: (reason: string) => void;
+  unitChests: string[]; openUnitChest: (unitId: string, title: string) => void;
   toast: (kind: Toast['kind'], text: string) => void; dismissToast: (id: number) => void;
 }
 let tid = 1;
@@ -45,7 +46,7 @@ export const useStore = create<State>()(persist((set, get) => ({
   topic: '', profile: {}, onboarded: false, path: [], stars: {}, seen: {}, mistakes: [],
   xp: 0, gems: 25, energy: { v: ENERGY_MAX, ts: Date.now() }, superOn: false,
   streak: { count: 0, last: '', freezes: 0, best: 0 }, days: {}, daily: freshDaily(), weekNodes: 0, week: '',
-  eventClaims: [], owned: [], equipped: null, achievements: [], accuracy: [], toasts: [], pendingChest: null,
+  eventClaims: [], owned: [], equipped: null, achievements: [], accuracy: [], toasts: [], pendingChest: null, unitChests: [],
 
   signIn: (name, guest = false) => set({ user: { name, guest, joined: get().user?.joined ?? Date.now() } }),
   signOut: () => set({ user: null }),
@@ -99,6 +100,7 @@ export const useStore = create<State>()(persist((set, get) => ({
   }),
   buy: (id, price) => { const s = get(); if (s.gems < price || s.owned.includes(id)) return false; set({ gems: s.gems - price, owned: [...s.owned, id], equipped: id }); return true; },
   openChest: reason => set({ pendingChest: { reason, rewards: weighted() } }),
+  openUnitChest: (unitId, title) => { if (get().unitChests.includes(unitId)) return; set(s => ({ unitChests: [...s.unitChests, unitId] })); get().openChest(`${title} complete`); },
   claimChest: () => { const c = get().pendingChest; if (!c) return; set(s => {
     let { gems, xp } = s; const st = { ...s.streak };
     c.rewards.forEach(r => { if (r.kind === 'gem') gems += r.amount; if (r.kind === 'xp') xp += r.amount; if (r.kind === 'freeze') st.freezes += 1; });

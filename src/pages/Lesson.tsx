@@ -13,6 +13,7 @@ import { useStore } from '../features/store';
 import { useReduce } from '../motion/hooks';
 import { spring } from '../motion/motion';
 import { stepSlide } from '../motion/variants';
+import { Burst } from '../components/Celebrate';
 
 import { createContext, useContext } from 'react';
 const BoCtx = createContext<{ state: BoState; kind: TeacherKind }>({ state: 'idle', kind: 'penguin' });
@@ -30,7 +31,7 @@ export default function Lesson() {
   const [hint, setHint] = useState(false); const [hintUsed, setHintUsed] = useState(false); const [xp, setXp] = useState(0);
   const [firstTry, setFirstTry] = useState(0); const [graded, setGraded] = useState(0); const [attempts, setAttempts] = useState(0);
   const [bo, setBo] = useState<BoState>('idle'); const [say, setSay] = useState<string | null>(null); const [leave, setLeave] = useState(false);
-  const [why, setWhy] = useState(false); const [lock, setLock] = useState(false); const [done, setDone] = useState(0); const spent = useRef(false); const t0 = useRef(Date.now()); const sayT = useRef<number>();
+  const [why, setWhy] = useState(false); const [combo, setCombo] = useState(0); const [lock, setLock] = useState(false); const [done, setDone] = useState(0); const spent = useRef(false); const t0 = useRef(Date.now()); const sayT = useRef<number>();
 
   useEffect(() => {
     if (!node) return; if (!spent.current) { if (!st.spendEnergy()) { st.toast('warning', 'Out of energy. It refills over time.'); nav('/learn', { replace: true }); return; } spent.current = true; }
@@ -49,8 +50,8 @@ export default function Lesson() {
     setTimeout(() => {
       setVerdict(v); setAttempts(a => a + 1); st.markSeen(promptOf(step));
       if (attempts === 0) setGraded(g => g + 1);
-      if (v.ok) { if (attempts === 0) setFirstTry(f => f + 1); const gain = hintUsed ? 1 : 2; setXp(x => x + gain); st.addCorrect(); setBo(firstTry + 1 === graded + 1 && i === total - 1 ? 'proud' : 'happy'); reactSay(good[Math.floor(Math.random() * good.length)]); navigator.vibrate?.(20); }
-      else { setBo('oops'); reactSay(bad[Math.floor(Math.random() * bad.length)]); navigator.vibrate?.([30, 40, 30]); if (attempts === 0) st.addMistake({ id: `${node.id}:${promptOf(step)}`, step, given: JSON.stringify(answer), at: Date.now() }); }
+      if (v.ok) { setCombo(c => attempts === 0 ? c + 1 : 0); if (attempts === 0) setFirstTry(f => f + 1); const gain = hintUsed ? 1 : 2; setXp(x => x + gain); st.addCorrect(); setBo(firstTry + 1 === graded + 1 && i === total - 1 ? 'proud' : 'happy'); reactSay(good[Math.floor(Math.random() * good.length)]); navigator.vibrate?.(20); }
+      else { setCombo(0); setBo('oops'); reactSay(bad[Math.floor(Math.random() * bad.length)]); navigator.vibrate?.([30, 40, 30]); if (attempts === 0) st.addMistake({ id: `${node.id}:${promptOf(step)}`, step, given: JSON.stringify(answer), at: Date.now() }); }
     }, reduce ? 0 : 400);
   };
   const retry = () => { setVerdict(null); setAnswer(step?.type === 'reorder' ? shuffled(step.lines) : null); setBo('idle'); };
@@ -78,7 +79,9 @@ export default function Lesson() {
     </div></div>
     <div className={'lesson-bar' + (verdict ? (verdict.ok ? ' ok' : ' bad') : '')} aria-live={verdict && !verdict.ok ? 'assertive' : 'polite'}>
       <AnimatePresence>{verdict && <motion.div key="fb" className={'feedback ' + (verdict.ok ? 'ok' : 'bad')} style={{ maxWidth: 720, margin: '0 auto 12px' }} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} transition={spring.sheet}>
-        <div className="row" style={{ alignItems: 'flex-start' }}><Icon name={verdict.ok ? 'check' : 'x'} style={{ color: verdict.ok ? 'var(--bm-success-500)' : 'var(--bm-danger-500)', flex: 'none' }} stroke={3} />
+        <div className="row" style={{ alignItems: 'flex-start', position: 'relative' }}>
+          {verdict.ok && combo >= 3 && <motion.span className="combo" initial={{ scale: 0, rotate: -12 }} animate={{ scale: [0, 1.3, 1], rotate: [-12, 6, 0] }} transition={{ duration: .5 }}>{combo} in a row!<Burst count={12} radius={60} size={7} /></motion.span>}
+          <motion.span style={{ position: 'relative', display: 'inline-flex', flex: 'none' }} initial={{ scale: 0, rotate: -45 }} animate={{ scale: [0, 1.4, 1], rotate: 0 }} transition={{ duration: .45 }}><Icon name={verdict.ok ? 'check' : 'x'} style={{ color: verdict.ok ? 'var(--bm-success-500)' : 'var(--bm-danger-500)' }} stroke={3} />{verdict.ok && <Burst count={10} radius={46} size={7} colors={['#2BD46B', '#FFC93C', '#7DF0A6']} />}</motion.span>
           <div style={{ flex: 1 }}><div className="row" style={{ justifyContent: 'space-between' }}><b className="h4" style={{ color: verdict.ok ? 'var(--bm-success-500)' : 'var(--bm-danger-500)' }}>{verdict.ok ? 'Correct!' : 'Not yet'}{verdict.ok && <span className="num" style={{ marginLeft: 10, color: 'var(--bm-ink-700)', fontSize: 15 }}>+{hintUsed ? 1 : 2} XP</span>}</b>
             {verdict.ok && <button className="btn btn-secondary" style={{ height: 32, padding: '0 14px', fontSize: 14 }} aria-expanded={why} onClick={() => setWhy(w => !w)}>Why?</button>}</div>{!verdict.ok && <span className="sr-only"> Incorrect.</span>}
           <motion.div initial={false} animate={{ height: !verdict.ok || why ? 'auto' : 0, opacity: !verdict.ok || why ? 1 : 0 }} transition={spring.settle} style={{ overflow: 'hidden' }}><p style={{ color: 'var(--bm-ink-700)', marginTop: 4 }}>{verdict.why}</p></motion.div></div></div></motion.div>}</AnimatePresence>

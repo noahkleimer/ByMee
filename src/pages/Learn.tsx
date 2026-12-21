@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Burst } from '../components/Celebrate';
 import { Bo, teacherFor, TEACHERS } from '../brand/Bo';
 import { Asset, Icon } from '../components/Icon';
 import { EmptyState, Skeleton } from '../components/ui';
@@ -11,7 +12,7 @@ import { spring } from '../motion/motion';
 import { unitThemes, cx } from '../lib/util';
 
 type Status = 'locked' | 'current' | 'done';
-const ROW = 118;                       // vertical distance between stops
+const ROW = 140;                       // vertical distance between stops
 const WAVE = [0, -80, -115, -80, 0, 80, 115, 80]; // zig-zag offsets from the centre line
 const icon: Record<string, string> = { lesson: 'node-lesson', bug: 'node-bug', project: 'node-project', boss: 'node-boss' };
 const typeName: Record<string, string> = { lesson: 'Lesson', bug: 'Bug hunt', project: 'Project', boss: 'Boss round' };
@@ -31,25 +32,40 @@ function Chapter({ unit, idx, done, sticky }: { unit: Unit; idx: number; done: n
   </div>;
 }
 
-function Stop({ node, status, theme, stars, onGo, launching }: { node: PathNode; status: Status; theme: number; stars: number; onGo: () => void; launching: boolean }) {
-  const [a, b] = unitThemes[theme % 6]; const reduce = useReduce();
+function Stop({ node, status, theme, stars, onGo, launching, fresh, unlocked }: { node: PathNode; status: Status; theme: number; stars: number; onGo: () => void; launching: boolean; fresh?: boolean; unlocked?: boolean }) {
+  const [a, b] = unitThemes[theme % 6]; const reduce = useReduce(); const ref = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (fresh) ref.current?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }, [fresh]);
   const label = `${node.title}, ${typeName[node.type]}, ${status === 'done' ? `done with ${stars} stars` : status === 'locked' ? 'locked' : 'start now'}`;
   return <>
-    {status === 'done' && <div className="stars" aria-hidden>{[0, 1, 2].map(i => <span key={i} style={{ opacity: i < stars ? 1 : .2 }}><Asset name="xp-star" size={16} /></span>)}</div>}
-    <motion.button className={cx('orb', status)} aria-label={label} aria-disabled={status === 'locked'} onClick={onGo}
+    {status === 'done' && <div className="stars" aria-hidden>{[0, 1, 2].map(i => <motion.span key={i} style={{ opacity: i < stars ? 1 : .2, display: 'inline-flex' }} initial={fresh && !reduce ? { scale: 0, y: 30 } : false} animate={{ scale: 1, y: 0 }} transition={{ ...spring.bouncy, delay: .5 + i * .15 }}><Asset name="xp-star" size={16} /></motion.span>)}</div>}
+    <motion.button ref={ref} className={cx('orb', status)} aria-label={label} aria-disabled={status === 'locked'} onClick={onGo}
       style={{ ...(status === 'locked' ? {} : { ['--o1' as any]: a, ['--o2' as any]: b }), ...(node.type === 'boss' && status !== 'locked' ? { width: 92, height: 86 } : {}) }}
-      animate={launching ? { scale: 1.35 } : status === 'current' && !reduce ? { y: [0, -5, 0] } : { scale: 1 }}
-      transition={launching ? spring.snappy : { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}>
+      animate={launching ? { scale: 1.35 } : fresh && !reduce ? { scale: [1, 1.3, .9, 1.05, 1] } : status === 'current' && !reduce ? { y: [0, -5, 0] } : { scale: 1 }}
+      transition={launching ? spring.snappy : fresh ? { duration: .7, delay: .2 } : { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}>
       {status === 'current' && <span className="halo" aria-hidden />}
       {status === 'current' && <motion.span className="callout" aria-hidden initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={spring.bouncy}>Start</motion.span>}
-      <img src={`/assets/icons/${status === 'locked' ? 'node-locked' : icon[node.type]}.svg`} alt="" />
+      <motion.img src={`/assets/icons/${status === 'locked' ? 'node-locked' : icon[node.type]}.svg`} alt="" initial={unlocked && !reduce ? { scale: 0, rotate: -90 } : false} animate={{ scale: 1, rotate: 0 }} transition={{ ...spring.bouncy, delay: 1.1 }} />
+      {unlocked && !reduce && <motion.span className="unlock-lock" aria-hidden initial={{ opacity: 1 }} animate={{ rotate: [0, -14, 14, -14, 14, 0], y: [0, 0, 0, 0, 0, -60], scale: [1, 1, 1, 1, 1.2, .2], opacity: [1, 1, 1, 1, 1, 0] }} transition={{ duration: 1.1, delay: .3, times: [0, .15, .3, .45, .6, 1] }}><img src="/assets/icons/node-locked.svg" alt="" style={{ filter: 'none' }} /></motion.span>}
+      {fresh && <Burst count={16} radius={80} size={9} delay={.3} />}
+      {unlocked && <Burst count={12} radius={70} size={8} delay={1.1} colors={['#FFFFFF', '#FFC93C', '#7B6CFF']} />}
     </motion.button>
-    <span className="lbl">{node.title}</span>
+    <span className={cx('lbl', status === 'done' && 'done')}>{node.title}</span>
   </>;
 }
 
 /** One unit's trail: stops placed on a wave, connected by a dotted line, Bo sitting beside the trail, chest at the end. */
-function Trail({ unit, ui, start, statusOf, stars, onGo, launching }: { unit: Unit; ui: number; start: number; statusOf: (i: number) => Status; stars: Record<string, number>; onGo: (n: PathNode, s: Status) => void; launching: string | null }) {
+function UnitChest({ unit, ready }: { unit: Unit; ready: boolean }) {
+  const s = useStore(); const reduce = useReduce(); const opened = s.unitChests.includes(unit.id);
+  const label = opened ? 'Unit chest, opened' : ready ? 'Open the unit chest' : 'Unit chest, locked until the unit is done';
+  return <motion.button className="orb chestorb" aria-label={label} aria-disabled={!ready || opened} onClick={() => { if (ready && !opened) s.openUnitChest(unit.id, unit.title); else if (!ready) s.toast('info', 'Finish every level in this unit to open the chest.'); }}
+    animate={ready && !opened && !reduce ? { y: [0, -10, 0], rotate: [0, -6, 6, -4, 0] } : {}} transition={{ duration: 1.4, repeat: Infinity, repeatDelay: .6 }}
+    style={{ filter: ready ? (opened ? 'saturate(.5) opacity(.7)' : 'drop-shadow(0 0 18px rgba(255,201,60,.8))') : 'grayscale(1) opacity(.5)', cursor: ready && !opened ? 'pointer' : 'default' }}>
+    {ready && !opened && <span className="callout" style={{ ['--o1' as any]: '#FF9F1C' }}>Open!</span>}
+    <img src={opened ? '/assets/rewards/chest-open.png' : '/assets/icons/chest.svg'} alt="" width={76} height={76} style={{ filter: 'none', width: 76, height: 76 }} />
+  </motion.button>;
+}
+
+function Trail({ unit, ui, start, statusOf, stars, onGo, launching, justDone }: { unit: Unit; ui: number; start: number; statusOf: (i: number) => Status; stars: Record<string, number>; onGo: (n: PathNode, s: Status) => void; launching: string | null; justDone?: string }) {
   const W = 380, cx0 = W / 2, n = unit.nodes.length, H = (n + 1) * ROW + 90;
   const pts = unit.nodes.map((_, i) => ({ x: cx0 + WAVE[i % WAVE.length], y: 90 + i * ROW + 36 }));
   const chest = { x: cx0 + WAVE[n % WAVE.length], y: 90 + n * ROW + 36 };
@@ -63,10 +79,9 @@ function Trail({ unit, ui, start, statusOf, stars, onGo, launching }: { unit: Un
       <path d={d} fill="none" stroke="var(--bm-line)" strokeWidth={10} strokeLinecap="round" strokeDasharray="2 22" />
     </svg>
     {unit.nodes.map((node, i) => <div key={node.id} className="stop" style={{ left: `${(pts[i].x / W) * 100}%`, top: pts[i].y - 36 }}>
-      <Stop node={node} status={statusOf(start + i)} theme={unit.theme} stars={stars[node.id] ?? 1} onGo={() => onGo(node, statusOf(start + i))} launching={launching === node.id} /></div>)}
+      <Stop node={node} status={statusOf(start + i)} theme={unit.theme} stars={stars[node.id] ?? 1} onGo={() => onGo(node, statusOf(start + i))} launching={launching === node.id} fresh={justDone === node.id} unlocked={!!justDone && i > 0 && unit.nodes[i - 1].id === justDone && statusOf(start + i) === 'current'} /></div>)}
     <div className="stop" style={{ left: `${(chest.x / W) * 100}%`, top: chest.y - 36 }}>
-      <motion.div animate={allDone ? { rotate: [0, -6, 6, 0] } : {}} transition={{ duration: .6, repeat: allDone ? Infinity : 0, repeatDelay: 2 }} style={{ filter: allDone ? 'none' : 'grayscale(1)', opacity: allDone ? 1 : .55 }}>
-        <Asset name="chest" size={72} alt={allDone ? 'Unit chest, ready' : 'Unit chest, locked'} /></motion.div>
+      <UnitChest unit={unit} ready={allDone} />
     </div>
     {boAt && <motion.div className="trail-bo" aria-hidden initial={{ opacity: 0, scale: .6 }} animate={{ opacity: 1, scale: 1 }} transition={spring.bouncy}
       style={{ left: `${((boAt.x + (boAt.x > cx0 ? -150 : 70)) / W) * 100}%`, top: boAt.y - 50 }}><Bo kind={teacherFor(ui)} state="waving" size={84} /></motion.div>}
@@ -75,6 +90,7 @@ function Trail({ unit, ui, start, statusOf, stars, onGo, launching }: { unit: Un
 
 export default function Learn() {
   const s = useStore(); const nav = useNavigate(); const reduce = useReduce(); const [launching, setLaunching] = useState<string | null>(null);
+  const justDone = (useLocation().state as any)?.justDone as string | undefined;
   // Pick up units added to the lesson files after this path was first saved. Progress (stars) is kept by node id.
   useEffect(() => {
     if (!s.path.length || !s.topic) return; let alive = true;
@@ -106,7 +122,7 @@ export default function Learn() {
       return <section key={u.id} aria-label={`Unit ${ui + 1}: ${u.title}`}>
         {ui > 0 && <div className="divider">{u.title}</div>}
         <Chapter unit={u} idx={ui} done={done} sticky />
-        <Trail unit={u} ui={ui} start={start} statusOf={statusOf} stars={s.stars} onGo={go} launching={launching} />
+        <Trail unit={u} ui={ui} start={start} statusOf={statusOf} stars={s.stars} onGo={go} launching={launching} justDone={justDone} />
       </section>; })}
   </motion.div>;
 }
