@@ -1,45 +1,45 @@
 {
   "id": "swift-1-3",
-  "title": "Find the bug",
+  "title": "Spot the typo",
   "type": "bug",
   "steps": [
     {
       "type": "concept",
-      "title": "Reading compiler errors",
-      "body": "Swift checks your code before it runs and points at the line with the problem. Read each line like the compiler would."
+      "title": "Read like the compiler",
+      "body": "Swift is case sensitive and checks every bracket and quote."
     },
     {
       "type": "bug",
-      "prompt": "One line has a bug. Tap it.",
+      "prompt": "Tap the broken line.",
       "lines": [
-        "let name = \"Sam\"",
-        "print(\"Hi, \\(name\"",
-        "print(\"Bye\")"
+        "print(\"One\")",
+        "Print(\"Two\")",
+        "print(\"Three\")"
       ],
       "bug": 1,
-      "explain": "The closing bracket of print is missing."
+      "explain": "The function is print, lower case."
     },
     {
       "type": "bug",
-      "prompt": "Tap the line that will not compile.",
+      "prompt": "Tap the broken line.",
       "lines": [
-        "let x = 1",
-        "x = 2",
-        "print(x)"
+        "print(\"Hi\")",
+        "print(\"Bye)",
+        "print(\"Ok\")"
       ],
       "bug": 1,
-      "explain": "x is a let constant, so it cannot be changed. Use var."
+      "explain": "The closing quote is missing."
     },
     {
       "type": "bug",
-      "prompt": "Tap the line with the bug.",
+      "prompt": "Tap the broken line.",
       "lines": [
-        "var word = \"cat\"",
-        "Print(word)",
-        "print(\"ok\")"
+        "print(\"a\")",
+        "print(\"b\"",
+        "print(\"c\")"
       ],
       "bug": 1,
-      "explain": "Swift is case sensitive. The function is print, not Print."
+      "explain": "The closing bracket is missing."
     }
   ]
 }

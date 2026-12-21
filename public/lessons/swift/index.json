@@ -3,32 +3,192 @@
   "units": [
     {
       "id": "swift-1",
-      "title": "Swift basics",
-      "theme": 2,
+      "title": "Hello, Swift",
+      "theme": 0,
       "nodes": [
         {
           "id": "swift-1-1",
-          "title": "Say hello with print",
+          "title": "Your first print",
           "type": "lesson"
         },
         {
           "id": "swift-1-2",
-          "title": "let and var",
+          "title": "Comments",
           "type": "lesson"
         },
         {
           "id": "swift-1-3",
-          "title": "Find the bug",
+          "title": "Spot the typo",
           "type": "bug"
         },
         {
           "id": "swift-1-4",
-          "title": "Greeting project",
+          "title": "Three lines",
           "type": "project"
         },
         {
           "id": "swift-1-5",
-          "title": "Boss: basics check",
+          "title": "Boss: Hello Swift",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "swift-2",
+      "title": "Values",
+      "theme": 3,
+      "nodes": [
+        {
+          "id": "swift-2-1",
+          "title": "let and var",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-2-2",
+          "title": "Types",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-2-3",
+          "title": "Fix the values",
+          "type": "bug"
+        },
+        {
+          "id": "swift-2-4",
+          "title": "Profile card",
+          "type": "project"
+        },
+        {
+          "id": "swift-2-5",
+          "title": "Boss: Values",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "swift-3",
+      "title": "Strings",
+      "theme": 1,
+      "nodes": [
+        {
+          "id": "swift-3-1",
+          "title": "Interpolation",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-3-2",
+          "title": "String tools",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-3-3",
+          "title": "String bugs",
+          "type": "bug"
+        },
+        {
+          "id": "swift-3-4",
+          "title": "Name badge",
+          "type": "project"
+        },
+        {
+          "id": "swift-3-5",
+          "title": "Boss: Strings",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "swift-4",
+      "title": "Decisions",
+      "theme": 4,
+      "nodes": [
+        {
+          "id": "swift-4-1",
+          "title": "if and else",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-4-2",
+          "title": "Logic",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-4-3",
+          "title": "Broken conditions",
+          "type": "bug"
+        },
+        {
+          "id": "swift-4-4",
+          "title": "Grade checker",
+          "type": "project"
+        },
+        {
+          "id": "swift-4-5",
+          "title": "Boss: Decisions",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "swift-5",
+      "title": "Loops",
+      "theme": 2,
+      "nodes": [
+        {
+          "id": "swift-5-1",
+          "title": "for-in",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-5-2",
+          "title": "while",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-5-3",
+          "title": "Loop bugs",
+          "type": "bug"
+        },
+        {
+          "id": "swift-5-4",
+          "title": "Times table",
+          "type": "project"
+        },
+        {
+          "id": "swift-5-5",
+          "title": "Boss: Loops",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "swift-6",
+      "title": "Collections & functions",
+      "theme": 5,
+      "nodes": [
+        {
+          "id": "swift-6-1",
+          "title": "Arrays",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-6-2",
+          "title": "Functions",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-6-3",
+          "title": "Collection bugs",
+          "type": "bug"
+        },
+        {
+          "id": "swift-6-4",
+          "title": "Shopping list",
+          "type": "project"
+        },
+        {
+          "id": "swift-6-5",
+          "title": "Boss: Final",
           "type": "boss"
         }
       ]

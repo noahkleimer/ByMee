@@ -1,0 +1,27 @@
+{
+  "id": "swift-2-4",
+  "title": "Profile card",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Store a name (String), an age (Int) and print both.",
+      "starter": "",
+      "requirements": [
+        {
+          "text": "A String constant",
+          "rule": "let\\s+\\w+\\s*(:\\s*String)?\\s*=\\s*\""
+        },
+        {
+          "text": "An Int value",
+          "rule": "(let|var)\\s+\\w+\\s*(:\\s*Int)?\\s*=\\s*\\d+"
+        },
+        {
+          "text": "Prints",
+          "rule": "print\\s*\\("
+        }
+      ],
+      "explain": "Two constants and a print."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "swift-5-1",
+  "title": "for-in",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Repeat things",
+      "body": "for-in runs the body once for each value in a range.",
+      "code": "for i in 1...3 {\n  print(i)\n}",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "How many lines does this print?",
+      "code": "for i in 1...4 {\n  print(i)\n}",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "1"
+      ],
+      "answer": 1,
+      "explain": "1, 2, 3, 4."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does 1..<3 include?",
+      "options": [
+        "1 and 2",
+        "1, 2 and 3",
+        "Only 3",
+        "2 and 3"
+      ],
+      "answer": 0,
+      "explain": "..< stops before the end."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the numbers 1 to 5 with a loop.",
+      "starter": "",
+      "accept": [
+        "for\\s+\\w+\\s+in\\s+1\\s*\\.\\.\\.\\s*5",
+        "print"
+      ],
+      "explain": "for i in 1...5 { print(i) }"
+    }
+  ]
+}

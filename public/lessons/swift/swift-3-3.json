@@ -1,0 +1,40 @@
+{
+  "id": "swift-3-3",
+  "title": "String bugs",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "let n = \"Bo\"",
+        "print(\"Hi \\(n\")",
+        "print(\"Bye\")"
+      ],
+      "bug": 1,
+      "explain": "The interpolation bracket is not closed."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "let w = \"cat\"",
+        "print(w.Count)",
+        "print(w)"
+      ],
+      "bug": 1,
+      "explain": "It is count, lower case."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "let s = 'hey'",
+        "print(s)",
+        "print(\"ok\")"
+      ],
+      "bug": 0,
+      "explain": "Swift strings need double quotes."
+    }
+  ]
+}

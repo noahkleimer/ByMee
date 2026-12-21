@@ -1,0 +1,27 @@
+{
+  "id": "swift-5-4",
+  "title": "Times table",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Print the 3 times table from 3 x 1 to 3 x 10 using a loop and interpolation.",
+      "starter": "",
+      "requirements": [
+        {
+          "text": "Uses a for loop",
+          "rule": "for\\s+\\w+\\s+in"
+        },
+        {
+          "text": "Range up to 10",
+          "rule": "10"
+        },
+        {
+          "text": "Uses interpolation",
+          "rule": "\\\\\\("
+        }
+      ],
+      "explain": "for i in 1...10 { print(\"3 x \\(i) = \\(3 * i)\") }"
+    }
+  ]
+}

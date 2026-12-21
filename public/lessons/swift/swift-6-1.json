@@ -1,0 +1,53 @@
+{
+  "id": "swift-6-1",
+  "title": "Arrays",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Lists of values",
+      "body": "An array holds many values in order. Index 0 is the first.",
+      "code": "var pets = [\"cat\", \"dog\"]\npets.append(\"fish\")\nprint(pets[0])",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let a = [5, 7, 9]\nprint(a[1])",
+      "options": [
+        "5",
+        "7",
+        "9",
+        "1"
+      ],
+      "answer": 1,
+      "explain": "Index 1 is the second item."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let a = [1, 2, 3]\nprint(a.count)",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "6"
+      ],
+      "answer": 0,
+      "explain": "Three items."
+    },
+    {
+      "type": "fill",
+      "prompt": "Add \"kiwi\" to the array.",
+      "before": "fruits.",
+      "after": "(\"kiwi\")",
+      "tokens": [
+        "append",
+        "push",
+        "add"
+      ],
+      "answer": "append",
+      "explain": "Swift arrays use append."
+    }
+  ]
+}

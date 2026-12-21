@@ -1,0 +1,54 @@
+{
+  "id": "swift-2-5",
+  "title": "Boss: Values",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "var a = 2\na = a * 5\nprint(a)",
+      "options": [
+        "10",
+        "2",
+        "25",
+        "7"
+      ],
+      "answer": 0,
+      "explain": "2 times 5 is 10."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which can change later?",
+      "options": [
+        "let",
+        "const",
+        "fixed",
+        "var"
+      ],
+      "answer": 3,
+      "explain": "var values can change."
+    },
+    {
+      "type": "choice",
+      "prompt": "What type is true?",
+      "options": [
+        "String",
+        "Int",
+        "Bool",
+        "Double"
+      ],
+      "answer": 2,
+      "explain": "true is a Bool."
+    },
+    {
+      "type": "reorder",
+      "prompt": "Order the lines so it prints 3.",
+      "lines": [
+        "var c = 1",
+        "c += 2",
+        "print(c)"
+      ],
+      "explain": "Declare, change, print."
+    }
+  ]
+}

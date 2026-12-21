@@ -1,59 +1,39 @@
 {
   "id": "swift-1-2",
-  "title": "let and var",
+  "title": "Comments",
   "type": "lesson",
   "steps": [
     {
       "type": "concept",
-      "title": "Two ways to name a value",
-      "body": "Use let for a value that never changes and var for a value that can change.",
-      "code": "let name = \"Ada\"\nvar score = 0\nscore = score + 1",
+      "title": "Notes for humans",
+      "body": "Two slashes start a comment. Swift ignores the rest of the line.",
+      "code": "// this is ignored\nprint(\"Shown\")",
       "lang": "swift"
-    },
-    {
-      "type": "choice",
-      "prompt": "Which value should be declared with let?",
-      "options": [
-        "A birth year",
-        "A running score",
-        "A counter that goes up",
-        "A value you will reassign"
-      ],
-      "answer": 0,
-      "explain": "let is for values that stay the same."
-    },
-    {
-      "type": "reorder",
-      "prompt": "Put these lines in an order that works.",
-      "lines": [
-        "var total = 1",
-        "total = total + 2",
-        "print(total)"
-      ],
-      "explain": "Declare it first, change it, then print it."
     },
     {
       "type": "predict",
       "prompt": "What does this print?",
-      "code": "var x = 4\nx += 1\nprint(x)",
+      "code": "// print(\"A\")\nprint(\"B\")",
       "options": [
-        "4",
-        "5",
-        "41",
-        "x"
+        "B",
+        "A",
+        "A then B",
+        "Nothing"
       ],
-      "answer": 1,
-      "explain": "x += 1 adds one, so x is 5."
+      "answer": 0,
+      "explain": "The first line is a comment."
     },
     {
-      "type": "write",
-      "prompt": "Declare a constant called city with some text, then print it.",
-      "starter": "let \n",
-      "accept": [
-        "let\\s+city\\s*=\\s*\"",
-        "print\\s*\\(\\s*city\\s*\\)"
+      "type": "choice",
+      "prompt": "Which line is a comment?",
+      "options": [
+        "// hello",
+        "# hello",
+        "<!-- hello -->",
+        "-- hello"
       ],
-      "explain": "let city = \"...\", then print(city)."
+      "answer": 0,
+      "explain": "Swift comments start with //."
     }
   ]
 }

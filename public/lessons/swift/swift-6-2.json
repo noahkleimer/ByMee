@@ -1,0 +1,49 @@
+{
+  "id": "swift-6-2",
+  "title": "Functions",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Reusable code",
+      "body": "func defines a function. Parameters go in brackets, -> gives the return type.",
+      "code": "func double(_ n: Int) -> Int {\n  return n * 2\n}\nprint(double(4))",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "func add(_ a: Int, _ b: Int) -> Int {\n  return a + b\n}\nprint(add(2, 5))",
+      "options": [
+        "25",
+        "2",
+        "Error",
+        "7"
+      ],
+      "answer": 3,
+      "explain": "2 plus 5."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which keyword defines a function?",
+      "options": [
+        "function",
+        "func",
+        "def",
+        "fn"
+      ],
+      "answer": 1,
+      "explain": "Swift uses func."
+    },
+    {
+      "type": "write",
+      "prompt": "Write a function greet that prints \"Hi\".",
+      "starter": "",
+      "accept": [
+        "func\\s+greet\\s*\\(\\s*\\)",
+        "print"
+      ],
+      "explain": "func greet() { print(\"Hi\") }"
+    }
+  ]
+}

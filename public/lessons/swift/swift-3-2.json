@@ -1,0 +1,40 @@
+{
+  "id": "swift-3-2",
+  "title": "String tools",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Useful properties",
+      "body": ".count gives the length. .uppercased() makes capitals.",
+      "code": "let w = \"swift\"\nprint(w.count)\nprint(w.uppercased())",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "print(\"code\".count)",
+      "options": [
+        "3",
+        "code",
+        "5",
+        "4"
+      ],
+      "answer": 3,
+      "explain": "c, o, d, e is four letters."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "print(\"hi\".uppercased())",
+      "options": [
+        "HI",
+        "hi",
+        "Hi",
+        "hI"
+      ],
+      "answer": 0,
+      "explain": "uppercased makes every letter capital."
+    }
+  ]
+}

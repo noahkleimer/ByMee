@@ -1,0 +1,40 @@
+{
+  "id": "swift-6-3",
+  "title": "Collection bugs",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "let a = [1, 2]",
+        "a.append(3)",
+        "print(a)"
+      ],
+      "bug": 1,
+      "explain": "a is let, so it cannot change. Use var."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "func sq(_ n: Int) -> Int {",
+        "  n * n",
+        "}"
+      ],
+      "bug": 1,
+      "explain": "Return the value with return."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "var list = [1, 2, 3]",
+        "print(list[3])",
+        "print(list[0])"
+      ],
+      "bug": 1,
+      "explain": "Index 3 is out of range; the last index is 2."
+    }
+  ]
+}

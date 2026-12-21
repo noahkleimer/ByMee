@@ -1,0 +1,31 @@
+{
+  "id": "swift-4-4",
+  "title": "Grade checker",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Store a score and print \"Pass\" if it is 50 or more, otherwise \"Try again\".",
+      "starter": "let score = 72\n",
+      "requirements": [
+        {
+          "text": "Uses if",
+          "rule": "if\\s+"
+        },
+        {
+          "text": "Uses >=",
+          "rule": ">="
+        },
+        {
+          "text": "Has an else",
+          "rule": "else"
+        },
+        {
+          "text": "Prints",
+          "rule": "print"
+        }
+      ],
+      "explain": "if score >= 50 { ... } else { ... }"
+    }
+  ]
+}

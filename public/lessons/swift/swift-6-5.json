@@ -1,0 +1,56 @@
+{
+  "id": "swift-6-5",
+  "title": "Boss: Final",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let n = [2, 4, 6]\nvar t = 0\nfor x in n { t += x }\nprint(t)",
+      "options": [
+        "6",
+        "246",
+        "12",
+        "3"
+      ],
+      "answer": 2,
+      "explain": "2 + 4 + 6."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "func f(_ x: Int) -> Int { return x + 1 }\nprint(f(f(1)))",
+      "options": [
+        "2",
+        "1",
+        "11",
+        "3"
+      ],
+      "answer": 3,
+      "explain": "f(1) is 2, f(2) is 3."
+    },
+    {
+      "type": "choice",
+      "prompt": "What is the first index of an array?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "first"
+      ],
+      "answer": 0,
+      "explain": "Arrays start at 0."
+    },
+    {
+      "type": "reorder",
+      "prompt": "Order the function.",
+      "lines": [
+        "func hi() {",
+        "  print(\"hi\")",
+        "}",
+        "hi()"
+      ],
+      "explain": "Define, then call."
+    }
+  ]
+}

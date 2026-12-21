@@ -107,6 +107,6 @@ export const useStore = create<State>()(persist((set, get) => ({
   toast: (kind, text) => { const id = tid++; set(s => ({ toasts: [...s.toasts.slice(-2), { id, kind, text }] })); setTimeout(() => get().dismissToast(id), kind === 'reward' ? 6000 : 4000); },
   dismissToast: id => set(s => ({ toasts: s.toasts.filter(t => t.id !== id) })),
 }), {
-  name: 'byme-v1',
+  name: 'byme-v2',
   partialize: s => { const { toasts, pendingChest, ...rest } = s as any; return Object.fromEntries(Object.entries(rest).filter(([, v]) => typeof v !== 'function')); },
 }));

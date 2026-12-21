@@ -1,0 +1,48 @@
+{
+  "id": "swift-3-1",
+  "title": "Interpolation",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Values inside text",
+      "body": "Put a value into text with \\( ).",
+      "code": "let name = \"Ada\"\nprint(\"Hi, \\(name)!\")",
+      "lang": "swift"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which puts name into text?",
+      "options": [
+        "\"Hi {name}\"",
+        "\"Hi $name\"",
+        "\"Hi \\(name)\"",
+        "\"Hi %name\""
+      ],
+      "answer": 2,
+      "explain": "Swift uses \\(name)."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let n = 3\nprint(\"I have \\(n) cats\")",
+      "options": [
+        "I have n cats",
+        "I have \\(n) cats",
+        "Error",
+        "I have 3 cats"
+      ],
+      "answer": 3,
+      "explain": "The value of n goes in."
+    },
+    {
+      "type": "write",
+      "prompt": "Print \"Age: \" followed by an age constant using interpolation.",
+      "starter": "let age = 12\n",
+      "accept": [
+        "print\\s*\\(\\s*\".*\\\\\\(\\s*age\\s*\\)"
+      ],
+      "explain": "print(\"Age: \\(age)\")"
+    }
+  ]
+}

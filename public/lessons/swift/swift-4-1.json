@@ -1,0 +1,49 @@
+{
+  "id": "swift-4-1",
+  "title": "if and else",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Choose a path",
+      "body": "if runs code when a condition is true. else runs otherwise.",
+      "code": "let age = 15\nif age >= 13 {\n  print(\"Teen\")\n} else {\n  print(\"Kid\")\n}",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let x = 4\nif x > 5 {\n  print(\"big\")\n} else {\n  print(\"small\")\n}",
+      "options": [
+        "big",
+        "big small",
+        "Nothing",
+        "small"
+      ],
+      "answer": 3,
+      "explain": "4 is not greater than 5."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which means \"equal to\"?",
+      "options": [
+        "=",
+        "===",
+        "=>",
+        "=="
+      ],
+      "answer": 3,
+      "explain": "= assigns, == compares."
+    },
+    {
+      "type": "reorder",
+      "prompt": "Order the lines to make a valid if.",
+      "lines": [
+        "if score > 10 {",
+        "  print(\"Win\")",
+        "}"
+      ],
+      "explain": "Condition, body, closing brace."
+    }
+  ]
+}

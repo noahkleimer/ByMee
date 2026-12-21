@@ -30,27 +30,30 @@ export function Counters() {
 }
 
 export function Rail() {
-  const s = useStore(); const qs = questList(s); const done = qs.filter(q => q.progress >= q.target).length;
-  return <aside className="rail" aria-label="Your stats">
-    <div className="railstats"><Counters /></div>
-    <div className="card"><div className="row" style={{ justifyContent: 'space-between' }}><h2 className="h4">Daily quests</h2><NavLink to="/quests" className="body-s" style={{ fontWeight: 900, textDecoration: 'none', textTransform: 'uppercase', letterSpacing: '.06em' }}>View all</NavLink></div>
-      <div className="stack" style={{ gap: 14, marginTop: 14 }}>{qs.map(q => <div key={q.id}><div className="row" style={{ justifyContent: 'space-between' }}><span className="body-s" style={{ fontWeight: 800, color: 'var(--bm-ink-900)' }}>{q.label}</span><span className="body-s num muted">{Math.min(q.progress, q.target)}/{q.target}</span></div><div style={{ marginTop: 6 }}><Progress value={Math.min(1, q.progress / q.target)} gold={q.progress >= q.target} label={q.label} /></div></div>)}</div>
-      <p className="body-s muted" style={{ marginTop: 12 }}>{done} of 3 done today</p></div>
-    {!s.superOn && <NavLink to="/super" className="card card-hover" style={{ textDecoration: 'none', background: 'var(--bm-primary-500)', borderColor: 'var(--bm-primary-500)', color: '#fff' }}>
-      <div className="row"><Bo state="proud" size={48} /><div><h2 className="h4" style={{ color: '#fff' }}>Try Super</h2><p className="body-s" style={{ color: '#fff', opacity: .9 }}>No waiting for energy. 7 days free.</p></div></div></NavLink>}
+  const s = useStore(); const qs = questList(s); const now = useNow(1000);
+  const energy = s.superOn ? ENERGY_MAX : s.currentEnergy();
+  return <aside className="v3-rail" aria-label="Your stats">
+    <div className="statrow"><Counters /></div>
+    <div className="card">
+      <div className="row" style={{ justifyContent: 'space-between' }}><h3 className="h4" style={{ margin: 0 }}>Daily quests</h3><NavLink to="/quests" className="caption" style={{ color: 'var(--bm-primary-500)', textDecoration: 'none' }}>View all</NavLink></div>
+      <div style={{ marginTop: 16 }}>{qs.map(q => { const v = Math.min(1, q.progress / q.target); return <div key={q.id} className="qrow">
+        <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ color: 'var(--bm-ink-900)', fontSize: 15 }}>{q.label}</b><span className="num muted" style={{ fontSize: 13, fontWeight: 800 }}>{Math.min(q.progress, q.target)}/{q.target}</span></div>
+        <div className="qbar"><motion.i initial={{ scaleX: 0 }} animate={{ scaleX: Math.max(v, .02) }} transition={spring.gentle} /></div></div>; })}</div>
+    </div>
+    <div className="card"><h3 className="h4" style={{ margin: 0 }}>Energy</h3>
+      <div className="row" style={{ gap: 6, marginTop: 12 }}>{Array.from({ length: ENERGY_MAX }, (_, i) => <Asset key={i} name="energy" size={30} alt="" />).map((el, i) => <span key={i} style={{ opacity: i < energy ? 1 : .25 }}>{el}</span>)}</div>
+      <p className="body-s muted" style={{ marginTop: 10 }}>{s.superOn ? 'Unlimited with Super.' : energy >= ENERGY_MAX ? 'Full. Each lesson costs 1.' : `Next in ${fmtMs(ENERGY_REFILL_MS - ((now - s.energy.ts) % ENERGY_REFILL_MS))}`}</p></div>
+    {!s.superOn && <NavLink to="/super" className="card supercard" style={{ textDecoration: 'none' }}>
+      <div className="row" style={{ alignItems: 'center' }}><div style={{ flex: 1 }}><span className="caption" style={{ color: 'var(--bm-accent-400)' }}>Super</span><h3 className="h3" style={{ margin: '4px 0 6px' }}>Learn without limits</h3><p className="body-s" style={{ color: 'rgba(255,255,255,.85)', margin: 0 }}>Unlimited energy. 7 days free.</p></div><Bo state="proud" size={72} /></div></NavLink>}
   </aside>;
 }
 export function SideNav() {
-  const { superOn } = useStore(); const nav = useNavigate(); const [spin, setSpin] = useState(0);
+  const nav = useNavigate();
   return <nav className="sidenav" aria-label="Main">
-    <a href="/learn" onClick={e => { e.preventDefault(); setSpin(n => n + 1); nav('/learn'); }} style={{ padding: '8px 10px 24px', display: 'block' }} aria-label="ByMe, back to Learn"><Lockup height={26} /></a>
-    {links.map(l => <NavLink key={l.to} to={l.to} className={({ isActive }) => 'navlink' + (isActive ? ' active' : '')}>
-      {({ isActive }) => <>{isActive && <motion.span layoutId="navpill" className="pillbg" transition={spring.settle} />}{isActive && <motion.span layoutId="navbar" className="bar" transition={spring.settle} />}<Icon name={l.icon} /><span>{l.label}</span></>}
-    </NavLink>)}
+    <a href="/learn" className="v3-brand" onClick={e => { e.preventDefault(); nav('/learn'); }} aria-label="ByMe, back to Learn"><Mark size={36} /><b>ByMe</b></a>
+    {links.map(l => <NavLink key={l.to} to={l.to} className={({ isActive }) => 'navlink' + (isActive ? ' active' : '')}><Icon name={l.icon} /><span>{l.label}</span></NavLink>)}
     <div style={{ flex: 1 }} />
     <NavLink to="/settings" className={({ isActive }) => 'navlink' + (isActive ? ' active' : '')}><Icon name="settings" /><span>Settings</span></NavLink>
-    {false && <NavLink to="/super" className="card card-hover">
-      <div className="row"><Icon name="crown" style={{ color: 'var(--bm-warning-500)' }} /><b style={{ color: 'var(--bm-ink-900)' }}>Super</b></div><p className="body-s" style={{ color: 'var(--bm-ink-700)' }}>Unlimited energy. 7 days free.</p></NavLink>}
   </nav>;
 }
 
@@ -94,25 +97,17 @@ export function MobileHeader() {
 export function Shell() {
   const loc = useLocation(); const reduce = useReduce(); const prev = useRef(loc.pathname); const dir = order.indexOf(loc.pathname) - order.indexOf(prev.current);
   useEffect(() => { prev.current = loc.pathname; }, [loc.pathname]);
-  const title = titles[loc.pathname] ?? '';
-  return <div className="shell">
+    return <div className="shell">
     <SideNav />
     <div className="main">
       <MobileHeader />
-      <header className="topbar">
-        <a href="/learn" className="show-sm" aria-label="ByMe"><Mark size={32} /></a>
-        <h1 className="h4 show-sm" style={{ margin: 0 }}>{title}</h1>
-        <Counters />
-      </header>
       <AnimatePresence mode="wait" initial={false}>
         <motion.main key={loc.pathname} className="page" id="main" initial={reduce ? { opacity: 0 } : { opacity: 0, x: dir ? Math.sign(dir) * 24 : 0, y: dir ? 0 : 12 }} animate={{ opacity: 1, x: 0, y: 0 }} exit={{ opacity: 0, transition: { duration: .12 } }} transition={{ duration: .24, ease: [0, 0, .2, 1] }}>
-          <Outlet />
+          <div className="v3-layout"><div style={{ minWidth: 0 }}><Outlet /></div><Rail /></div>
         </motion.main>
       </AnimatePresence>
     </div>
-    <Rail />
     <TabBar />
-    <BoDock />
   </div>;
 }
 export { Button };

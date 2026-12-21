@@ -1,0 +1,40 @@
+{
+  "id": "swift-2-3",
+  "title": "Fix the values",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let x = 1",
+        "x = 2",
+        "print(x)"
+      ],
+      "bug": 1,
+      "explain": "x is let, so it cannot change."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "var n: Int = 5",
+        "n = \"six\"",
+        "print(n)"
+      ],
+      "bug": 1,
+      "explain": "n is an Int, not a String."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let a = 2",
+        "let a = 3",
+        "print(a)"
+      ],
+      "bug": 1,
+      "explain": "a is already declared."
+    }
+  ]
+}

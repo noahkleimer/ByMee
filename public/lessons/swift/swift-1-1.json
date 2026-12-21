@@ -1,30 +1,30 @@
 {
   "id": "swift-1-1",
-  "title": "Say hello with print",
+  "title": "Your first print",
   "type": "lesson",
   "steps": [
     {
       "type": "concept",
       "title": "print shows text",
-      "body": "The print function writes a value to the console. Text goes inside double quotes.",
+      "body": "print writes a value to the console. Text goes inside double quotes.",
       "code": "print(\"Hello, world\")",
       "lang": "swift"
     },
     {
       "type": "choice",
-      "prompt": "Which line prints the word Hi?",
+      "prompt": "Which line prints Hi?",
       "options": [
         "console.log(\"Hi\")",
-        "echo \"Hi\"",
         "print(\"Hi\")",
+        "echo \"Hi\"",
         "Print(Hi)"
       ],
-      "answer": 2,
-      "explain": "Swift uses print with parentheses, and text needs double quotes."
+      "answer": 1,
+      "explain": "Swift uses print( ) and text needs double quotes."
     },
     {
       "type": "fill",
-      "prompt": "Complete the line so it prints Hello.",
+      "prompt": "Make it print Hello.",
       "before": "print(",
       "after": ")",
       "tokens": [
@@ -33,7 +33,7 @@
         "'Hello'"
       ],
       "answer": "\"Hello\"",
-      "explain": "Swift text uses double quotes, not single quotes."
+      "explain": "Swift text uses double quotes."
     },
     {
       "type": "predict",
@@ -46,16 +46,16 @@
         "Nothing"
       ],
       "answer": 0,
-      "explain": "Without quotes, 2 + 3 is maths, so Swift prints 5."
+      "explain": "Without quotes, 2 + 3 is maths."
     },
     {
       "type": "write",
-      "prompt": "Write one line that prints your name.",
-      "starter": "// your line here\n",
+      "prompt": "Print your name.",
+      "starter": "// your line\n",
       "accept": [
         "print\\s*\\(\\s*\"[^\"]+\"\\s*\\)"
       ],
-      "explain": "Use print with some text in double quotes."
+      "explain": "print with text in double quotes."
     }
   ]
 }

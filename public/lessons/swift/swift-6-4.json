@@ -1,0 +1,27 @@
+{
+  "id": "swift-6-4",
+  "title": "Shopping list",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Make a var array of items, append one more, then loop over it and print each item.",
+      "starter": "var items = [\"milk\"]\n",
+      "requirements": [
+        {
+          "text": "Uses append",
+          "rule": "\\.append\\("
+        },
+        {
+          "text": "Loops with for-in",
+          "rule": "for\\s+\\w+\\s+in\\s+items"
+        },
+        {
+          "text": "Prints each item",
+          "rule": "print"
+        }
+      ],
+      "explain": "append, then for item in items { print(item) }"
+    }
+  ]
+}

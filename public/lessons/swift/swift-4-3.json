@@ -1,0 +1,42 @@
+{
+  "id": "swift-4-3",
+  "title": "Broken conditions",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "let a = 3",
+        "if a = 3 {",
+        "  print(\"three\")",
+        "}"
+      ],
+      "bug": 1,
+      "explain": "Comparing needs ==."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "let t = 20",
+        "if t > 15 {",
+        "  print(\"warm\")"
+      ],
+      "bug": 2,
+      "explain": "The closing brace is missing after the body."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "let ok = true",
+        "if ok and true {",
+        "  print(\"yes\")",
+        "}"
+      ],
+      "bug": 1,
+      "explain": "Swift uses && not and."
+    }
+  ]
+}

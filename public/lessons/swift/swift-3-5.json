@@ -1,0 +1,45 @@
+{
+  "id": "swift-3-5",
+  "title": "Boss: Strings",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let a = \"ab\"\nprint(a + a)",
+      "options": [
+        "ab",
+        "abab",
+        "a+a",
+        "4"
+      ],
+      "answer": 1,
+      "explain": "Joining two strings."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "print(\"Swift\".count)",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "Swift"
+      ],
+      "answer": 0,
+      "explain": "Five letters."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which is valid Swift text?",
+      "options": [
+        "'hello'",
+        "`hello`",
+        "\"hello\"",
+        "hello"
+      ],
+      "answer": 2,
+      "explain": "Double quotes."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "swift-4-2",
+  "title": "Logic",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Combine conditions",
+      "body": "&& means both are true. || means at least one is true. ! flips true and false.",
+      "code": "let sunny = true\nlet warm = false\nprint(sunny && warm)\nprint(sunny || warm)",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "print(true && false)",
+      "options": [
+        "false",
+        "true",
+        "nil",
+        "Error"
+      ],
+      "answer": 0,
+      "explain": "Both must be true."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "print(!false)",
+      "options": [
+        "false",
+        "true",
+        "!false",
+        "Error"
+      ],
+      "answer": 1,
+      "explain": "! flips the value."
+    }
+  ]
+}

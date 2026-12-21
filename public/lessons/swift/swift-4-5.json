@@ -1,0 +1,45 @@
+{
+  "id": "swift-4-5",
+  "title": "Boss: Decisions",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let n = 10\nif n % 2 == 0 {\n  print(\"even\")\n} else {\n  print(\"odd\")\n}",
+      "options": [
+        "even",
+        "odd",
+        "0",
+        "Error"
+      ],
+      "answer": 0,
+      "explain": "10 divides by 2."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "print(3 > 2 || false)",
+      "options": [
+        "false",
+        "true",
+        "3",
+        "Error"
+      ],
+      "answer": 1,
+      "explain": "One side is true."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does != mean?",
+      "options": [
+        "Equal",
+        "Assign",
+        "Not equal",
+        "Greater"
+      ],
+      "answer": 2,
+      "explain": "!= checks they differ."
+    }
+  ]
+}

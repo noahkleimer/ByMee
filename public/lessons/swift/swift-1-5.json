@@ -1,13 +1,8 @@
 {
   "id": "swift-1-5",
-  "title": "Boss: basics check",
+  "title": "Boss: Hello Swift",
   "type": "boss",
   "steps": [
-    {
-      "type": "concept",
-      "title": "Boss round",
-      "body": "Five questions on print, let, var and interpolation."
-    },
     {
       "type": "choice",
       "prompt": "What does print(\"a\" + \"b\") show?",
@@ -18,42 +13,42 @@
         "Error"
       ],
       "answer": 0,
-      "explain": "Adding two strings joins them."
+      "explain": "Adding strings joins them."
     },
     {
       "type": "predict",
       "prompt": "What does this print?",
-      "code": "let n = 3\nprint(n * 2)",
+      "code": "print(10 - 4)",
       "options": [
-        "32",
-        "n * 2",
+        "10 - 4",
         "6",
-        "5"
+        "14",
+        "104"
       ],
-      "answer": 2,
-      "explain": "3 times 2 is 6."
+      "answer": 1,
+      "explain": "10 minus 4 is 6."
     },
     {
       "type": "choice",
-      "prompt": "Which syntax puts the value of name inside text?",
+      "prompt": "What does // do?",
       "options": [
-        "\"Hi \\(name)\"",
-        "\"Hi {name}\"",
-        "\"Hi $name\"",
-        "\"Hi %name\""
+        "Starts a comment",
+        "Divides twice",
+        "Ends the program",
+        "Prints a line"
       ],
       "answer": 0,
-      "explain": "Swift uses backslash and brackets: \\(name)."
+      "explain": "// marks a comment."
     },
     {
       "type": "reorder",
-      "prompt": "Order the lines so the program prints 10.",
+      "prompt": "Order the lines to print 1, 2, 3.",
       "lines": [
-        "let a = 4",
-        "let b = 6",
-        "print(a + b)"
+        "print(1)",
+        "print(2)",
+        "print(3)"
       ],
-      "explain": "Define both constants first, then add."
+      "explain": "Code runs top to bottom."
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "id": "swift-3-4",
+  "title": "Name badge",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Store a first name and print \"Hello, NAME! Your name has N letters.\" using interpolation and .count.",
+      "starter": "let name = \"\"\n",
+      "requirements": [
+        {
+          "text": "Uses interpolation",
+          "rule": "\\\\\\("
+        },
+        {
+          "text": "Uses .count",
+          "rule": "\\.count"
+        },
+        {
+          "text": "Prints",
+          "rule": "print\\s*\\("
+        }
+      ],
+      "explain": "Combine \\( ) and .count."
+    }
+  ]
+}

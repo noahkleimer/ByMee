@@ -1,0 +1,51 @@
+{
+  "id": "swift-2-2",
+  "title": "Types",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Every value has a type",
+      "body": "Int is a whole number, Double has a decimal point, String is text and Bool is true or false.",
+      "code": "let age: Int = 12\nlet price: Double = 2.5\nlet ok: Bool = true",
+      "lang": "swift"
+    },
+    {
+      "type": "choice",
+      "prompt": "What type is 3.14?",
+      "options": [
+        "Int",
+        "String",
+        "Double",
+        "Bool"
+      ],
+      "answer": 2,
+      "explain": "It has a decimal point."
+    },
+    {
+      "type": "choice",
+      "prompt": "What type is \"42\"?",
+      "options": [
+        "Int",
+        "Double",
+        "String",
+        "Bool"
+      ],
+      "answer": 2,
+      "explain": "Quotes make it text."
+    },
+    {
+      "type": "fill",
+      "prompt": "Complete the type.",
+      "before": "let done:",
+      "after": " = false",
+      "tokens": [
+        " Bool",
+        " Int",
+        " String"
+      ],
+      "answer": " Bool",
+      "explain": "true and false are Bool."
+    }
+  ]
+}

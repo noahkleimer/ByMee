@@ -1,34 +1,23 @@
 {
   "id": "swift-1-4",
-  "title": "Greeting project",
+  "title": "Three lines",
   "type": "project",
   "steps": [
     {
-      "type": "concept",
-      "title": "Build a greeting",
-      "body": "String interpolation puts a value inside text with \\( ). It saves you from joining strings by hand.",
-      "code": "let name = \"Ada\"\nprint(\"Hello, \\(name)!\")",
-      "lang": "swift"
-    },
-    {
       "type": "project",
-      "prompt": "Write a program that stores a name and prints a greeting using string interpolation.",
-      "starter": "let \n",
+      "prompt": "Write a program that prints three lines: a greeting, your name and a goodbye.",
+      "starter": "",
       "requirements": [
         {
-          "text": "Stores a name with let",
-          "rule": "let\\s+\\w+\\s*=\\s*\""
+          "text": "Uses print at least three times",
+          "rule": "(print[\\s\\S]*){3}"
         },
         {
-          "text": "Uses string interpolation",
-          "rule": "\\\\\\("
-        },
-        {
-          "text": "Prints the greeting",
-          "rule": "print\\s*\\("
+          "text": "Prints text in quotes",
+          "rule": "print\\s*\\(\\s*\""
         }
       ],
-      "explain": "let keeps the name, \\( ) puts it in the text, print shows it."
+      "explain": "Three print lines, each with text."
     }
   ]
 }

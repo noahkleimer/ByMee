@@ -1,0 +1,49 @@
+{
+  "id": "swift-2-1",
+  "title": "let and var",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Name a value",
+      "body": "let makes a constant. var makes a variable that can change.",
+      "code": "let name = \"Ada\"\nvar score = 0\nscore = 1",
+      "lang": "swift"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which should be let?",
+      "options": [
+        "A birth year",
+        "A running score",
+        "A counter",
+        "A timer"
+      ],
+      "answer": 0,
+      "explain": "let is for values that stay the same."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "var x = 4\nx += 1\nprint(x)",
+      "options": [
+        "4",
+        "5",
+        "41",
+        "x"
+      ],
+      "answer": 1,
+      "explain": "x += 1 adds one."
+    },
+    {
+      "type": "write",
+      "prompt": "Make a constant city and print it.",
+      "starter": "let ",
+      "accept": [
+        "let\\s+city\\s*=",
+        "print\\s*\\(\\s*city\\s*\\)"
+      ],
+      "explain": "let city = \"...\", then print(city)."
+    }
+  ]
+}
