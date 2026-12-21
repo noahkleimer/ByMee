@@ -5,7 +5,21 @@ import { ease } from '../motion/motion';
 
 export type BoState = 'idle' | 'listening' | 'thinking' | 'happy' | 'proud' | 'oops' | 'sleepy' | 'celebrating' | 'waving';
 export const BO_STATES: BoState[] = ['idle', 'listening', 'thinking', 'happy', 'proud', 'oops', 'sleepy', 'celebrating', 'waving'];
-const INK = '#2B2340', YEL = '#FFC93C', BELLY = '#FFE79A', FEET = '#F7931E', CHEEK = '#FF7A59';
+const INK = '#2B2340', CHEEK = '#FF7A59', ORANGE = '#F7931E';
+export type TeacherKind = 'penguin' | 'owl' | 'fox' | 'octopus' | 'robot' | 'cat';
+type Look = { name: string; role: string; body: string; belly: string; arm: string; feet: string };
+/** Bo the penguin is the main mascot; the others teach their own units. All drawn for ByMe. */
+export const TEACHERS: Record<TeacherKind, Look> = {
+  penguin: { name: 'Bo', role: 'Your guide', body: '#3D5594', belly: '#FFFFFF', arm: '#2E4278', feet: ORANGE },
+  owl: { name: 'Hoot', role: 'Values & types', body: '#9A6B45', belly: '#F6E6CC', arm: '#7E5536', feet: ORANGE },
+  fox: { name: 'Fenn', role: 'Text & logic', body: '#F27A2E', belly: '#FFF4E8', arm: '#D6631C', feet: '#3A2A22' },
+  octopus: { name: 'Inka', role: 'Loops & lists', body: '#A768EE', belly: '#E3CCFF', arm: '#8E50D8', feet: '#8E50D8' },
+  robot: { name: 'Bit', role: 'Functions & types', body: '#93A9C2', belly: '#E2EAF3', arm: '#72879F', feet: '#55657A' },
+  cat: { name: 'Miso', role: 'Patterns & closures', body: '#F2B544', belly: '#FFF6DE', arm: '#DB9A24', feet: '#DB9A24' },
+};
+export const TEACHER_ORDER: TeacherKind[] = ['penguin', 'owl', 'fox', 'octopus', 'robot', 'cat'];
+/** Which teacher leads a unit: Bo leads unit 1, then the others in turn. */
+export const teacherFor = (unitIndex: number): TeacherKind => TEACHER_ORDER[((unitIndex % TEACHER_ORDER.length) + TEACHER_ORDER.length) % TEACHER_ORDER.length];
 const label: Record<BoState, string> = { idle: 'idle', listening: 'listening', thinking: 'thinking', happy: 'happy', proud: 'proud', oops: 'surprised', sleepy: 'sleepy', celebrating: 'celebrating', waving: 'waving hello' };
 const star = (cx: number, cy: number, r: number) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; return `${cx + Math.cos(a) * rr},${cy + Math.sin(a) * rr}`; }).join(' ');
 const LX = 45, RX = 75, EY = 60;
@@ -34,8 +48,9 @@ function Mouth({ s }: { s: BoState }) {
   }
 }
 
-/** Bo: the ByMe dot, come to life. A round yellow creature with a curl on its head and a {} badge on its belly. */
-export function Bo({ state = 'idle', size = 96, animated = true, className }: { state?: BoState; size?: 48 | 96 | 120 | 160 | number; animated?: boolean; className?: string; sweat?: boolean }) {
+/** Bo the penguin, and the other ByMe teachers. Same body and expressions, different species details. */
+export function Bo({ state = 'idle', size = 96, animated = true, className, kind = 'penguin' }: { state?: BoState; size?: 48 | 96 | 120 | 160 | number; animated?: boolean; className?: string; sweat?: boolean; kind?: TeacherKind }) {
+  const t = TEACHERS[kind]; const who = kind === 'penguin' ? 'Bo, the ByMe penguin' : `${t.name} the ${kind}, a ByMe teacher`;
   const reduce = useReduce(); const live = animated && !reduce; const ctl = useAnimation();
   useEffect(() => {
     if (!live) return;
@@ -49,22 +64,26 @@ export function Bo({ state = 'idle', size = 96, animated = true, className }: { 
   const up = state === 'celebrating' || state === 'proud'; const wave = state === 'waving';
   const armL = up ? -150 : state === 'happy' ? -25 : state === 'oops' ? -60 : 10; const armR = up ? 150 : wave ? 140 : state === 'happy' ? 25 : state === 'oops' ? 60 : -10;
   return (
-    <motion.svg viewBox="0 0 120 130" width={size} height={size * 130 / 120} role="img" aria-label={`Bo, the ByMe mascot, is ${label[state]}`} className={className}
+    <motion.svg viewBox="0 0 120 130" width={size} height={size * 130 / 120} role="img" aria-label={`${who}, is ${label[state]}`} className={className}
       initial={live ? { y: -40, opacity: 0 } : false} animate={live ? { y: 0, opacity: 1 } : undefined} transition={{ type: 'spring', stiffness: 300, damping: 14, mass: .9 }}>
-      <title>{`Bo, the ByMe mascot, is ${label[state]}`}</title>
+      <title>{`${who}, is ${label[state]}`}</title>
       <ellipse cx={60} cy={124} rx={36} ry={5} fill={INK} opacity={.15} />
       <motion.g animate={ctl} style={{ transformOrigin: '60px 118px', transformBox: 'view-box' as any }}>
         <g style={live ? { animation: 'bm-float 2.2s ease-in-out infinite', transformOrigin: '60px 118px' } : undefined}>
-          <ellipse cx={44} cy={115} rx={11} ry={6} fill={FEET} stroke={INK} strokeWidth={3} /><ellipse cx={76} cy={115} rx={11} ry={6} fill={FEET} stroke={INK} strokeWidth={3} />
-          <g style={{ transformOrigin: '16px 80px', transform: `rotate(${armL}deg)`, transition: 'transform .3s' }}><ellipse cx={11} cy={84} rx={8} ry={13} fill={YEL} stroke={INK} strokeWidth={3} /></g>
-          <g style={{ transformOrigin: '104px 80px', transform: `rotate(${armR}deg)`, transition: 'transform .3s', animation: live && (wave || state === 'celebrating') ? 'bm-wave-arm .5s ease-in-out infinite alternate' : undefined }}><ellipse cx={109} cy={84} rx={8} ry={13} fill={YEL} stroke={INK} strokeWidth={3} /></g>
-          <path d="M60 30 C50 20 58 8 70 13 C62 15 62 22 68 28" stroke={INK} strokeWidth={4} strokeLinecap="round" fill="none" style={live ? { transformOrigin: '60px 30px', animation: 'bm-sway 1.8s ease-in-out infinite' } : undefined} />
-          <ellipse cx={60} cy={72} rx={49} ry={46} fill={YEL} stroke={INK} strokeWidth={3.5} />
-          <ellipse cx={60} cy={93} rx={27} ry={18} fill={BELLY} />
+          {kind === 'octopus'
+            ? [22, 40, 60, 80, 98].map((x, i) => <path key={x} d={`M${x} 100 q${i % 2 ? 6 : -6} 12 ${i % 2 ? -2 : 2} 18`} stroke={t.arm} strokeWidth={9} strokeLinecap="round" fill="none" style={live ? { transformOrigin: `${x}px 100px`, animation: `bm-sway ${1.4 + i * .15}s ease-in-out infinite` } : undefined} />)
+            : <><ellipse cx={44} cy={115} rx={11} ry={6} fill={t.feet} stroke={INK} strokeWidth={3} /><ellipse cx={76} cy={115} rx={11} ry={6} fill={t.feet} stroke={INK} strokeWidth={3} /></>}
+          <Behind kind={kind} t={t} live={live} />
+          <g style={{ transformOrigin: '16px 80px', transform: `rotate(${armL}deg)`, transition: 'transform .3s' }}><ellipse cx={11} cy={84} rx={8} ry={13} fill={t.arm} stroke={INK} strokeWidth={3} /></g>
+          <g style={{ transformOrigin: '104px 80px', transform: `rotate(${armR}deg)`, transition: 'transform .3s', animation: live && (wave || state === 'celebrating') ? 'bm-wave-arm .5s ease-in-out infinite alternate' : undefined }}><ellipse cx={109} cy={84} rx={8} ry={13} fill={t.arm} stroke={INK} strokeWidth={3} /></g>
+          {kind === 'penguin' && <path d="M60 30 C50 20 58 8 70 13 C62 15 62 22 68 28" stroke={INK} strokeWidth={4} strokeLinecap="round" fill="none" style={live ? { transformOrigin: '60px 30px', animation: 'bm-sway 1.8s ease-in-out infinite' } : undefined} />}
+          <ellipse cx={60} cy={72} rx={49} ry={46} fill={t.body} stroke={INK} strokeWidth={3.5} />
+          <Face kind={kind} t={t} />
           <text x={60} y={104} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight={700} fontSize={13} fill={INK} opacity={.55}>{'{ }'}</text>
-          <circle cx={26} cy={78} r={6} fill={CHEEK} opacity={.55} /><circle cx={94} cy={78} r={6} fill={CHEEK} opacity={.55} />
+          <circle cx={30} cy={80} r={6} fill={CHEEK} opacity={.5} /><circle cx={90} cy={80} r={6} fill={CHEEK} opacity={.5} />
           <g style={live ? { animation: 'bm-blink 4s infinite', transformOrigin: '60px 60px' } : undefined}><Eyes s={state} /></g>
           <Mouth s={state} />
+          <Front kind={kind} />
           {state === 'proud' && [[22, 26, 6], [98, 22, 5], [84, 8, 4], [36, 8, 4]].map(([x, y, r], i) => <motion.polygon key={i} points={star(x, y, r)} fill="#F7931E" initial={live ? { scale: 0 } : false} animate={live ? { scale: [0, 1.2, 1] } : undefined} transition={{ delay: i * .08, duration: .7 }} style={{ transformOrigin: `${x}px ${y}px` }} />)}
           {state === 'oops' && <motion.path d="M98 36 q6 9 0 14 q-6 -5 0 -14z" fill="#7DD3FC" stroke={INK} strokeWidth={1.5} initial={{ y: 0, opacity: 1 }} animate={live ? { y: 14, opacity: 0 } : { opacity: 1 }} transition={{ duration: .6, ease: 'easeIn' }} />}
           {state === 'sleepy' && ['z', 'Z', 'z'].map((c, i) => <text key={i} x={96} y={30} fontFamily="Nunito, sans-serif" fontWeight={900} fontSize={11 + i * 3} fill="#5B4CFF" style={live ? { animation: `bm-zzz 1.8s ${i * .6}s infinite`, opacity: 0 } : { opacity: .8 }}>{c}</text>)}
@@ -73,4 +92,33 @@ export function Bo({ state = 'idle', size = 96, animated = true, className }: { 
       </motion.g>
     </motion.svg>
   );
+}
+
+/** Parts drawn behind the body: ears, tufts, antenna. */
+function Behind({ kind, t, live }: { kind: TeacherKind; t: Look; live: boolean }) {
+  switch (kind) {
+    case 'owl': return <><path d="M22 42 L20 14 L42 32 Z" fill={t.arm} stroke={INK} strokeWidth={3} strokeLinejoin="round" /><path d="M98 42 L100 14 L78 32 Z" fill={t.arm} stroke={INK} strokeWidth={3} strokeLinejoin="round" /></>;
+    case 'fox': return <><path d="M20 46 L22 6 L52 30 Z" fill={t.body} stroke={INK} strokeWidth={3} strokeLinejoin="round" /><path d="M100 46 L98 6 L68 30 Z" fill={t.body} stroke={INK} strokeWidth={3} strokeLinejoin="round" /><path d="M24 20 L23 9 L33 17 Z" fill="#3A2A22" /><path d="M96 20 L97 9 L87 17 Z" fill="#3A2A22" /></>;
+    case 'cat': return <><path d="M20 48 L24 12 L50 30 Z" fill={t.body} stroke={INK} strokeWidth={3} strokeLinejoin="round" /><path d="M100 48 L96 12 L70 30 Z" fill={t.body} stroke={INK} strokeWidth={3} strokeLinejoin="round" /><path d="M27 34 L28 20 L39 29 Z" fill="#FF9FB2" /><path d="M93 34 L92 20 L81 29 Z" fill="#FF9FB2" /></>;
+    case 'robot': return <><line x1={60} y1={26} x2={60} y2={8} stroke={INK} strokeWidth={3} /><circle cx={60} cy={8} r={6} fill="#FFC93C" stroke={INK} strokeWidth={2.5} style={live ? { animation: 'bm-blink 2s infinite', transformOrigin: '60px 8px' } : undefined} /></>;
+    default: return null;
+  }
+}
+/** Face and belly patch on top of the body. */
+function Face({ kind, t }: { kind: TeacherKind; t: Look }) {
+  switch (kind) {
+    case 'penguin': return <path d="M60 40 C40 30 18 46 20 74 C22 104 40 116 60 116 C80 116 98 104 100 74 C102 46 80 30 60 40 Z" fill={t.belly} />;
+    case 'owl': return <><ellipse cx={60} cy={92} rx={28} ry={22} fill={t.belly} /><circle cx={45} cy={60} r={18} fill={t.belly} /><circle cx={75} cy={60} r={18} fill={t.belly} /></>;
+    case 'fox': return <path d="M22 66 C34 70 46 78 60 96 C74 78 86 70 98 66 C100 100 82 116 60 116 C38 116 20 100 22 66 Z" fill={t.belly} />;
+    case 'robot': return <><rect x={26} y={42} width={68} height={52} rx={16} fill="#D8F1FF" stroke={INK} strokeWidth={3} /><circle cx={22} cy={100} r={3} fill={INK} /><circle cx={98} cy={100} r={3} fill={INK} /></>;
+    default: return <ellipse cx={60} cy={93} rx={27} ry={18} fill={t.belly} />;
+  }
+}
+/** Small details in front: beaks, noses, whiskers. */
+function Front({ kind }: { kind: TeacherKind }) {
+  switch (kind) {
+    case 'penguin': case 'owl': return <path d="M53 73 L60 68 L67 73 L60 79 Z" fill={ORANGE} stroke={INK} strokeWidth={2} strokeLinejoin="round" />;
+    case 'fox': case 'cat': return <><ellipse cx={60} cy={74} rx={4.5} ry={3.5} fill={INK} />{kind === 'cat' && <g stroke={INK} strokeWidth={2} strokeLinecap="round" opacity={.7}><line x1={20} y1={76} x2={36} y2={78} /><line x1={20} y1={84} x2={36} y2={82} /><line x1={100} y1={76} x2={84} y2={78} /><line x1={100} y1={84} x2={84} y2={82} /></g>}</>;
+    default: return null;
+  }
 }

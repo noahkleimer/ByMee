@@ -194,3 +194,11 @@ h1,h2,h3,h4,.h1,.h2,.h3,.h4,.display-xl,.display-l { font-family: var(--bm-font-
   .lesson-bar .inner > .row { flex:1; margin-left:0 !important; }
   .lesson-bar .btn { min-width:0; flex:1; padding:0 12px; }
 }
+.chapter .teacher { flex:none; display:flex; align-items:center; gap:4px; padding:4px 12px 4px 4px; border-radius:16px; background: rgba(255,255,255,.14); border:2px solid rgba(255,255,255,.3); position:relative; }
+.chapter .teacher span { display:flex; flex-direction:column; font: 700 17px/20px var(--bm-font-display); color:#fff; }
+.chapter .teacher small { font: 900 10px var(--bm-font-body); letter-spacing:.1em; text-transform:uppercase; opacity:.85; }
+@media (max-width:420px) { .chapter .teacher span { display:none; } .chapter .teacher { padding:4px; } }
+.l3-teachers { display:grid; grid-template-columns: repeat(6, 1fr); gap:16px; margin-top:32px; }
+@media (max-width:900px) { .l3-teachers { grid-template-columns: repeat(3, 1fr); } }
+.l3-teacher { padding:16px 12px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.l3-teacher b { font: 700 20px var(--bm-font-display); color: var(--bm-ink-900); }

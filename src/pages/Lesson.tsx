@@ -2,7 +2,7 @@ import { MPath } from '../motion/motion';
 import { AnimatePresence, motion, Reorder } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Bo, type BoState } from '../brand/Bo';
+import { Bo, teacherFor, TEACHERS, type BoState, type TeacherKind } from '../brand/Bo';
 import { LogoLoader } from '../brand/Logo';
 import { CodeBlock, ConsolePanel, type ConsoleLine } from '../components/Code';
 import { Icon, Asset } from '../components/Icon';
@@ -15,7 +15,7 @@ import { spring } from '../motion/motion';
 import { stepSlide } from '../motion/variants';
 
 import { createContext, useContext } from 'react';
-const BoCtx = createContext<BoState>('idle');
+const BoCtx = createContext<{ state: BoState; kind: TeacherKind }>({ state: 'idle', kind: 'penguin' });
 const good = ['Nice. You kept going.', 'That one is yours.', 'Clean work.', 'Good. Keep that rhythm.'];
 const bad = ['Close. Read the note below.', 'Mistakes are how this works.', 'Look at the note, then go on.'];
 const baseXp = { lesson: 10, bug: 15, project: 25, boss: 10 } as const;
@@ -24,6 +24,7 @@ const shuffled = (a: string[]) => { let r = [...a]; for (let k = 0; k < 5; k++) 
 export default function Lesson() {
   const { nodeId } = useParams(); const nav = useNavigate(); const reduce = useReduce();
   const st = useStore(); const node = useMemo(() => st.path.flatMap(u => u.nodes).find(n => n.id === nodeId), [st.path, nodeId]);
+  const kind = teacherFor(Math.max(0, st.path.findIndex(u => u.nodes.some(n => n.id === nodeId))));
   const [steps, setSteps] = useState<Step[] | null>(null); const [err, setErr] = useState(false); const [i, setI] = useState(0);
   const [answer, setAnswer] = useState<Answer>(null); const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [hint, setHint] = useState(false); const [hintUsed, setHintUsed] = useState(false); const [xp, setXp] = useState(0);
@@ -68,10 +69,10 @@ export default function Lesson() {
       <div className="pill" aria-label="Energy"><Asset name="energy" size={22} /><b className="num">{st.superOn ? '∞' : st.currentEnergy()}</b></div>
     </div>
     <div className="lesson-stage"><div className="lesson-inner">
-      {err && <div className="stack" style={{ alignItems: 'center', textAlign: 'center', paddingTop: 64 }}><Bo state="oops" size={120} /><h1 className="h2">We could not build this lesson yet.</h1><p className="muted">Try another topic or try again in a moment.</p><div className="row"><Button onClick={() => { setErr(false); buildNode(st.topic, node, st.profile, st.seen).then(setSteps).catch(() => setErr(true)); }}>Try again</Button><Button variant="secondary" to="/onboarding">Pick another topic</Button></div></div>}
+      {err && <div className="stack" style={{ alignItems: 'center', textAlign: 'center', paddingTop: 64 }}><Bo state="oops" kind={kind} size={120} /><h1 className="h2">We could not build this lesson yet.</h1><p className="muted">Try another topic or try again in a moment.</p><div className="row"><Button onClick={() => { setErr(false); buildNode(st.topic, node, st.profile, st.seen).then(setSteps).catch(() => setErr(true)); }}>Try again</Button><Button variant="secondary" to="/onboarding">Pick another topic</Button></div></div>}
       {!steps && !err && <LogoLoader />}
       <AnimatePresence mode="wait" initial={false}>{step && <motion.div key={i} {...(reduce ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: .16 } } : { ...stepSlide, exit: { x: -48, opacity: 0, transition: { duration: .16 } } })} className="stack" style={{ gap: 20 }}>
-        <BoCtx.Provider value={bo}><StepView step={step} answer={answer} setAnswer={a => { setAnswer(a); setBo('listening'); }} verdict={verdict} locked={showFeedback} /></BoCtx.Provider>
+        <BoCtx.Provider value={{ state: bo, kind }}><StepView step={step} answer={answer} setAnswer={a => { setAnswer(a); setBo('listening'); }} verdict={verdict} locked={showFeedback} /></BoCtx.Provider>
         <div>{gradable && !showFeedback && <HintBox hint={hint} used={hintUsed} text={hintFor(step)} onOpen={() => { setHint(true); setHintUsed(true); }} />}</div>
       </motion.div>}</AnimatePresence>
     </div></div>
@@ -98,7 +99,7 @@ function HintBox({ hint, used, text, onOpen }: { hint: boolean; used: boolean; t
 }
 
 /* ---------- Step views ---------- */
-function Prompt({ children }: { children: React.ReactNode }) { const bo = useContext(BoCtx); return <div className="promptrow"><Bo state={bo} size={96} /><motion.h1 className="bubble" style={{ flex: 1 }} initial={{ opacity: 0, scale: .92, x: -8 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={spring.bouncy}>{children}</motion.h1></div>; }
+function Prompt({ children }: { children: React.ReactNode }) { const bo = useContext(BoCtx); return <div className="promptrow"><Bo state={bo.state} kind={bo.kind} size={96} /><motion.h1 className="bubble" style={{ flex: 1 }} initial={{ opacity: 0, scale: .92, x: -8 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={spring.bouncy}>{children}</motion.h1></div>; }
 export function StepView({ step, answer, setAnswer, verdict, locked }: { step: Step; answer: Answer; setAnswer: (a: Answer) => void; verdict: Verdict | null; locked: boolean }) {
   const reduce = useReduce();
   switch (step.type) {

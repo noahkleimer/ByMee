@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bo } from '../brand/Bo';
+import { Bo, teacherFor, TEACHERS } from '../brand/Bo';
 import { Asset, Icon } from '../components/Icon';
 import { EmptyState, Skeleton } from '../components/ui';
 import { useStore } from '../features/store';
@@ -27,7 +27,7 @@ function Chapter({ unit, idx, done, sticky }: { unit: Unit; idx: number; done: n
       <div className="bar" role="progressbar" aria-label={`${unit.title} progress`} aria-valuenow={Math.round(v * 100)} aria-valuemin={0} aria-valuemax={100}>
         <motion.i initial={{ scaleX: 0 }} animate={{ scaleX: Math.max(v, .03) }} transition={spring.gentle} /></div>
     </div>
-    <span className="guide" aria-hidden><Icon name="book" size={18} />{unit.nodes.length} levels</span>
+    <span className="teacher"><Bo kind={teacherFor(idx)} state="idle" size={56} animated={false} /><span><small>Teacher</small>{TEACHERS[teacherFor(idx)].name}</span></span>
   </div>;
 }
 
@@ -69,7 +69,7 @@ function Trail({ unit, ui, start, statusOf, stars, onGo, launching }: { unit: Un
         <Asset name="chest" size={72} alt={allDone ? 'Unit chest, ready' : 'Unit chest, locked'} /></motion.div>
     </div>
     {boAt && <motion.div className="trail-bo" aria-hidden initial={{ opacity: 0, scale: .6 }} animate={{ opacity: 1, scale: 1 }} transition={spring.bouncy}
-      style={{ left: `${((boAt.x + (boAt.x > cx0 ? -150 : 70)) / W) * 100}%`, top: boAt.y - 50 }}><Bo state="idle" size={84} /></motion.div>}
+      style={{ left: `${((boAt.x + (boAt.x > cx0 ? -150 : 70)) / W) * 100}%`, top: boAt.y - 50 }}><Bo kind={teacherFor(ui)} state="waving" size={84} /></motion.div>}
   </div>;
 }
 

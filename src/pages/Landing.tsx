@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Mark } from '../brand/Logo';
-import { Bo } from '../brand/Bo';
+import { Bo, TEACHERS, TEACHER_ORDER } from '../brand/Bo';
 import { Button } from '../components/ui';
 import { useReduce, useInViewOnce } from '../motion/hooks';
 import { spring } from '../motion/motion';
@@ -60,9 +60,14 @@ export default function Landing() {
         <h3 className="h3" style={{ margin: '0 0 8px' }}>{f.t}</h3><p className="muted" style={{ margin: 0 }}>{f.b}</p></div></Reveal>; })}</div>
     </div></section>
 
+    <section className="l3-band"><div className="container">
+      <Reveal><h2 className="h2">Meet your teachers</h2><p className="muted" style={{ fontSize: 18, maxWidth: 560 }}>Bo the penguin shows you around. Every unit has its own teacher who cheers you on, but never gives away the answer.</p></Reveal>
+      <div className="l3-teachers">{TEACHER_ORDER.map((k, i) => <Reveal key={k} delay={i * .06}><div className="card l3-teacher"><Bo kind={k} state={i === 0 ? 'waving' : 'happy'} size={88} /><b>{TEACHERS[k].name}</b><span className="caption">{TEACHERS[k].role}</span></div></Reveal>)}</div>
+    </div></section>
+
     <section className="l3-band"><div className="container l3-split">
       <Reveal><h2 className="h2">Twelve units. Sixty levels.</h2><p className="muted" style={{ fontSize: 18 }}>Every unit has two lessons, a bug hunt, a mini project and a boss round. Finish a unit to open its chest.</p>
-        <div className="row" style={{ gap: 20, marginTop: 20 }}><Bo state="proud" size={96} /><p style={{ margin: 0, fontWeight: 800, color: 'var(--bm-ink-900)' }}>Bo cheers you on,<br />but never gives away the answer.</p></div></Reveal>
+        <div className="row" style={{ gap: 20, marginTop: 20 }}><Bo state="proud" size={96} /><p style={{ margin: 0, fontWeight: 800, color: 'var(--bm-ink-900)' }}>Finish a unit and its teacher<br />hands you the chest.</p></div></Reveal>
       <div className="l3-units">{units.map((u, i) => { const [a, b] = unitThemes[themeOf[i]]; return <Reveal key={u} delay={i * .06}><div className="l3-unit" style={{ background: a, boxShadow: `0 5px 0 ${b}` }}>
         <div style={{ flex: 1 }}><span>Unit {i + 1}</span><div>{u}</div></div><span>5 levels</span></div></Reveal>; })}</div>
     </div></section>
