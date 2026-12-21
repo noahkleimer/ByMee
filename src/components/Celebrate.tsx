@@ -94,3 +94,43 @@ export function StreakSplash({ count, onDone }: { count: number; onDone: () => v
     </div>
   </motion.div>;
 }
+
+/** ByMe treasure chest: wooden planks, gold fittings, a lock with a keyhole, and a lid that pops open to show a glowing inside. */
+export function ChestArt({ open = false, size = 200, shine = true }: { open?: boolean; size?: number; shine?: boolean }) {
+  const reduce = useReduce(); const id = useMemo(() => 'ch' + Math.random().toString(36).slice(2, 8), []); const u = (n: string) => `url(#${id}${n})`;
+  const GOLD_LINE = '#9A5B08', WOOD_LINE = '#5A2E12';
+  return <svg viewBox="0 0 200 190" width={size} height={size * .95} aria-hidden style={{ overflow: 'visible', display: 'block' }}>
+    <defs>
+      <linearGradient id={id + 'w'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D98A45" /><stop offset="1" stopColor="#9C5526" /></linearGradient>
+      <linearGradient id={id + 'l'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E89A52" /><stop offset="1" stopColor="#B0632D" /></linearGradient>
+      <linearGradient id={id + 'g'} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE58A" /><stop offset=".5" stopColor="#FFC93C" /><stop offset="1" stopColor="#E09A12" /></linearGradient>
+      <radialGradient id={id + 'i'} cx=".5" cy=".6" r=".6"><stop offset="0" stopColor="#FFF6C8" /><stop offset=".45" stopColor="#FFC93C" /><stop offset="1" stopColor="#7A3A10" /></radialGradient>
+      <linearGradient id={id + 's'} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".55" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+      <linearGradient id={id + 'b'} x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#FFE58A" stopOpacity=".8" /><stop offset="1" stopColor="#FFE58A" stopOpacity="0" /></linearGradient>
+      <clipPath id={id + 'c'}><rect x={22} y={92} width={156} height={78} rx={14} /></clipPath>
+    </defs>
+    <ellipse cx={100} cy={178} rx={86} ry={9} fill="#000" opacity={.28} />
+    {/* inside glow, visible once the lid lifts */}
+    <motion.ellipse cx={100} cy={94} rx={74} ry={16} fill={u('i')} initial={false} animate={{ opacity: open ? 1 : 0 }} transition={{ duration: .25 }} />
+    {open && !reduce && <motion.path d="M44 94 L-30 -90 L230 -90 L156 94 Z" fill={u('b')} initial={{ opacity: 0, scaleY: 0 }} animate={{ opacity: [0, 1, .7], scaleY: 1 }} transition={{ duration: .5 }} style={{ transformOrigin: '100px 94px', mixBlendMode: 'screen' as any }} />}
+    {/* body */}
+    <rect x={22} y={92} width={156} height={78} rx={14} fill={u('w')} stroke={WOOD_LINE} strokeWidth={4} />
+    <g clipPath={u('c')} stroke={WOOD_LINE} strokeWidth={2} opacity={.35}><line x1={22} y1={118} x2={178} y2={118} /><line x1={22} y1={144} x2={178} y2={144} /></g>
+    <rect x={44} y={92} width={16} height={78} fill={u('g')} stroke={GOLD_LINE} strokeWidth={2.5} /><rect x={140} y={92} width={16} height={78} fill={u('g')} stroke={GOLD_LINE} strokeWidth={2.5} />
+    {[[52, 104], [52, 158], [148, 104], [148, 158]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r={3} fill="#FFF3C4" stroke={GOLD_LINE} strokeWidth={1.5} />)}
+    <rect x={22} y={92} width={156} height={10} fill={u('g')} stroke={GOLD_LINE} strokeWidth={2.5} />
+    {/* lock */}
+    <g><rect x={82} y={96} width={36} height={40} rx={9} fill={u('g')} stroke={GOLD_LINE} strokeWidth={3} />
+      <circle cx={100} cy={112} r={5.5} fill="#5A2E12" /><path d="M97 114 L95.5 126 H104.5 L103 114 Z" fill="#5A2E12" /></g>
+    {shine && !reduce && !open && <g clipPath={u('c')}><motion.rect y={86} width={40} height={96} fill={u('s')} initial={{ x: -60 }} animate={{ x: [-60, 230] }} transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 2.6, ease: 'easeInOut' }} style={{ skewX: -18 } as any} /></g>}
+    {/* lid: hinged at the back, pops up and tilts */}
+    <motion.g initial={false} animate={open ? { y: -40, rotate: -16, scaleY: .82 } : { y: 0, rotate: 0, scaleY: 1 }} transition={reduce ? { duration: .16 } : { type: 'spring', stiffness: 320, damping: 11 }} style={{ transformOrigin: '30px 92px', transformBox: 'view-box' as any }}>
+      <path d="M20 96 V70 Q20 30 100 30 Q180 30 180 70 V96 Z" fill={u('l')} stroke={WOOD_LINE} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M44 96 V44 Q50 36 60 34 V96 Z" fill={u('g')} stroke={GOLD_LINE} strokeWidth={2.5} strokeLinejoin="round" />
+      <path d="M156 96 V44 Q150 36 140 34 V96 Z" fill={u('g')} stroke={GOLD_LINE} strokeWidth={2.5} strokeLinejoin="round" />
+      <rect x={18} y={84} width={164} height={14} rx={5} fill={u('g')} stroke={GOLD_LINE} strokeWidth={2.5} />
+      <path d="M86 84 h28 v10 a6 6 0 0 1 -6 6 h-16 a6 6 0 0 1 -6 -6 Z" fill={u('g')} stroke={GOLD_LINE} strokeWidth={2.5} />
+      <path d="M40 50 Q70 38 100 38" stroke="#fff" strokeOpacity={.35} strokeWidth={5} strokeLinecap="round" fill="none" />
+    </motion.g>
+  </svg>;
+}

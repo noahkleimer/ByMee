@@ -12,7 +12,7 @@ import { claimable } from './features/quests';
 import Landing from './pages/Landing'; import Auth from './pages/Auth'; import Onboarding from './pages/Onboarding';
 import Learn from './pages/Learn'; import Lesson from './pages/Lesson'; import Results from './pages/Results'; import Review from './pages/Review';
 import Quests from './pages/Quests'; import Profile from './pages/Profile'; import Settings from './pages/Settings'; import Shop from './pages/Shop';
-import Super from './pages/Super'; import Events from './pages/Events'; import NotFound from './pages/NotFound'; import DevComponents from './pages/DevComponents';
+import Events from './pages/Events'; import NotFound from './pages/NotFound'; import DevComponents from './pages/DevComponents';
 import { Icon } from './components/Icon';
 
 const pageNames: Record<string, string> = { '/': 'Welcome', '/learn': 'Learn', '/quests': 'Quests', '/profile': 'Profile', '/shop': 'Shop', '/settings': 'Settings', '/super': 'Super', '/review': 'Review', '/events': 'Events', '/onboarding': 'Onboarding', '/auth': 'Sign in' };
@@ -72,7 +72,7 @@ export default function App() {
       <Route path="/results" element={<Guard><Results /></Guard>} />
       <Route element={<Guard><Shell /></Guard>}>
         <Route path="/learn" element={<Learn />} /><Route path="/quests" element={<Quests />} /><Route path="/profile" element={<Profile />} />
-        <Route path="/shop" element={<Shop />} /><Route path="/settings" element={<Settings />} /><Route path="/super" element={<Super />} />
+        <Route path="/shop" element={<Shop />} /><Route path="/settings" element={<Settings />} /><Route path="/super" element={<Navigate to="/learn" replace />} />
         <Route path="/review" element={<Review />} /><Route path="/events" element={<Events />} />
       </Route>
       <Route path="/dev/components" element={<DevComponents />} />

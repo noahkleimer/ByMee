@@ -79,7 +79,7 @@ export default function Landing() {
 
     <footer className="container l3-foot">
       <span className="row" style={{ gap: 10 }}><Mark size={26} /><b style={{ color: 'var(--bm-ink-900)' }}>ByMe</b> · Learn to code, by you.</span>
-      <nav aria-label="Footer"><Link to="/super">Super</Link><Link to="/settings">Privacy</Link></nav>
+      <nav aria-label="Footer"><Link to="/settings">Privacy</Link></nav>
     </footer>
   </div>;
 }

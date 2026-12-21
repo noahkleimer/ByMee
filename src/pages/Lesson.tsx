@@ -67,7 +67,6 @@ export default function Lesson() {
     <div className="lesson-top">
       <button className="btn-icon" aria-label="Close lesson" onClick={() => setLeave(true)}><Icon name="x" /></button>
       <div style={{ flex: 1 }}><Progress value={steps ? (done + (verdict?.ok ? .999 : 0)) / total : 0} label="Lesson progress" /></div>
-      <div className="pill" aria-label="Energy"><Asset name="energy" size={22} /><b className="num">{st.superOn ? '∞' : st.currentEnergy()}</b></div>
     </div>
     <div className="lesson-stage"><div className="lesson-inner">
       {err && <div className="stack" style={{ alignItems: 'center', textAlign: 'center', paddingTop: 64 }}><Bo state="oops" kind={kind} size={120} /><h1 className="h2">We could not build this lesson yet.</h1><p className="muted">Try another topic or try again in a moment.</p><div className="row"><Button onClick={() => { setErr(false); buildNode(st.topic, node, st.profile, st.seen).then(setSteps).catch(() => setErr(true)); }}>Try again</Button><Button variant="secondary" to="/onboarding">Pick another topic</Button></div></div>}

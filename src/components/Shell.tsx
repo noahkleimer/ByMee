@@ -23,7 +23,6 @@ export function Counters() {
   const atRisk = s.streak.count > 0 && s.streak.last !== dayKey() && new Date().getHours() >= 20;
   return <div className="row counters" style={{ gap: 8, marginLeft: 'auto' }}>
     <Pill icon={<Asset name="streak-flame" size={24} />} value={s.streak.count} label="Day streak" warn={atRisk} tip={atRisk ? 'Streak at risk. Finish a node today.' : 'Day streak'} />
-    <Pill icon={<Asset name="energy" size={24} />} value={s.superOn ? '∞' : energy} label="Energy" tip={energy === 0 ? `Energy refills in ${fmtMs(next)}` : s.superOn ? 'Unlimited energy' : `${energy} of ${ENERGY_MAX} energy`} />
     <Pill icon={<Asset name="gem" size={24} />} value={s.gems} label="Gems" tip="Gems" />
     <span className="hide-sm"><Pill icon={<Asset name="xp-star" size={24} />} value={s.xp} label="XP" tip="Total XP" /></span>
   </div>;
@@ -40,11 +39,6 @@ export function Rail() {
         <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ color: 'var(--bm-ink-900)', fontSize: 15 }}>{q.label}</b><span className="num muted" style={{ fontSize: 13, fontWeight: 800 }}>{Math.min(q.progress, q.target)}/{q.target}</span></div>
         <div className="qbar"><motion.i initial={{ scaleX: 0 }} animate={{ scaleX: Math.max(v, .02) }} transition={spring.gentle} /></div></div>; })}</div>
     </div>
-    <div className="card"><h3 className="h4" style={{ margin: 0 }}>Energy</h3>
-      <div className="row" style={{ gap: 6, marginTop: 12 }}>{Array.from({ length: ENERGY_MAX }, (_, i) => <Asset key={i} name="energy" size={30} alt="" />).map((el, i) => <span key={i} style={{ opacity: i < energy ? 1 : .25 }}>{el}</span>)}</div>
-      <p className="body-s muted" style={{ marginTop: 10 }}>{s.superOn ? 'Unlimited with Super.' : energy >= ENERGY_MAX ? 'Full. Each lesson costs 1.' : `Next in ${fmtMs(ENERGY_REFILL_MS - ((now - s.energy.ts) % ENERGY_REFILL_MS))}`}</p></div>
-    {!s.superOn && <NavLink to="/super" className="card supercard" style={{ textDecoration: 'none' }}>
-      <div className="row" style={{ alignItems: 'center' }}><div style={{ flex: 1 }}><span className="caption" style={{ color: 'var(--bm-accent-400)' }}>Super</span><h3 className="h3" style={{ margin: '4px 0 6px' }}>Learn without limits</h3><p className="body-s" style={{ color: 'rgba(255,255,255,.85)', margin: 0 }}>Unlimited energy. 7 days free.</p></div><Bo state="proud" size={72} /></div></NavLink>}
   </aside>;
 }
 export function SideNav() {

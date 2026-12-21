@@ -53,13 +53,14 @@ export const useStore = create<State>()(persist((set, get) => ({
   set: p => set(p as any),
   setPath: (topic, path, profile) => set({ topic, path, profile, onboarded: true }),
 
+  // ByMe is free: no energy limit, lessons never cost anything.
   currentEnergy: () => {
-    if (get().superOn) return ENERGY_MAX;
+    return ENERGY_MAX;
     const { v, ts } = get().energy; if (v >= ENERGY_MAX) return ENERGY_MAX;
     return Math.min(ENERGY_MAX, v + Math.floor((Date.now() - ts) / ENERGY_REFILL_MS));
   },
   spendEnergy: () => {
-    if (get().superOn) return true;
+    return true;
     const cur = get().currentEnergy(); if (cur < 1) return false;
     const { v, ts } = get().energy;
     const gained = v >= ENERGY_MAX ? 0 : Math.floor((Date.now() - ts) / ENERGY_REFILL_MS);
