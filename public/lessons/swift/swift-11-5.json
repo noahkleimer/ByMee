@@ -1,0 +1,45 @@
+{
+  "id": "swift-11-5",
+  "title": "Boss: Enums",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "enum C { case a, b }\nlet x = C.b\nswitch x {\ncase .a: print(\"A\")\ncase .b: print(\"B\")\n}",
+      "options": [
+        "A",
+        "B",
+        "b",
+        "Error"
+      ],
+      "answer": 1,
+      "explain": "x is .b."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let n = 7\nswitch n {\ncase 1...5: print(\"low\")\ndefault: print(\"high\")\n}",
+      "options": [
+        "low",
+        "7",
+        "high",
+        "Error"
+      ],
+      "answer": 2,
+      "explain": "7 is not in 1...5."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does .a mean in case .a?",
+      "options": [
+        "A property",
+        "The enum case a",
+        "A string",
+        "A function"
+      ],
+      "answer": 1,
+      "explain": "The type is known, so Swift lets you drop its name."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "swift-11-4",
+  "title": "Traffic light",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Make an enum Light with red, yellow and green. Then switch on one value and print a message for each case.",
+      "starter": "enum ",
+      "requirements": [
+        {
+          "text": "Declares enum Light",
+          "rule": "enum\\s+Light"
+        },
+        {
+          "text": "Has all three cases",
+          "rule": "red[\\s\\S]*yellow[\\s\\S]*green"
+        },
+        {
+          "text": "Uses switch",
+          "rule": "switch\\s+"
+        },
+        {
+          "text": "Prints",
+          "rule": "print"
+        }
+      ],
+      "explain": "enum plus a switch with three cases."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "swift-10-2",
+  "title": "Methods",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Functions inside types",
+      "body": "A method belongs to a type. If it changes the struct it must be marked mutating.",
+      "code": "struct Counter {\n  var n = 0\n  mutating func up() { n += 1 }\n}\nvar c = Counter()\nc.up()\nprint(c.n)",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "struct Counter {\n  var n = 0\n  mutating func up() { n += 1 }\n}\nvar c = Counter()\nc.up()\nc.up()\nprint(c.n)",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "Error"
+      ],
+      "answer": 1,
+      "explain": "up ran twice."
+    },
+    {
+      "type": "choice",
+      "prompt": "Why is mutating needed?",
+      "options": [
+        "It makes it faster",
+        "It hides the method",
+        "It copies the struct",
+        "The method changes the struct"
+      ],
+      "answer": 3,
+      "explain": "Swift wants you to say when a method changes values."
+    }
+  ]
+}

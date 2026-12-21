@@ -1,0 +1,45 @@
+{
+  "id": "swift-8-3",
+  "title": "Dictionary bugs",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Common slips",
+      "body": "Constants cannot change and keys are read with square brackets."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let d = [\"a\": 1]",
+        "d[\"b\"] = 2",
+        "print(d)"
+      ],
+      "bug": 1,
+      "explain": "d is let, so it cannot be changed. Use var."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let d = [\"x\": 1]",
+        "print(d.x)",
+        "print(\"ok\")"
+      ],
+      "bug": 1,
+      "explain": "Read a key with d[\"x\"], not d.x."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will crash.",
+      "lines": [
+        "var d = [\"a\": 1, \"a\": 2]",
+        "print(d)",
+        "print(\"ok\")"
+      ],
+      "bug": 0,
+      "explain": "A dictionary literal cannot repeat a key."
+    }
+  ]
+}

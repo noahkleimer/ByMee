@@ -1,0 +1,52 @@
+{
+  "id": "swift-8-1",
+  "title": "Dictionaries",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Look things up by key",
+      "body": "A dictionary stores key and value pairs. Reading a key gives an optional.",
+      "code": "let ages = [\"Ada\": 36, \"Bo\": 5]\nprint(ages[\"Bo\"] ?? 0)",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let ages = [\"Ada\": 36, \"Bo\": 5]\nprint(ages[\"Bo\"] ?? 0)",
+      "options": [
+        "Optional(5)",
+        "0",
+        "5",
+        "Bo"
+      ],
+      "answer": 2,
+      "explain": "The key Bo maps to 5."
+    },
+    {
+      "type": "choice",
+      "prompt": "A dictionary stores...",
+      "options": [
+        "Only numbers",
+        "Ordered items only",
+        "Key and value pairs",
+        "Functions"
+      ],
+      "answer": 2,
+      "explain": "Every value has a key."
+    },
+    {
+      "type": "fill",
+      "prompt": "Read the value for the key \"Ada\".",
+      "before": "print(ages[",
+      "after": "] ?? 0)",
+      "tokens": [
+        "\"Ada\"",
+        "Ada",
+        "0"
+      ],
+      "answer": "\"Ada\"",
+      "explain": "The keys are strings, so use quotes."
+    }
+  ]
+}

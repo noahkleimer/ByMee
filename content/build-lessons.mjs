@@ -152,6 +152,141 @@ const UNITS = [
    choice('What is the first index of an array?', '0', ['1', '-1', 'first'], 'Arrays start at 0.'),
    reorder('Order the function.', ['func hi() {', '  print("hi")', '}', 'hi()'], 'Define, then call.')]),
  ]],
+
+ ['Optionals', 3, [
+  L('Maybe a value', 'lesson', [
+   concept('Some values may be missing', 'An optional holds either a value or nil, which means nothing. Add ? to the type.', 'var nickname: String? = nil\nnickname = "Bo"', 'swift'),
+   choice('Which type can hold nil?', 'String?', ['String', 'Int', 'Bool'], 'Only optional types, written with ?, can be nil.'),
+   predict('What does this print?', 'let x: Int? = nil\nprint(x == nil)', 'true', ['false', 'nil', 'Error'], 'x holds nothing, so x == nil is true.')]),
+  L('Unwrapping', 'lesson', [
+   concept('Open the box safely', 'if let opens an optional only when it holds a value. ?? gives a default when it is nil.', 'let name: String? = "Ada"\nif let n = name {\n  print("Hi \\(n)")\n}', 'swift'),
+   predict('What does this print?', 'let name: String? = "Ada"\nif let n = name {\n  print("Hi \\(n)")\n}', 'Hi Ada', ['Hi Optional("Ada")', 'Nothing', 'Error'], 'if let unwraps the value into n.'),
+   predict('What does this print?', 'let a: Int? = nil\nprint(a ?? 5)', '5', ['nil', '0', 'Error'], '?? uses the default when the value is nil.'),
+   choice('What does ?? do?', 'Gives a default when nil', ['Makes a value optional', 'Compares two values', 'Ends a loop'], '?? is the nil-coalescing operator.')]),
+  L('Optional bugs', 'bug', [
+   concept('Optionals and the compiler', 'Swift will not let you use an optional as if it always had a value.'),
+   bug('Tap the line that will not compile.', ['let n: Int? = 4', 'print(n + 1)', 'print("done")'], 1, 'n is optional. Unwrap it before adding.'),
+   bug('Tap the line that will not compile.', ['var s: String = nil', 'print(s)', 'print("ok")'], 0, 'A plain String cannot be nil. Use String?.'),
+   bug('Tap the line with the bug.', ['let v: Int? = 3', 'if let x == v {', '  print(x)', '}'], 1, 'if let uses a single =, not ==.')]),
+  L('Safe greeting', 'project', [
+   project('Print a greeting for a nickname that might be missing. Use a default when it is nil.', 'let nickname: String? = nil\n', [
+    { text: 'Unwraps with if let or ??', rule: '(if\\s+let|\\?\\?)' }, { text: 'Handles the missing case', rule: '(else|\\?\\?)' }, { text: 'Prints', rule: 'print' }], 'Either if let with an else, or nickname ?? "friend".')]),
+  L('Boss: Optionals', 'boss', [
+   predict('What does this print?', 'let a: Int? = 7\nprint(a ?? 0)', '7', ['0', 'nil', 'Optional(7)'], 'a has a value, so ?? keeps it.'),
+   choice('What does nil mean?', 'No value', ['Zero', 'An empty string', 'An error'], 'nil is the absence of a value.'),
+   predict('What does this print?', 'var n: Int? = 2\nn = nil\nprint(n ?? -1)', '-1', ['2', 'nil', '0'], 'n was set to nil, so the default is used.')]),
+ ]],
+ ['Dictionaries & sets', 0, [
+  L('Dictionaries', 'lesson', [
+   concept('Look things up by key', 'A dictionary stores key and value pairs. Reading a key gives an optional.', 'let ages = ["Ada": 36, "Bo": 5]\nprint(ages["Bo"] ?? 0)', 'swift'),
+   predict('What does this print?', 'let ages = ["Ada": 36, "Bo": 5]\nprint(ages["Bo"] ?? 0)', '5', ['Optional(5)', '0', 'Bo'], 'The key Bo maps to 5.'),
+   choice('A dictionary stores...', 'Key and value pairs', ['Only numbers', 'Ordered items only', 'Functions'], 'Every value has a key.'),
+   fill('Read the value for the key "Ada".', 'print(ages[', '] ?? 0)', ['"Ada"', 'Ada', '0'], '"Ada"', 'The keys are strings, so use quotes.')]),
+  L('Sets', 'lesson', [
+   concept('Unique values only', 'A set keeps each value once and does not keep an order.', 'var tags: Set = ["a", "b", "a"]\nprint(tags.count)', 'swift'),
+   predict('What does this print?', 'let t: Set = ["a", "b", "a"]\nprint(t.count)', '2', ['3', '1', 'Error'], 'The duplicate a is dropped.'),
+   choice('Which is true about a set?', 'It has no duplicates', ['Items keep their order', 'It has keys', 'It is always sorted'], 'A set holds unique values.')]),
+  L('Dictionary bugs', 'bug', [
+   concept('Common slips', 'Constants cannot change and keys are read with square brackets.'),
+   bug('Tap the line that will not compile.', ['let d = ["a": 1]', 'd["b"] = 2', 'print(d)'], 1, 'd is let, so it cannot be changed. Use var.'),
+   bug('Tap the line that will not compile.', ['let d = ["x": 1]', 'print(d.x)', 'print("ok")'], 1, 'Read a key with d["x"], not d.x.'),
+   bug('Tap the line that will crash.', ['var d = ["a": 1, "a": 2]', 'print(d)', 'print("ok")'], 0, 'A dictionary literal cannot repeat a key.')]),
+  L('Score board', 'project', [
+   project('Add a new player to the dictionary, then loop over it and print every name and score.', 'var scores = ["Ada": 10]\n', [
+    { text: 'Adds a new key', rule: '\\w+\\[\\s*"[^"]+"\\s*\\]\\s*=' }, { text: 'Loops over the dictionary', rule: 'for\\s+.*\\s+in\\s+scores' }, { text: 'Prints', rule: 'print' }], 'scores["Bo"] = 7, then for (name, score) in scores { print(...) }')]),
+  L('Boss: Collections', 'boss', [
+   predict('What does this print?', 'let d = ["a": 1, "b": 2]\nprint(d["b"] ?? 0)', '2', ['1', 'nil', 'b'], 'Key b maps to 2.'),
+   predict('What does this print?', 'print(Set([1, 1, 2]).count)', '2', ['3', '1', 'Error'], 'The set holds 1 and 2.'),
+   choice('What does d["z"] give if z is missing?', 'nil', ['0', 'An error', 'An empty string'], 'A missing key returns nil.')]),
+ ]],
+ ['Better functions', 5, [
+  L('Labels and defaults', 'lesson', [
+   concept('Clearer calls', 'Argument labels make calls read like a sentence. A default value lets you skip an argument.', 'func greet(name: String, times: Int = 1) {\n  for _ in 1...times { print("Hi \\(name)") }\n}\ngreet(name: "Ada")', 'swift'),
+   predict('What does this print?', 'func hi(to name: String) {\n  print("Hi \\(name)")\n}\nhi(to: "Bo")', 'Hi Bo', ['Hi to', 'Hi name', 'Error'], 'to is the label, name is used inside.'),
+   choice('What does = 1 in a parameter do?', 'Sets a default value', ['Makes it required', 'Makes it a constant', 'Returns 1'], 'You may leave that argument out.')]),
+  L('Return more than one', 'lesson', [
+   concept('Tuples', 'A tuple groups values. Give the parts names to read them easily.', 'func minMax(_ a: [Int]) -> (min: Int, max: Int) {\n  return (a.min() ?? 0, a.max() ?? 0)\n}\nlet r = minMax([3, 9, 1])\nprint(r.max)', 'swift'),
+   predict('What does this print?', 'let t = (name: "Ada", age: 36)\nprint(t.age)', '36', ['Ada', 'name', 'Error'], 'age is the second part of the tuple.'),
+   predict('What does this print?', 'let p = (3, 4)\nprint(p.0 + p.1)', '7', ['34', '3', 'Error'], 'p.0 is 3 and p.1 is 4.')]),
+  L('Function bugs', 'bug', [
+   concept('Reading signatures', 'The first line of a function says what it needs and what it gives back.'),
+   bug('Tap the line that will not compile.', ['func add(a: Int, b: Int) -> Int {', '  return a + b', '}', 'print(add(1, 2))'], 3, 'The labels are required: add(a: 1, b: 2).'),
+   bug('Tap the line with the bug.', ['func f() -> Int {', '  print("x")', '}'], 1, 'The function must return an Int.'),
+   bug('Tap the line with the bug.', ['func g(_ n: Int) {', '  return n * 2', '}', 'print(g(2))'], 0, 'No return type is declared. Add -> Int.')]),
+  L('Temperature', 'project', [
+   project('Write a function that turns Celsius into Fahrenheit (c * 9 / 5 + 32) and print the result for 100.', 'func ', [
+    { text: 'Defines a function', rule: 'func\\s+\\w+\\s*\\(' }, { text: 'Returns a value', rule: 'return' }, { text: 'Calls it inside print', rule: 'print\\s*\\(\\s*\\w+\\s*\\(' }], 'func toF(_ c: Double) -> Double { return c * 9 / 5 + 32 }')]),
+  L('Boss: Functions', 'boss', [
+   predict('What does this print?', 'func sq(_ n: Int) -> Int { n * n }\nprint(sq(5))', '25', ['10', '55', 'Error'], '5 times 5.'),
+   predict('What does this print?', 'func f(x: Int = 3) -> Int { x + 1 }\nprint(f())', '4', ['3', '1', 'Error'], 'The default 3 plus 1.'),
+   choice('What does -> declare?', 'The return type', ['A loop', 'A comment', 'The parameter name'], 'It says what the function gives back.')]),
+ ]],
+ ['Structs', 1, [
+  L('Your own type', 'lesson', [
+   concept('Group data', 'A struct bundles related values into your own type.', 'struct Dog {\n  var name: String\n  var age: Int\n}\nlet d = Dog(name: "Rex", age: 3)\nprint(d.name)', 'swift'),
+   predict('What does this print?', 'struct Dog {\n  var name: String\n}\nlet d = Dog(name: "Rex")\nprint(d.name)', 'Rex', ['name', 'Dog', 'Error'], 'd.name reads the property.'),
+   choice('Which keyword makes a struct?', 'struct', ['class', 'type', 'object'], 'Swift uses struct.')]),
+  L('Methods', 'lesson', [
+   concept('Functions inside types', 'A method belongs to a type. If it changes the struct it must be marked mutating.', 'struct Counter {\n  var n = 0\n  mutating func up() { n += 1 }\n}\nvar c = Counter()\nc.up()\nprint(c.n)', 'swift'),
+   predict('What does this print?', 'struct Counter {\n  var n = 0\n  mutating func up() { n += 1 }\n}\nvar c = Counter()\nc.up()\nc.up()\nprint(c.n)', '2', ['0', '1', 'Error'], 'up ran twice.'),
+   choice('Why is mutating needed?', 'The method changes the struct', ['It makes it faster', 'It hides the method', 'It copies the struct'], 'Swift wants you to say when a method changes values.')]),
+  L('Struct bugs', 'bug', [
+   concept('Value types', 'Structs are values. Constants cannot change their properties.'),
+   bug('Tap the line that will not compile.', ['struct P {', '  var x: Int', '}', 'let p = P(x: 1)', 'p.x = 2'], 4, 'p is let, so its properties cannot change.'),
+   bug('Tap the line with the bug.', ['struct S {', '  var n = 0', '  func inc() { n += 1 }', '}'], 2, 'A method that changes n must be mutating.'),
+   bug('Tap the line with the bug.', ['struct A {', '  var v: Int', '}', 'let a = A(3)'], 3, 'The initializer needs the label: A(v: 3).')]),
+  L('Book', 'project', [
+   project('Make a struct Book with a title (String) and pages (Int), create one and print its title.', 'struct ', [
+    { text: 'Declares struct Book', rule: 'struct\\s+Book' }, { text: 'Has title and pages', rule: 'title\\s*:\\s*String[\\s\\S]*pages\\s*:\\s*Int|pages\\s*:\\s*Int[\\s\\S]*title\\s*:\\s*String' }, { text: 'Prints the title', rule: 'print\\s*\\(\\s*\\w+\\.title' }], 'struct Book { var title: String; var pages: Int }')]),
+  L('Boss: Structs', 'boss', [
+   predict('What does this print?', 'struct T { var a = 1 }\nvar x = T()\nvar y = x\ny.a = 9\nprint(x.a)', '1', ['9', '0', 'Error'], 'y is a copy, so x does not change.'),
+   predict('What does this print?', 'struct R { var w = 2; var h = 3 }\nlet r = R()\nprint(r.w * r.h)', '6', ['5', '23', 'Error'], '2 times 3.'),
+   choice('Structs are...', 'Copied when assigned', ['Shared by reference', 'Always constant', 'Only for numbers'], 'Structs are value types.')]),
+ ]],
+ ['Enums & switch', 4, [
+  L('Enums', 'lesson', [
+   concept('A fixed set of choices', 'An enum lists every possible case of something.', 'enum Light {\n  case red, yellow, green\n}\nlet l = Light.green\nprint(l)', 'swift'),
+   predict('What does this print?', 'enum Light { case red, green }\nprint(Light.green)', 'green', ['Light.green', '1', 'Error'], 'print shows the case name.'),
+   choice('An enum is for...', 'A fixed set of choices', ['Any text', 'Loops', 'Maths'], 'Each value is one of the listed cases.')]),
+  L('switch', 'lesson', [
+   concept('Pick by value', 'switch compares a value against cases. It must cover every possibility, so add default.', 'let n = 2\nswitch n {\ncase 1: print("one")\ncase 2: print("two")\ndefault: print("many")\n}', 'swift'),
+   predict('What does this print?', 'let s = "b"\nswitch s {\ncase "a": print(1)\ncase "b": print(2)\ndefault: print(3)\n}', '2', ['1', '3', 'Nothing'], 'The case "b" matches.'),
+   choice('Why add default?', 'switch must cover every value', ['It runs first', 'It is always optional', 'It repeats the switch'], 'Swift requires an exhaustive switch.')]),
+  L('Switch bugs', 'bug', [
+   concept('Exhaustive checks', 'The compiler checks that your switch cannot miss a case.'),
+   bug('Tap the line that is missing something.', ['let n = 5', 'switch n {', 'case 1: print("one")', 'case 2: print("two")', '}'], 4, 'There is no default, so not every number is covered.'),
+   bug('Tap the line with the bug.', ['enum D { case up, down }', 'let d = D.left', 'print(d)'], 1, 'left is not a case of D.'),
+   bug('Tap the line with the bug.', ['let x = 3', 'switch x {', 'case 3 print("three")', 'default: print("other")', '}'], 2, 'There is a colon missing after case 3.')]),
+  L('Traffic light', 'project', [
+   project('Make an enum Light with red, yellow and green. Then switch on one value and print a message for each case.', 'enum ', [
+    { text: 'Declares enum Light', rule: 'enum\\s+Light' }, { text: 'Has all three cases', rule: 'red[\\s\\S]*yellow[\\s\\S]*green' }, { text: 'Uses switch', rule: 'switch\\s+' }, { text: 'Prints', rule: 'print' }], 'enum plus a switch with three cases.')]),
+  L('Boss: Enums', 'boss', [
+   predict('What does this print?', 'enum C { case a, b }\nlet x = C.b\nswitch x {\ncase .a: print("A")\ncase .b: print("B")\n}', 'B', ['A', 'b', 'Error'], 'x is .b.'),
+   predict('What does this print?', 'let n = 7\nswitch n {\ncase 1...5: print("low")\ndefault: print("high")\n}', 'high', ['low', '7', 'Error'], '7 is not in 1...5.'),
+   choice('What does .a mean in case .a?', 'The enum case a', ['A property', 'A string', 'A function'], 'The type is known, so Swift lets you drop its name.')]),
+ ]],
+ ['Closures', 2, [
+  L('Closures', 'lesson', [
+   concept('Functions as values', 'A closure is a block of code you can store in a constant and call later.', 'let double = { (n: Int) -> Int in\n  return n * 2\n}\nprint(double(4))', 'swift'),
+   predict('What does this print?', 'let add = { (a: Int, b: Int) -> Int in a + b }\nprint(add(2, 3))', '5', ['23', '6', 'Error'], 'The closure adds its two arguments.'),
+   choice('A closure is...', 'A function without a name', ['A loop', 'A struct', 'A type'], 'You can store it and pass it around.')]),
+  L('map and filter', 'lesson', [
+   concept('Transform lists', 'map changes every item. filter keeps the items that pass a test. $0 is the current item.', 'let nums = [1, 2, 3, 4]\nlet big = nums.filter { $0 > 2 }\nlet sq = nums.map { $0 * $0 }\nprint(big, sq)', 'swift'),
+   predict('What does this print?', 'print([1, 2, 3].map { $0 * 10 })', '[10, 20, 30]', ['[1, 2, 3]', '[10, 20]', 'Error'], 'Every item is multiplied by 10.'),
+   predict('What does this print?', 'print([1, 2, 3, 4].filter { $0 % 2 == 0 })', '[2, 4]', ['[1, 3]', '[2, 4, 6]', 'Error'], 'Only the even numbers stay.')]),
+  L('Closure bugs', 'bug', [
+   concept('Small slips', 'Closures use braces and arrays have properties without brackets.'),
+   bug('Tap the line with the bug.', ['let a = [1, 2, 3]', 'let b = a.map { $0 * 2 ', 'print(b)'], 1, 'The closing brace is missing.'),
+   bug('Tap the line with the bug.', ['let n = [1, 2, 3]', 'let e = n.filter { $0 > 1 }', 'print(e.count())'], 2, 'count is a property. Write e.count.'),
+   bug('Tap the line with the bug.', ['let a = [3, 1, 2]', 'let s = a.sort()', 'print(s)'], 1, 'Use sorted(), which gives back a new array.')]),
+  L('Double it', 'project', [
+   project('Use map to double every number in the array and print the result.', 'let nums = [1, 2, 3]\n', [
+    { text: 'Uses map', rule: '\\.map\\s*[\\{\\(]' }, { text: 'Multiplies by 2', rule: '\\*\\s*2|2\\s*\\*' }, { text: 'Prints', rule: 'print' }], 'let doubled = nums.map { $0 * 2 }')]),
+  L('Boss: Closures', 'boss', [
+   predict('What does this print?', 'print([1, 2, 3].map { $0 + 1 })', '[2, 3, 4]', ['[1, 2, 3]', '[2, 3]', 'Error'], 'One is added to each item.'),
+   predict('What does this print?', 'let f = { (a: Int, b: Int) in a + b }\nprint(f(2, 3))', '5', ['23', '6', 'Error'], 'The closure adds both numbers.'),
+   choice('What is $0?', 'The first argument', ['Zero', 'The result', 'A constant named zero'], '$0 is the first value passed to the closure.')]),
+ ]],
 ];
 const dir = 'public/lessons/swift'; rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
 const units = UNITS.map(([title, theme, lessons], u) => ({ id: `swift-${u + 1}`, title, theme, nodes: lessons.map(([t, type, steps], i) => { const id = `swift-${u + 1}-${i + 1}`; writeFileSync(`${dir}/${id}.json`, JSON.stringify({ id, title: t, type, steps }, null, 2)); return { id, title: t, type }; }) }));

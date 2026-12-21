@@ -1,0 +1,39 @@
+{
+  "id": "swift-12-1",
+  "title": "Closures",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Functions as values",
+      "body": "A closure is a block of code you can store in a constant and call later.",
+      "code": "let double = { (n: Int) -> Int in\n  return n * 2\n}\nprint(double(4))",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let add = { (a: Int, b: Int) -> Int in a + b }\nprint(add(2, 3))",
+      "options": [
+        "23",
+        "6",
+        "Error",
+        "5"
+      ],
+      "answer": 3,
+      "explain": "The closure adds its two arguments."
+    },
+    {
+      "type": "choice",
+      "prompt": "A closure is...",
+      "options": [
+        "A loop",
+        "A struct",
+        "A type",
+        "A function without a name"
+      ],
+      "answer": 3,
+      "explain": "You can store it and pass it around."
+    }
+  ]
+}

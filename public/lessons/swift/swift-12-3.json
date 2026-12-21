@@ -1,0 +1,45 @@
+{
+  "id": "swift-12-3",
+  "title": "Closure bugs",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Small slips",
+      "body": "Closures use braces and arrays have properties without brackets."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "let a = [1, 2, 3]",
+        "let b = a.map { $0 * 2 ",
+        "print(b)"
+      ],
+      "bug": 1,
+      "explain": "The closing brace is missing."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "let n = [1, 2, 3]",
+        "let e = n.filter { $0 > 1 }",
+        "print(e.count())"
+      ],
+      "bug": 2,
+      "explain": "count is a property. Write e.count."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "let a = [3, 1, 2]",
+        "let s = a.sort()",
+        "print(s)"
+      ],
+      "bug": 1,
+      "explain": "Use sorted(), which gives back a new array."
+    }
+  ]
+}

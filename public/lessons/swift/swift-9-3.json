@@ -1,0 +1,47 @@
+{
+  "id": "swift-9-3",
+  "title": "Function bugs",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Reading signatures",
+      "body": "The first line of a function says what it needs and what it gives back."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "func add(a: Int, b: Int) -> Int {",
+        "  return a + b",
+        "}",
+        "print(add(1, 2))"
+      ],
+      "bug": 3,
+      "explain": "The labels are required: add(a: 1, b: 2)."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "func f() -> Int {",
+        "  print(\"x\")",
+        "}"
+      ],
+      "bug": 1,
+      "explain": "The function must return an Int."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "func g(_ n: Int) {",
+        "  return n * 2",
+        "}",
+        "print(g(2))"
+      ],
+      "bug": 0,
+      "explain": "No return type is declared. Add -> Int."
+    }
+  ]
+}

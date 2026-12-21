@@ -1,0 +1,39 @@
+{
+  "id": "swift-11-2",
+  "title": "switch",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Pick by value",
+      "body": "switch compares a value against cases. It must cover every possibility, so add default.",
+      "code": "let n = 2\nswitch n {\ncase 1: print(\"one\")\ncase 2: print(\"two\")\ndefault: print(\"many\")\n}",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let s = \"b\"\nswitch s {\ncase \"a\": print(1)\ncase \"b\": print(2)\ndefault: print(3)\n}",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explain": "The case \"b\" matches."
+    },
+    {
+      "type": "choice",
+      "prompt": "Why add default?",
+      "options": [
+        "switch must cover every value",
+        "It runs first",
+        "It is always optional",
+        "It repeats the switch"
+      ],
+      "answer": 0,
+      "explain": "Swift requires an exhaustive switch."
+    }
+  ]
+}

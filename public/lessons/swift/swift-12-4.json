@@ -1,0 +1,27 @@
+{
+  "id": "swift-12-4",
+  "title": "Double it",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Use map to double every number in the array and print the result.",
+      "starter": "let nums = [1, 2, 3]\n",
+      "requirements": [
+        {
+          "text": "Uses map",
+          "rule": "\\.map\\s*[\\{\\(]"
+        },
+        {
+          "text": "Multiplies by 2",
+          "rule": "\\*\\s*2|2\\s*\\*"
+        },
+        {
+          "text": "Prints",
+          "rule": "print"
+        }
+      ],
+      "explain": "let doubled = nums.map { $0 * 2 }"
+    }
+  ]
+}

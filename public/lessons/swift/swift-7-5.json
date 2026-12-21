@@ -1,0 +1,45 @@
+{
+  "id": "swift-7-5",
+  "title": "Boss: Optionals",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let a: Int? = 7\nprint(a ?? 0)",
+      "options": [
+        "0",
+        "7",
+        "nil",
+        "Optional(7)"
+      ],
+      "answer": 1,
+      "explain": "a has a value, so ?? keeps it."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does nil mean?",
+      "options": [
+        "Zero",
+        "An empty string",
+        "An error",
+        "No value"
+      ],
+      "answer": 3,
+      "explain": "nil is the absence of a value."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "var n: Int? = 2\nn = nil\nprint(n ?? -1)",
+      "options": [
+        "2",
+        "nil",
+        "-1",
+        "0"
+      ],
+      "answer": 2,
+      "explain": "n was set to nil, so the default is used."
+    }
+  ]
+}

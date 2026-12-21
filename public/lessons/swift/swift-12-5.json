@@ -1,0 +1,45 @@
+{
+  "id": "swift-12-5",
+  "title": "Boss: Closures",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "print([1, 2, 3].map { $0 + 1 })",
+      "options": [
+        "[1, 2, 3]",
+        "[2, 3]",
+        "Error",
+        "[2, 3, 4]"
+      ],
+      "answer": 3,
+      "explain": "One is added to each item."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let f = { (a: Int, b: Int) in a + b }\nprint(f(2, 3))",
+      "options": [
+        "5",
+        "23",
+        "6",
+        "Error"
+      ],
+      "answer": 0,
+      "explain": "The closure adds both numbers."
+    },
+    {
+      "type": "choice",
+      "prompt": "What is $0?",
+      "options": [
+        "Zero",
+        "The result",
+        "A constant named zero",
+        "The first argument"
+      ],
+      "answer": 3,
+      "explain": "$0 is the first value passed to the closure."
+    }
+  ]
+}

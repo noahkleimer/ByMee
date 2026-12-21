@@ -1,0 +1,39 @@
+{
+  "id": "swift-8-2",
+  "title": "Sets",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Unique values only",
+      "body": "A set keeps each value once and does not keep an order.",
+      "code": "var tags: Set = [\"a\", \"b\", \"a\"]\nprint(tags.count)",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let t: Set = [\"a\", \"b\", \"a\"]\nprint(t.count)",
+      "options": [
+        "3",
+        "1",
+        "Error",
+        "2"
+      ],
+      "answer": 3,
+      "explain": "The duplicate a is dropped."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which is true about a set?",
+      "options": [
+        "Items keep their order",
+        "It has keys",
+        "It has no duplicates",
+        "It is always sorted"
+      ],
+      "answer": 2,
+      "explain": "A set holds unique values."
+    }
+  ]
+}

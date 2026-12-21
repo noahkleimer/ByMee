@@ -1,0 +1,40 @@
+{
+  "id": "swift-9-2",
+  "title": "Return more than one",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Tuples",
+      "body": "A tuple groups values. Give the parts names to read them easily.",
+      "code": "func minMax(_ a: [Int]) -> (min: Int, max: Int) {\n  return (a.min() ?? 0, a.max() ?? 0)\n}\nlet r = minMax([3, 9, 1])\nprint(r.max)",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let t = (name: \"Ada\", age: 36)\nprint(t.age)",
+      "options": [
+        "Ada",
+        "name",
+        "Error",
+        "36"
+      ],
+      "answer": 3,
+      "explain": "age is the second part of the tuple."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let p = (3, 4)\nprint(p.0 + p.1)",
+      "options": [
+        "34",
+        "3",
+        "Error",
+        "7"
+      ],
+      "answer": 3,
+      "explain": "p.0 is 3 and p.1 is 4."
+    }
+  ]
+}

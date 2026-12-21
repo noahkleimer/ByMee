@@ -17,8 +17,8 @@ const feats = [
   { icon: 'node-bug', c: 2, t: 'Hunt real bugs', b: 'Spot the broken line before the compiler does. It trains you to read code, not just type it.' },
   { icon: 'node-project', c: 3, t: 'Build small things', b: 'Every unit ends with a mini project that checks your code against clear requirements.' },
 ];
-const units = ['Hello, Swift', 'Values', 'Strings', 'Decisions', 'Loops', 'Collections & functions'];
-const themeOf = [0, 3, 1, 4, 2, 5];
+const units = ['Hello, Swift', 'Values', 'Strings', 'Decisions', 'Loops', 'Collections & functions', 'Optionals', 'Dictionaries & sets', 'Better functions', 'Structs', 'Enums & switch', 'Closures'];
+const themeOf = [0, 3, 1, 4, 2, 5, 3, 0, 5, 1, 4, 2];
 
 function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const [r, seen] = useInViewOnce<HTMLDivElement>(); const reduce = useReduce();
@@ -38,7 +38,7 @@ export default function Landing() {
       <section className="l3-hero">
         <div>
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={spring.gentle}>Learn <em>Swift</em>,<br />one level at a time.</motion.h1>
-          <motion.p initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring.gentle, delay: .1 }}>Thirty short levels take you from your first print to functions and arrays. Free, in your browser, no setup.</motion.p>
+          <motion.p initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring.gentle, delay: .1 }}>Sixty short levels take you from your first print to structs and closures. Free, in your browser, no setup.</motion.p>
           <motion.div className="cta" initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring.gentle, delay: .2 }}>
             <Button lg block to={cta.to}>{cta.label}</Button>
             {!user && <Button lg block variant="secondary" to="/auth">I already have an account</Button>}
@@ -61,7 +61,7 @@ export default function Landing() {
     </div></section>
 
     <section className="l3-band"><div className="container l3-split">
-      <Reveal><h2 className="h2">Six units. Thirty levels.</h2><p className="muted" style={{ fontSize: 18 }}>Every unit has two lessons, a bug hunt, a mini project and a boss round. Finish a unit to open its chest.</p>
+      <Reveal><h2 className="h2">Twelve units. Sixty levels.</h2><p className="muted" style={{ fontSize: 18 }}>Every unit has two lessons, a bug hunt, a mini project and a boss round. Finish a unit to open its chest.</p>
         <div className="row" style={{ gap: 20, marginTop: 20 }}><Bo state="proud" size={96} /><p style={{ margin: 0, fontWeight: 800, color: 'var(--bm-ink-900)' }}>Bo cheers you on,<br />but never gives away the answer.</p></div></Reveal>
       <div className="l3-units">{units.map((u, i) => { const [a, b] = unitThemes[themeOf[i]]; return <Reveal key={u} delay={i * .06}><div className="l3-unit" style={{ background: a, boxShadow: `0 5px 0 ${b}` }}>
         <div style={{ flex: 1 }}><span>Unit {i + 1}</span><div>{u}</div></div><span>5 levels</span></div></Reveal>; })}</div>

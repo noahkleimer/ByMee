@@ -1,0 +1,49 @@
+{
+  "id": "swift-11-3",
+  "title": "Switch bugs",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Exhaustive checks",
+      "body": "The compiler checks that your switch cannot miss a case."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that is missing something.",
+      "lines": [
+        "let n = 5",
+        "switch n {",
+        "case 1: print(\"one\")",
+        "case 2: print(\"two\")",
+        "}"
+      ],
+      "bug": 4,
+      "explain": "There is no default, so not every number is covered."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "enum D { case up, down }",
+        "let d = D.left",
+        "print(d)"
+      ],
+      "bug": 1,
+      "explain": "left is not a case of D."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "let x = 3",
+        "switch x {",
+        "case 3 print(\"three\")",
+        "default: print(\"other\")",
+        "}"
+      ],
+      "bug": 2,
+      "explain": "There is a colon missing after case 3."
+    }
+  ]
+}

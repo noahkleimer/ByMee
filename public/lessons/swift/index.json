@@ -192,6 +192,198 @@
           "type": "boss"
         }
       ]
+    },
+    {
+      "id": "swift-7",
+      "title": "Optionals",
+      "theme": 3,
+      "nodes": [
+        {
+          "id": "swift-7-1",
+          "title": "Maybe a value",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-7-2",
+          "title": "Unwrapping",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-7-3",
+          "title": "Optional bugs",
+          "type": "bug"
+        },
+        {
+          "id": "swift-7-4",
+          "title": "Safe greeting",
+          "type": "project"
+        },
+        {
+          "id": "swift-7-5",
+          "title": "Boss: Optionals",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "swift-8",
+      "title": "Dictionaries & sets",
+      "theme": 0,
+      "nodes": [
+        {
+          "id": "swift-8-1",
+          "title": "Dictionaries",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-8-2",
+          "title": "Sets",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-8-3",
+          "title": "Dictionary bugs",
+          "type": "bug"
+        },
+        {
+          "id": "swift-8-4",
+          "title": "Score board",
+          "type": "project"
+        },
+        {
+          "id": "swift-8-5",
+          "title": "Boss: Collections",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "swift-9",
+      "title": "Better functions",
+      "theme": 5,
+      "nodes": [
+        {
+          "id": "swift-9-1",
+          "title": "Labels and defaults",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-9-2",
+          "title": "Return more than one",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-9-3",
+          "title": "Function bugs",
+          "type": "bug"
+        },
+        {
+          "id": "swift-9-4",
+          "title": "Temperature",
+          "type": "project"
+        },
+        {
+          "id": "swift-9-5",
+          "title": "Boss: Functions",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "swift-10",
+      "title": "Structs",
+      "theme": 1,
+      "nodes": [
+        {
+          "id": "swift-10-1",
+          "title": "Your own type",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-10-2",
+          "title": "Methods",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-10-3",
+          "title": "Struct bugs",
+          "type": "bug"
+        },
+        {
+          "id": "swift-10-4",
+          "title": "Book",
+          "type": "project"
+        },
+        {
+          "id": "swift-10-5",
+          "title": "Boss: Structs",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "swift-11",
+      "title": "Enums & switch",
+      "theme": 4,
+      "nodes": [
+        {
+          "id": "swift-11-1",
+          "title": "Enums",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-11-2",
+          "title": "switch",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-11-3",
+          "title": "Switch bugs",
+          "type": "bug"
+        },
+        {
+          "id": "swift-11-4",
+          "title": "Traffic light",
+          "type": "project"
+        },
+        {
+          "id": "swift-11-5",
+          "title": "Boss: Enums",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "swift-12",
+      "title": "Closures",
+      "theme": 2,
+      "nodes": [
+        {
+          "id": "swift-12-1",
+          "title": "Closures",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-12-2",
+          "title": "map and filter",
+          "type": "lesson"
+        },
+        {
+          "id": "swift-12-3",
+          "title": "Closure bugs",
+          "type": "bug"
+        },
+        {
+          "id": "swift-12-4",
+          "title": "Double it",
+          "type": "project"
+        },
+        {
+          "id": "swift-12-5",
+          "title": "Boss: Closures",
+          "type": "boss"
+        }
+      ]
     }
   ]
 }

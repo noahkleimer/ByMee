@@ -1,0 +1,27 @@
+{
+  "id": "swift-10-4",
+  "title": "Book",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Make a struct Book with a title (String) and pages (Int), create one and print its title.",
+      "starter": "struct ",
+      "requirements": [
+        {
+          "text": "Declares struct Book",
+          "rule": "struct\\s+Book"
+        },
+        {
+          "text": "Has title and pages",
+          "rule": "title\\s*:\\s*String[\\s\\S]*pages\\s*:\\s*Int|pages\\s*:\\s*Int[\\s\\S]*title\\s*:\\s*String"
+        },
+        {
+          "text": "Prints the title",
+          "rule": "print\\s*\\(\\s*\\w+\\.title"
+        }
+      ],
+      "explain": "struct Book { var title: String; var pages: Int }"
+    }
+  ]
+}

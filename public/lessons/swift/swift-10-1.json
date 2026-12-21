@@ -1,0 +1,39 @@
+{
+  "id": "swift-10-1",
+  "title": "Your own type",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Group data",
+      "body": "A struct bundles related values into your own type.",
+      "code": "struct Dog {\n  var name: String\n  var age: Int\n}\nlet d = Dog(name: \"Rex\", age: 3)\nprint(d.name)",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "struct Dog {\n  var name: String\n}\nlet d = Dog(name: \"Rex\")\nprint(d.name)",
+      "options": [
+        "Rex",
+        "name",
+        "Dog",
+        "Error"
+      ],
+      "answer": 0,
+      "explain": "d.name reads the property."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which keyword makes a struct?",
+      "options": [
+        "class",
+        "struct",
+        "type",
+        "object"
+      ],
+      "answer": 1,
+      "explain": "Swift uses struct."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "swift-8-5",
+  "title": "Boss: Collections",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let d = [\"a\": 1, \"b\": 2]\nprint(d[\"b\"] ?? 0)",
+      "options": [
+        "1",
+        "nil",
+        "b",
+        "2"
+      ],
+      "answer": 3,
+      "explain": "Key b maps to 2."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "print(Set([1, 1, 2]).count)",
+      "options": [
+        "3",
+        "1",
+        "Error",
+        "2"
+      ],
+      "answer": 3,
+      "explain": "The set holds 1 and 2."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does d[\"z\"] give if z is missing?",
+      "options": [
+        "0",
+        "An error",
+        "nil",
+        "An empty string"
+      ],
+      "answer": 2,
+      "explain": "A missing key returns nil."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "swift-7-4",
+  "title": "Safe greeting",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Print a greeting for a nickname that might be missing. Use a default when it is nil.",
+      "starter": "let nickname: String? = nil\n",
+      "requirements": [
+        {
+          "text": "Unwraps with if let or ??",
+          "rule": "(if\\s+let|\\?\\?)"
+        },
+        {
+          "text": "Handles the missing case",
+          "rule": "(else|\\?\\?)"
+        },
+        {
+          "text": "Prints",
+          "rule": "print"
+        }
+      ],
+      "explain": "Either if let with an else, or nickname ?? \"friend\"."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "swift-7-1",
+  "title": "Maybe a value",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Some values may be missing",
+      "body": "An optional holds either a value or nil, which means nothing. Add ? to the type.",
+      "code": "var nickname: String? = nil\nnickname = \"Bo\"",
+      "lang": "swift"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which type can hold nil?",
+      "options": [
+        "String?",
+        "String",
+        "Int",
+        "Bool"
+      ],
+      "answer": 0,
+      "explain": "Only optional types, written with ?, can be nil."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let x: Int? = nil\nprint(x == nil)",
+      "options": [
+        "false",
+        "true",
+        "nil",
+        "Error"
+      ],
+      "answer": 1,
+      "explain": "x holds nothing, so x == nil is true."
+    }
+  ]
+}

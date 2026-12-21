@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bo } from '../brand/Bo';
 import { Asset, Icon } from '../components/Icon';
 import { EmptyState, Skeleton } from '../components/ui';
 import { useStore } from '../features/store';
-import type { PathNode, Unit } from '../features/generator';
+import { buildPath, type PathNode, type Unit } from '../features/generator';
 import { useReduce } from '../motion/hooks';
 import { spring } from '../motion/motion';
 import { unitThemes, cx } from '../lib/util';
@@ -75,6 +75,12 @@ function Trail({ unit, ui, start, statusOf, stars, onGo, launching }: { unit: Un
 
 export default function Learn() {
   const s = useStore(); const nav = useNavigate(); const reduce = useReduce(); const [launching, setLaunching] = useState<string | null>(null);
+  // Pick up units added to the lesson files after this path was first saved. Progress (stars) is kept by node id.
+  useEffect(() => {
+    if (!s.path.length || !s.topic) return; let alive = true;
+    buildPath(s.topic, s.profile).then(fresh => { if (alive && fresh.length > s.path.length && s.path.every((u, i) => fresh[i]?.id === u.id)) s.setPath(s.topic, fresh, s.profile); }).catch(() => {});
+    return () => { alive = false; };
+  }, [s.topic, s.path.length]);
   const flat = useMemo(() => s.path.flatMap(u => u.nodes), [s.path]);
   const firstOpen = flat.findIndex(n => !(n.id in s.stars));
   const statusOf = (i: number): Status => (flat[i].id in s.stars ? 'done' : i === firstOpen ? 'current' : 'locked');

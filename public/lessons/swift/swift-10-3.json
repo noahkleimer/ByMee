@@ -1,0 +1,49 @@
+{
+  "id": "swift-10-3",
+  "title": "Struct bugs",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Value types",
+      "body": "Structs are values. Constants cannot change their properties."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "struct P {",
+        "  var x: Int",
+        "}",
+        "let p = P(x: 1)",
+        "p.x = 2"
+      ],
+      "bug": 4,
+      "explain": "p is let, so its properties cannot change."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "struct S {",
+        "  var n = 0",
+        "  func inc() { n += 1 }",
+        "}"
+      ],
+      "bug": 2,
+      "explain": "A method that changes n must be mutating."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "struct A {",
+        "  var v: Int",
+        "}",
+        "let a = A(3)"
+      ],
+      "bug": 3,
+      "explain": "The initializer needs the label: A(v: 3)."
+    }
+  ]
+}

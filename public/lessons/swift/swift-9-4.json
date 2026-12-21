@@ -1,0 +1,27 @@
+{
+  "id": "swift-9-4",
+  "title": "Temperature",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Write a function that turns Celsius into Fahrenheit (c * 9 / 5 + 32) and print the result for 100.",
+      "starter": "func ",
+      "requirements": [
+        {
+          "text": "Defines a function",
+          "rule": "func\\s+\\w+\\s*\\("
+        },
+        {
+          "text": "Returns a value",
+          "rule": "return"
+        },
+        {
+          "text": "Calls it inside print",
+          "rule": "print\\s*\\(\\s*\\w+\\s*\\("
+        }
+      ],
+      "explain": "func toF(_ c: Double) -> Double { return c * 9 / 5 + 32 }"
+    }
+  ]
+}

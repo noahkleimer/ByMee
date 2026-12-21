@@ -1,0 +1,39 @@
+{
+  "id": "swift-9-1",
+  "title": "Labels and defaults",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Clearer calls",
+      "body": "Argument labels make calls read like a sentence. A default value lets you skip an argument.",
+      "code": "func greet(name: String, times: Int = 1) {\n  for _ in 1...times { print(\"Hi \\(name)\") }\n}\ngreet(name: \"Ada\")",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "func hi(to name: String) {\n  print(\"Hi \\(name)\")\n}\nhi(to: \"Bo\")",
+      "options": [
+        "Hi to",
+        "Hi name",
+        "Error",
+        "Hi Bo"
+      ],
+      "answer": 3,
+      "explain": "to is the label, name is used inside."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does = 1 in a parameter do?",
+      "options": [
+        "Sets a default value",
+        "Makes it required",
+        "Makes it a constant",
+        "Returns 1"
+      ],
+      "answer": 0,
+      "explain": "You may leave that argument out."
+    }
+  ]
+}

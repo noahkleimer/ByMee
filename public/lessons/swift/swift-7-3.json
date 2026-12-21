@@ -1,0 +1,46 @@
+{
+  "id": "swift-7-3",
+  "title": "Optional bugs",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Optionals and the compiler",
+      "body": "Swift will not let you use an optional as if it always had a value."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let n: Int? = 4",
+        "print(n + 1)",
+        "print(\"done\")"
+      ],
+      "bug": 1,
+      "explain": "n is optional. Unwrap it before adding."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "var s: String = nil",
+        "print(s)",
+        "print(\"ok\")"
+      ],
+      "bug": 0,
+      "explain": "A plain String cannot be nil. Use String?."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "let v: Int? = 3",
+        "if let x == v {",
+        "  print(x)",
+        "}"
+      ],
+      "bug": 1,
+      "explain": "if let uses a single =, not ==."
+    }
+  ]
+}

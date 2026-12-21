@@ -1,0 +1,52 @@
+{
+  "id": "swift-7-2",
+  "title": "Unwrapping",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Open the box safely",
+      "body": "if let opens an optional only when it holds a value. ?? gives a default when it is nil.",
+      "code": "let name: String? = \"Ada\"\nif let n = name {\n  print(\"Hi \\(n)\")\n}",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let name: String? = \"Ada\"\nif let n = name {\n  print(\"Hi \\(n)\")\n}",
+      "options": [
+        "Hi Ada",
+        "Hi Optional(\"Ada\")",
+        "Nothing",
+        "Error"
+      ],
+      "answer": 0,
+      "explain": "if let unwraps the value into n."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let a: Int? = nil\nprint(a ?? 5)",
+      "options": [
+        "nil",
+        "0",
+        "Error",
+        "5"
+      ],
+      "answer": 3,
+      "explain": "?? uses the default when the value is nil."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does ?? do?",
+      "options": [
+        "Gives a default when nil",
+        "Makes a value optional",
+        "Compares two values",
+        "Ends a loop"
+      ],
+      "answer": 0,
+      "explain": "?? is the nil-coalescing operator."
+    }
+  ]
+}

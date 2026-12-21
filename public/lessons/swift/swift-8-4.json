@@ -1,0 +1,27 @@
+{
+  "id": "swift-8-4",
+  "title": "Score board",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Add a new player to the dictionary, then loop over it and print every name and score.",
+      "starter": "var scores = [\"Ada\": 10]\n",
+      "requirements": [
+        {
+          "text": "Adds a new key",
+          "rule": "\\w+\\[\\s*\"[^\"]+\"\\s*\\]\\s*="
+        },
+        {
+          "text": "Loops over the dictionary",
+          "rule": "for\\s+.*\\s+in\\s+scores"
+        },
+        {
+          "text": "Prints",
+          "rule": "print"
+        }
+      ],
+      "explain": "scores[\"Bo\"] = 7, then for (name, score) in scores { print(...) }"
+    }
+  ]
+}

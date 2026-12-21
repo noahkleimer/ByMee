@@ -1,0 +1,39 @@
+{
+  "id": "swift-11-1",
+  "title": "Enums",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "A fixed set of choices",
+      "body": "An enum lists every possible case of something.",
+      "code": "enum Light {\n  case red, yellow, green\n}\nlet l = Light.green\nprint(l)",
+      "lang": "swift"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "enum Light { case red, green }\nprint(Light.green)",
+      "options": [
+        "Light.green",
+        "green",
+        "1",
+        "Error"
+      ],
+      "answer": 1,
+      "explain": "print shows the case name."
+    },
+    {
+      "type": "choice",
+      "prompt": "An enum is for...",
+      "options": [
+        "Any text",
+        "A fixed set of choices",
+        "Loops",
+        "Maths"
+      ],
+      "answer": 1,
+      "explain": "Each value is one of the listed cases."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "swift-9-5",
+  "title": "Boss: Functions",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "func sq(_ n: Int) -> Int { n * n }\nprint(sq(5))",
+      "options": [
+        "10",
+        "55",
+        "Error",
+        "25"
+      ],
+      "answer": 3,
+      "explain": "5 times 5."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "func f(x: Int = 3) -> Int { x + 1 }\nprint(f())",
+      "options": [
+        "3",
+        "1",
+        "4",
+        "Error"
+      ],
+      "answer": 2,
+      "explain": "The default 3 plus 1."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does -> declare?",
+      "options": [
+        "A loop",
+        "The return type",
+        "A comment",
+        "The parameter name"
+      ],
+      "answer": 1,
+      "explain": "It says what the function gives back."
+    }
+  ]
+}
