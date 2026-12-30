@@ -1,0 +1,40 @@
+{
+  "id": "rust-6-1",
+  "title": "Vectors",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Growable lists",
+      "body": "A Vec holds many values of one type. Indexing starts at 0.",
+      "code": "let mut v = vec![5, 7];\nv.push(9);\nprintln!(\"{}\", v[0]);",
+      "lang": "rust"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let v = vec![5, 7, 9];\nprintln!(\"{}\", v[1]);",
+      "options": [
+        "7",
+        "5",
+        "9",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "Index 1 is the second item."
+    },
+    {
+      "type": "fill",
+      "prompt": "Add 4 to the vector.",
+      "before": "v.",
+      "after": "(4);",
+      "tokens": [
+        "push",
+        "append",
+        "add"
+      ],
+      "answer": "push",
+      "explain": "Vec uses push."
+    }
+  ]
+}

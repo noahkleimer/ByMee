@@ -1,0 +1,61 @@
+{
+  "id": "rust-1-1",
+  "title": "Your first println!",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "println! shows text",
+      "body": "Every Rust program starts in main. println! writes a line. The ! means it is a macro.",
+      "code": "fn main() {\n    println!(\"Hello, world\");\n}",
+      "lang": "rust"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which line prints Hi?",
+      "options": [
+        "print(\"Hi\")",
+        "println!(\"Hi\");",
+        "console.log(\"Hi\");",
+        "println(\"Hi\");"
+      ],
+      "answer": 1,
+      "explain": "println! needs the exclamation mark."
+    },
+    {
+      "type": "fill",
+      "prompt": "Make it print Hello.",
+      "before": "println!(",
+      "after": ");",
+      "tokens": [
+        "\"Hello\"",
+        "Hello",
+        "'Hello'"
+      ],
+      "answer": "\"Hello\"",
+      "explain": "Text goes in double quotes."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "println!(\"{}\", 2 + 3);",
+      "options": [
+        "23",
+        "2 + 3",
+        "5",
+        "{}"
+      ],
+      "answer": 2,
+      "explain": "The {} is replaced by the value 5."
+    },
+    {
+      "type": "write",
+      "prompt": "Print your name.",
+      "starter": "fn main() {\n    \n}",
+      "accept": [
+        "println!\\s*\\(\\s*\"[^\"]+\"\\s*\\)"
+      ],
+      "explain": "println!(\"your name\");"
+    }
+  ]
+}

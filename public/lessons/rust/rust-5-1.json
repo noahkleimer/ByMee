@@ -1,0 +1,39 @@
+{
+  "id": "rust-5-1",
+  "title": "Structs",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Your own type",
+      "body": "A struct groups named fields.",
+      "code": "struct Dog {\n    name: String,\n    age: u32,\n}\nlet d = Dog { name: String::from(\"Rex\"), age: 3 };\nprintln!(\"{}\", d.name);",
+      "lang": "rust"
+    },
+    {
+      "type": "choice",
+      "prompt": "How do you read the field age of d?",
+      "options": [
+        "d[age]",
+        "d->age",
+        "age(d)",
+        "d.age"
+      ],
+      "answer": 3,
+      "explain": "Use a dot."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "struct P { x: i32 }\nlet p = P { x: 7 };\nprintln!(\"{}\", p.x);",
+      "options": [
+        "7",
+        "x",
+        "P",
+        "Error"
+      ],
+      "answer": 0,
+      "explain": "p.x is 7."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "rust-4-3",
+  "title": "Borrow bugs",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "The borrow checker",
+      "body": "It stops you using a value that has moved or changing one that is only lent."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let a = String::from(\"x\");",
+        "let b = a;",
+        "println!(\"{}\", a);"
+      ],
+      "bug": 2,
+      "explain": "a moved into b."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let s = String::from(\"hi\");",
+        "let r = &s;",
+        "r.push('!');"
+      ],
+      "bug": 2,
+      "explain": "r is a shared reference and cannot change s."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let mut v = vec![1];",
+        "let first = &v[0];",
+        "v.push(2);",
+        "println!(\"{}\", first);"
+      ],
+      "bug": 2,
+      "explain": "v is still borrowed by first."
+    }
+  ]
+}

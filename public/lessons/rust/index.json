@@ -1,0 +1,197 @@
+{
+  "topic": "Rust",
+  "units": [
+    {
+      "id": "rust-1",
+      "title": "Hello, Rust",
+      "theme": 2,
+      "nodes": [
+        {
+          "id": "rust-1-1",
+          "title": "Your first println!",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-1-2",
+          "title": "Placeholders",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-1-3",
+          "title": "Spot the typo",
+          "type": "bug"
+        },
+        {
+          "id": "rust-1-4",
+          "title": "Three lines",
+          "type": "project"
+        },
+        {
+          "id": "rust-1-5",
+          "title": "Boss: Hello Rust",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "rust-2",
+      "title": "Variables",
+      "theme": 4,
+      "nodes": [
+        {
+          "id": "rust-2-1",
+          "title": "let and mut",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-2-2",
+          "title": "Types",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-2-3",
+          "title": "Fix the values",
+          "type": "bug"
+        },
+        {
+          "id": "rust-2-4",
+          "title": "Score keeper",
+          "type": "project"
+        },
+        {
+          "id": "rust-2-5",
+          "title": "Boss: Variables",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "rust-3",
+      "title": "Control flow",
+      "theme": 0,
+      "nodes": [
+        {
+          "id": "rust-3-1",
+          "title": "if and else",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-3-2",
+          "title": "Loops",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-3-3",
+          "title": "Loop bugs",
+          "type": "bug"
+        },
+        {
+          "id": "rust-3-4",
+          "title": "Countdown",
+          "type": "project"
+        },
+        {
+          "id": "rust-3-5",
+          "title": "Boss: Control flow",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "rust-4",
+      "title": "Ownership",
+      "theme": 5,
+      "nodes": [
+        {
+          "id": "rust-4-1",
+          "title": "Who owns it",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-4-2",
+          "title": "Borrowing",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-4-3",
+          "title": "Borrow bugs",
+          "type": "bug"
+        },
+        {
+          "id": "rust-4-4",
+          "title": "Borrow a word",
+          "type": "project"
+        },
+        {
+          "id": "rust-4-5",
+          "title": "Boss: Ownership",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "rust-5",
+      "title": "Structs & enums",
+      "theme": 1,
+      "nodes": [
+        {
+          "id": "rust-5-1",
+          "title": "Structs",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-5-2",
+          "title": "match",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-5-3",
+          "title": "Type bugs",
+          "type": "bug"
+        },
+        {
+          "id": "rust-5-4",
+          "title": "Traffic light",
+          "type": "project"
+        },
+        {
+          "id": "rust-5-5",
+          "title": "Boss: Types",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "id": "rust-6",
+      "title": "Collections & errors",
+      "theme": 3,
+      "nodes": [
+        {
+          "id": "rust-6-1",
+          "title": "Vectors",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-6-2",
+          "title": "Option and Result",
+          "type": "lesson"
+        },
+        {
+          "id": "rust-6-3",
+          "title": "Vector bugs",
+          "type": "bug"
+        },
+        {
+          "id": "rust-6-4",
+          "title": "Sum it up",
+          "type": "project"
+        },
+        {
+          "id": "rust-6-5",
+          "title": "Boss: Final",
+          "type": "boss"
+        }
+      ]
+    }
+  ]
+}

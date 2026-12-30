@@ -1,0 +1,45 @@
+{
+  "id": "rust-2-3",
+  "title": "Fix the values",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Immutability first",
+      "body": "Changing a value you did not mark mut is a compile error."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let x = 1;",
+        "x = 2;",
+        "println!(\"{}\", x);"
+      ],
+      "bug": 1,
+      "explain": "x is not mut."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let mut n: i32 = 5;",
+        "n = \"six\";",
+        "println!(\"{}\", n);"
+      ],
+      "bug": 1,
+      "explain": "n is an i32, not text."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let a: i32 = 2;",
+        "let b: f64 = 1.5;",
+        "let c = a + b;"
+      ],
+      "bug": 2,
+      "explain": "You cannot add i32 and f64 directly."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "rust-6-3",
+  "title": "Vector bugs",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Out of bounds",
+      "body": "Reading past the end stops the program."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "let v = vec![1, 2];",
+        "v.push(3);",
+        "println!(\"{}\", v[0]);"
+      ],
+      "bug": 1,
+      "explain": "v is not mut."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will crash.",
+      "lines": [
+        "let v = vec![1, 2, 3];",
+        "println!(\"{}\", v[3]);",
+        "println!(\"{}\", v[0]);"
+      ],
+      "bug": 1,
+      "explain": "The last index is 2."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line that will not compile.",
+      "lines": [
+        "let a: Option<i32> = Some(1);",
+        "let b = a + 1;"
+      ],
+      "bug": 1,
+      "explain": "Unwrap the Option before adding."
+    }
+  ]
+}

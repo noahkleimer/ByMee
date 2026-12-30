@@ -1,0 +1,51 @@
+{
+  "id": "rust-2-2",
+  "title": "Types",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Every value has a type",
+      "body": "i32 is a whole number, f64 has a decimal point, bool is true or false, &str is text.",
+      "code": "let age: i32 = 12;\nlet price: f64 = 2.5;\nlet ok: bool = true;",
+      "lang": "rust"
+    },
+    {
+      "type": "choice",
+      "prompt": "What type is 3.14?",
+      "options": [
+        "i32",
+        "bool",
+        "f64",
+        "&str"
+      ],
+      "answer": 2,
+      "explain": "It has a decimal point."
+    },
+    {
+      "type": "choice",
+      "prompt": "What type is \"42\"?",
+      "options": [
+        "i32",
+        "f64",
+        "&str",
+        "bool"
+      ],
+      "answer": 2,
+      "explain": "Quotes make it text."
+    },
+    {
+      "type": "fill",
+      "prompt": "Complete the type.",
+      "before": "let done:",
+      "after": " = false;",
+      "tokens": [
+        " bool",
+        " i32",
+        " f64"
+      ],
+      "answer": " bool",
+      "explain": "true and false are bool."
+    }
+  ]
+}

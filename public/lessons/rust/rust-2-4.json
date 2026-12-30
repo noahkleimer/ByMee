@@ -1,0 +1,27 @@
+{
+  "id": "rust-2-4",
+  "title": "Score keeper",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Make a mutable score, add 10 to it and print it.",
+      "starter": "fn main() {\n    \n}",
+      "requirements": [
+        {
+          "text": "A mutable variable",
+          "rule": "let\\s+mut\\s+\\w+"
+        },
+        {
+          "text": "Adds to it",
+          "rule": "\\+=|=\\s*\\w+\\s*\\+"
+        },
+        {
+          "text": "Prints it",
+          "rule": "println!"
+        }
+      ],
+      "explain": "let mut score = 0; score += 10; println!(\"{}\", score);"
+    }
+  ]
+}

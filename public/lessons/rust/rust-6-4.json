@@ -1,0 +1,27 @@
+{
+  "id": "rust-6-4",
+  "title": "Sum it up",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Add up all numbers in a vector with a for loop and print the total.",
+      "starter": "fn main() {\n    let v = vec![1, 2, 3];\n    \n}",
+      "requirements": [
+        {
+          "text": "A mutable total",
+          "rule": "let\\s+mut\\s+\\w+"
+        },
+        {
+          "text": "Loops over v",
+          "rule": "for\\s+\\w+\\s+in\\s+&?v"
+        },
+        {
+          "text": "Prints the total",
+          "rule": "println!"
+        }
+      ],
+      "explain": "let mut t = 0; for x in &v { t += x; }"
+    }
+  ]
+}

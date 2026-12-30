@@ -1,0 +1,38 @@
+{
+  "id": "rust-4-1",
+  "title": "Who owns it",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "One owner at a time",
+      "body": "A String has one owner. Assigning it to another name moves it, and the old name stops working.",
+      "code": "let a = String::from(\"hi\");\nlet b = a;\n// a can no longer be used",
+      "lang": "rust"
+    },
+    {
+      "type": "choice",
+      "prompt": "After let b = a; (a is a String), which works?",
+      "options": [
+        "println!(\"{}\", a);",
+        "a.push('x');",
+        "println!(\"{}\", b);",
+        "let c = a;"
+      ],
+      "answer": 2,
+      "explain": "The String moved to b."
+    },
+    {
+      "type": "choice",
+      "prompt": "How do you keep both usable?",
+      "options": [
+        "let b = a.clone();",
+        "let b = a;",
+        "let b = move a;",
+        "let a = b;"
+      ],
+      "answer": 0,
+      "explain": "clone makes a second copy."
+    }
+  ]
+}

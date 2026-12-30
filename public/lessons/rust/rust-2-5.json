@@ -1,0 +1,54 @@
+{
+  "id": "rust-2-5",
+  "title": "Boss: Variables",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let x = 5;\nlet x = x * 2;\nprintln!(\"{}\", x);",
+      "options": [
+        "10",
+        "5",
+        "Error",
+        "25"
+      ],
+      "answer": 0,
+      "explain": "A second let shadows the first x."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which keyword allows change?",
+      "options": [
+        "mut",
+        "var",
+        "change",
+        "dyn"
+      ],
+      "answer": 0,
+      "explain": "let mut."
+    },
+    {
+      "type": "choice",
+      "prompt": "What type is true?",
+      "options": [
+        "i32",
+        "&str",
+        "bool",
+        "f64"
+      ],
+      "answer": 2,
+      "explain": "true is a bool."
+    },
+    {
+      "type": "reorder",
+      "prompt": "Order the lines so it prints 3.",
+      "lines": [
+        "let mut c = 1;",
+        "c += 2;",
+        "println!(\"{}\", c);"
+      ],
+      "explain": "Declare, change, print."
+    }
+  ]
+}

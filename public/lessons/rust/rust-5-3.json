@@ -1,0 +1,45 @@
+{
+  "id": "rust-5-3",
+  "title": "Type bugs",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Fields and arms",
+      "body": "Every field must be set and every case covered."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "struct D { n: u32 }",
+        "let d = D { };",
+        "println!(\"{}\", d.n);"
+      ],
+      "bug": 1,
+      "explain": "The field n is not set."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "match x {",
+        "    1 -> println!(\"a\"),",
+        "    _ => println!(\"b\"),",
+        "}"
+      ],
+      "bug": 1,
+      "explain": "match arms use =>."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the line with the bug.",
+      "lines": [
+        "enum Dir { Up, Down }",
+        "let d = Dir::Left;"
+      ],
+      "bug": 1,
+      "explain": "Left is not a variant of Dir."
+    }
+  ]
+}

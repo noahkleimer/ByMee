@@ -1,0 +1,27 @@
+{
+  "id": "rust-3-4",
+  "title": "Countdown",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Count down from 3 with a while loop, then print \"Go\".",
+      "starter": "fn main() {\n    let mut n = 3;\n    \n}",
+      "requirements": [
+        {
+          "text": "Uses while",
+          "rule": "while\\s+"
+        },
+        {
+          "text": "Counts down",
+          "rule": "-=\\s*1|=\\s*n\\s*-\\s*1"
+        },
+        {
+          "text": "Prints Go",
+          "rule": "println!\\s*\\(\\s*\"Go"
+        }
+      ],
+      "explain": "while n > 0 { println!(\"{}\", n); n -= 1; }"
+    }
+  ]
+}

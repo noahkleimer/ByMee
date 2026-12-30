@@ -220,3 +220,64 @@ h1,h2,h3,h4,.h1,.h2,.h3,.h4,.display-xl,.display-l { font-family: var(--bm-font-
 .orb.chestorb { background:none; box-shadow:none; width:auto; height:auto; }
 
 .stop .lbl.done { visibility:hidden; }
+
+/* ---------- Courses and reminders ---------- */
+.learnhead { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+.learnhead .v3-hello { margin:0; }
+.remindcard { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:16px; margin-bottom:18px; border-color: var(--bm-accent-400); }
+.remindcard .h3 { display:block; margin:0; }
+.notifpreview { display:flex; gap:12px; align-items:center; padding:12px; border-radius:18px; background: var(--bm-ink-100); margin-bottom:12px; }
+.notifpreview img { border-radius:10px; }
+.notifpreview b, .notifpreview span { display:block; }
+.notifpreview b { color: var(--bm-ink-900); }
+.chance { margin-top:22px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
+.chance .ring { position:relative; width:136px; height:136px; flex:none; }
+.chance .ring svg { width:100%; height:100%; overflow:visible; }
+.chance .ring circle { fill:none; stroke-width:12; stroke-linecap:round; }
+.chance .ring .track { stroke: var(--bm-ink-100); }
+.chance .ring .val { stroke: var(--bm-success-500); filter: drop-shadow(0 0 6px rgba(43,212,107,.55)); }
+.chance .ring > div { position:absolute; inset:0; display:grid; place-items:center; }
+.chance .ring b { font-size:30px; color: var(--bm-ink-900); }
+.chance ul { list-style:none; padding:0; margin:8px 0 0; display:grid; gap:4px; }
+.chance li span { display:inline-block; width:22px; font-size:11px; }
+.chance li.up span { color: var(--bm-success-500); }
+.chance li.down span { color: var(--bm-danger-500); }
+
+/* ---------- Chest scene ---------- */
+.chestscene { text-align:center; display:flex; flex-direction:column; align-items:center; padding:16px; }
+.chestscene h2 { margin:0; color:inherit; }
+.chestwrap { position:relative; width:260px; height:228px; margin:34px auto 0; }
+.chestbtn { position:relative; z-index:2; border:0; background:none; padding:0; display:block; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.chestscene .chest-rays { z-index:0; }
+.tier-steel .chest-rays { filter:hue-rotate(180deg); }
+.tier-royal .chest-rays { filter:hue-rotate(225deg) saturate(1.3); }
+.chest-flash { position:fixed; inset:0; background:#FFF6D0; z-index:5; pointer-events:none; }
+.chargedots { min-height:62px; }
+.chargedots span { display:flex; gap:10px; justify-content:center; margin-bottom:6px; }
+.chargedots i { width:14px; height:14px; border-radius:50%; background:rgba(255,255,255,.22); }
+.chargedots i.on { background: var(--bm-accent-400); box-shadow:0 0 12px var(--bm-accent-400); }
+.chargedots p { font:700 18px var(--bm-font-display); margin:0; }
+.rewardrow { min-height:150px; margin:18px 0 14px; display:flex; gap:12px; justify-content:center; align-items:center; flex-wrap:wrap; position:relative; z-index:3; }
+.fountain { position:absolute; left:50%; top:96px; width:0; height:0; z-index:4; pointer-events:none; perspective:600px; }
+.fountain i { position:absolute; display:block; }
+.fountain .coin { border-radius:50%; background:radial-gradient(circle at 35% 30%, #FFF0A8, #FFC93C 55%, #D28A0A); border:2px solid #7A4604; }
+.fountain .gem { border-radius:3px; border:2px solid rgba(0,0,0,.35); }
+
+/* ---------- Momentum ---------- */
+.today { display:flex; align-items:center; gap:14px 18px; flex-wrap:wrap; padding:14px 16px; margin-bottom:18px; }
+.today b { color: var(--bm-ink-900); }
+.goalring { position:relative; display:inline-block; flex:none; }
+.goalring svg { width:100%; height:100%; }
+.goalring circle { fill:none; stroke-width:8; stroke-linecap:round; }
+.goalring .track { stroke:rgba(128,140,180,.22); }
+.goalring .val { stroke: var(--bm-accent-400); }
+.goalring b { position:absolute; inset:0; display:grid; place-items:center; font:700 15px var(--bm-font-display); }
+.league { display:flex; align-items:center; gap:10px; }
+.league .badge { width:30px; height:34px; clip-path:polygon(50% 0, 100% 18%, 92% 72%, 50% 100%, 8% 72%, 0 18%); }
+.league .lbar { height:8px; border-radius:99px; background: var(--bm-ink-100); overflow:hidden; margin:4px 0 2px; }
+.league .lbar i { display:block; height:100%; transform-origin:left; }
+.boostpill { display:inline-flex; gap:6px; align-items:center; flex:none; padding:6px 12px; border-radius:99px; background:#7B3FE4; color:#fff; font:700 14px var(--bm-font-display); box-shadow:0 3px 0 #4A1FA0; }
+.goalline { display:flex; align-items:center; gap:14px; position:relative; padding:12px 20px; border-radius:22px; background:rgba(0,0,0,.22); }
+.results .goalring b { color:#fff; }
+.boostbanner { display:flex; gap:10px; align-items:center; font:700 18px var(--bm-font-display); }
+.switch { flex:none; }

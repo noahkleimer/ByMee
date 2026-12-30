@@ -1,0 +1,31 @@
+{
+  "id": "rust-5-4",
+  "title": "Traffic light",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Make an enum Light with Red, Yellow and Green, then match on a value and print a message.",
+      "starter": "fn main() {\n    \n}",
+      "requirements": [
+        {
+          "text": "Declares enum Light",
+          "rule": "enum\\s+Light"
+        },
+        {
+          "text": "Has all three variants",
+          "rule": "Red[\\s\\S]*Yellow[\\s\\S]*Green"
+        },
+        {
+          "text": "Uses match",
+          "rule": "match\\s+"
+        },
+        {
+          "text": "Prints",
+          "rule": "println!"
+        }
+      ],
+      "explain": "enum plus a match with three arms."
+    }
+  ]
+}

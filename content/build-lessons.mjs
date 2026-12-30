@@ -1,6 +1,7 @@
 // Authoring source for the static lesson files. Run: node content/build-lessons.mjs
 // Writes public/lessons/<topic>/index.json and one JSON file per lesson: public/lessons/<topic>/<id>.json
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import rust from './rust.mjs';
 const choice = (prompt, right, wrongs, explain, why) => { const o = [...wrongs]; const at = prompt.length % (wrongs.length + 1); o.splice(at, 0, right); return { type: 'choice', prompt, options: o, answer: at, explain, ...(why ? { why: why } : {}) }; };
 const predict = (prompt, code, right, wrongs, explain) => { const o = [...wrongs]; const at = code.length % (wrongs.length + 1); o.splice(at, 0, right); return { type: 'predict', prompt, code, options: o, answer: at, explain }; };
 const fill = (prompt, before, after, tokens, answer, explain) => ({ type: 'fill', prompt, before, after, tokens, answer, explain });
@@ -288,7 +289,10 @@ const UNITS = [
    choice('What is $0?', 'The first argument', ['Zero', 'The result', 'A constant named zero'], '$0 is the first value passed to the closure.')]),
  ]],
 ];
-const dir = 'public/lessons/swift'; rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
-const units = UNITS.map(([title, theme, lessons], u) => ({ id: `swift-${u + 1}`, title, theme, nodes: lessons.map(([t, type, steps], i) => { const id = `swift-${u + 1}-${i + 1}`; writeFileSync(`${dir}/${id}.json`, JSON.stringify({ id, title: t, type, steps }, null, 2)); return { id, title: t, type }; }) }));
-writeFileSync(`${dir}/index.json`, JSON.stringify({ topic: 'Swift', units }, null, 2));
-console.log(units.length, 'units,', units.reduce((a, u) => a + u.nodes.length, 0), 'lesson files');
+const COURSES = { swift: ['Swift', UNITS], rust: ['Rust', rust({ choice, predict, fill, reorder, bug, write, project, concept })] };
+for (const [slug, [topic, list]] of Object.entries(COURSES)) {
+  const dir = `public/lessons/${slug}`; rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
+  const units = list.map(([title, theme, lessons], u) => ({ id: `${slug}-${u + 1}`, title, theme, nodes: lessons.map(([t, type, steps], i) => { const id = `${slug}-${u + 1}-${i + 1}`; writeFileSync(`${dir}/${id}.json`, JSON.stringify({ id, title: t, type, steps }, null, 2)); return { id, title: t, type }; }) }));
+  writeFileSync(`${dir}/index.json`, JSON.stringify({ topic, units }, null, 2));
+  console.log(topic, units.length, 'units,', units.reduce((a, u) => a + u.nodes.length, 0), 'lesson files');
+}

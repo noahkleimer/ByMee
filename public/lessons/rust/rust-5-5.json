@@ -1,0 +1,44 @@
+{
+  "id": "rust-5-5",
+  "title": "Boss: Types",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "enum C { A, B }\nlet x = C::B;\nmatch x {\n    C::A => println!(\"A\"),\n    C::B => println!(\"B\"),\n}",
+      "options": [
+        "A",
+        "C::B",
+        "Error",
+        "B"
+      ],
+      "answer": 3,
+      "explain": "x is C::B."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which adds methods to a struct?",
+      "options": [
+        "class",
+        "extend",
+        "def",
+        "impl"
+      ],
+      "answer": 3,
+      "explain": "impl blocks hold methods."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does Option hold?",
+      "options": [
+        "Always a value",
+        "Two values",
+        "Some value or None",
+        "Only errors"
+      ],
+      "answer": 2,
+      "explain": "Rust has no null."
+    }
+  ]
+}

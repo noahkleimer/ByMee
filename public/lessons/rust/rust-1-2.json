@@ -1,0 +1,40 @@
+{
+  "id": "rust-1-2",
+  "title": "Placeholders",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Fill the braces",
+      "body": "Each {} takes the next value after the text.",
+      "code": "let n = 3;\nprintln!(\"I have {} cats\", n);",
+      "lang": "rust"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let a = 4;\nprintln!(\"a is {}\", a);",
+      "options": [
+        "a is {}",
+        "a is a",
+        "a is 4",
+        "Error"
+      ],
+      "answer": 2,
+      "explain": "{} becomes the value of a."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "println!(\"{}-{}\", 1, 2);",
+      "options": [
+        "1-2",
+        "-1",
+        "12",
+        "{}-{}"
+      ],
+      "answer": 0,
+      "explain": "Each {} takes one value, in order."
+    }
+  ]
+}

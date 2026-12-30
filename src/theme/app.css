@@ -119,8 +119,6 @@
 .boDock { position:fixed; right:16px; bottom:24px; z-index:35; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
 @media (max-width:1023px) { .boDock { bottom: calc(var(--bm-tabbar) + 8px); } }
 @media (max-width:767px) { .speech { max-width: 80vw; } }
-.chestwrap { position:relative; width:200px; height:190px; margin:0 auto; }
-@media (max-width:767px) { .chestwrap { width:160px; height:152px; } }
 .rewardcard { width:120px; border-radius:16px; background: var(--bm-surface); color: var(--bm-ink-900); box-shadow: var(--bm-shadow-3); padding:12px; text-align:center; }
 .badge-tile { border-radius:16px; padding:16px; text-align:center; background: var(--bm-surface); border:1px solid var(--bm-ink-200); position:relative; overflow:hidden; }
 .badge-tile.locked { filter: grayscale(1); opacity:.55; }

@@ -1,13 +1,17 @@
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Burst, ChestArt } from '../components/Celebrate';
+import { Burst } from '../components/Celebrate';
+import { ChestArt, TIER_NAME } from '../components/ChestArt';
 import { Bo, teacherFor, TEACHERS } from '../brand/Bo';
 import { Asset, Icon } from '../components/Icon';
 import { EmptyState, Skeleton } from '../components/ui';
-import { useStore } from '../features/store';
+import { useStore, unitTier } from '../features/store';
 import { buildPath, type PathNode, type Unit } from '../features/generator';
 import { useReduce } from '../motion/hooks';
+import { TodayCard } from '../components/Momentum';
+import { ReminderCard } from '../features/retention/Reminders';
+import { CourseSwitch } from '../components/CourseSwitch';
 import { spring } from '../motion/motion';
 import { unitThemes, cx } from '../lib/util';
 
@@ -56,12 +60,13 @@ function Stop({ node, status, theme, stars, onGo, launching, fresh, unlocked }: 
 /** One unit's trail: stops placed on a wave, connected by a dotted line, Bo sitting beside the trail, chest at the end. */
 function UnitChest({ unit, ready }: { unit: Unit; ready: boolean }) {
   const s = useStore(); const reduce = useReduce(); const opened = s.unitChests.includes(unit.id);
-  const label = opened ? 'Unit chest, opened' : ready ? 'Open the unit chest' : 'Unit chest, locked until the unit is done';
+  const tier = unitTier(s.path.findIndex(u => u.id === unit.id), s.path.length);
+  const label = `${TIER_NAME[tier]}, ${opened ? 'opened' : ready ? 'open it' : 'locked until the unit is done'}`;
   return <motion.button className="orb chestorb" aria-label={label} aria-disabled={!ready || opened} onClick={() => { if (ready && !opened) s.openUnitChest(unit.id, unit.title); else if (!ready) s.toast('info', 'Finish every level in this unit to open the chest.'); }}
     animate={ready && !opened && !reduce ? { y: [0, -10, 0], rotate: [0, -6, 6, -4, 0] } : {}} transition={{ duration: 1.4, repeat: Infinity, repeatDelay: .6 }}
     style={{ filter: ready ? (opened ? 'saturate(.5) opacity(.7)' : 'drop-shadow(0 0 18px rgba(255,201,60,.8))') : 'grayscale(1) opacity(.5)', cursor: ready && !opened ? 'pointer' : 'default' }}>
     {ready && !opened && <span className="callout" style={{ ['--o1' as any]: '#FF9F1C' }}>Open!</span>}
-    <ChestArt open={opened} size={86} shine={ready && !opened} />
+    <ChestArt tier={tier} open={opened} size={108} shine={ready && !opened} />
   </motion.button>;
 }
 
@@ -112,7 +117,9 @@ export default function Learn() {
   const hi = s.user?.guest || !first ? 'Ready for a level?' : `Good ${hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}, ${first}.`;
   let idx = 0;
   return <motion.div animate={{ opacity: launching ? .3 : 1 }} transition={{ duration: .25 }}>
-    <h1 className="v3-hello">{hi}</h1>
+    <div className="learnhead"><h1 className="v3-hello">{hi}</h1><CourseSwitch /></div>
+    <ReminderCard />
+    <TodayCard />
     {cur && curU && <button className="card card-hover nextcard" style={{ width: '100%', textAlign: 'left', cursor: 'pointer' }} onClick={() => go(cur, 'current')} aria-label={`Continue with ${cur.title}`}>
       <span className="ic" style={{ background: unitThemes[curU.theme % 6][0], boxShadow: `0 4px 0 ${unitThemes[curU.theme % 6][1]}` }}><img src={`/assets/icons/${icon[cur.type]}.svg`} alt="" /></span>
       <span style={{ flex: 1, minWidth: 0 }}><span className="caption">Up next · {typeName[cur.type]}</span><b className="h3" style={{ display: 'block', margin: '2px 0 0' }}>{cur.title}</b><span className="body-s muted">About 5 minutes · free</span></span>

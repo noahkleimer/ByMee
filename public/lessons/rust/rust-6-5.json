@@ -1,0 +1,45 @@
+{
+  "id": "rust-6-5",
+  "title": "Boss: Final",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let v = vec![2, 4, 6];\nlet mut t = 0;\nfor x in &v {\n    t += x;\n}\nprintln!(\"{}\", t);",
+      "options": [
+        "12",
+        "6",
+        "246",
+        "3"
+      ],
+      "answer": 0,
+      "explain": "2 + 4 + 6."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let v = vec![1, 2, 3];\nprintln!(\"{}\", v.len());",
+      "options": [
+        "2",
+        "6",
+        "Error",
+        "3"
+      ],
+      "answer": 3,
+      "explain": "len counts the items."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does the ? operator do?",
+      "options": [
+        "Returns early on an error",
+        "Asks the user",
+        "Ignores errors",
+        "Makes a value optional"
+      ],
+      "answer": 0,
+      "explain": "? passes the error up."
+    }
+  ]
+}

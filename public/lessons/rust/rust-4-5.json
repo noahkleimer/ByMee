@@ -1,0 +1,44 @@
+{
+  "id": "rust-4-5",
+  "title": "Boss: Ownership",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let a = 5;\nlet b = a;\nprintln!(\"{} {}\", a, b);",
+      "options": [
+        "5",
+        "Error",
+        "5 5",
+        "0 5"
+      ],
+      "answer": 2,
+      "explain": "Numbers are copied, not moved."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does &mut give you?",
+      "options": [
+        "A reference you can change through",
+        "A copy",
+        "A new owner",
+        "A constant"
+      ],
+      "answer": 0,
+      "explain": "It is a mutable borrow."
+    },
+    {
+      "type": "choice",
+      "prompt": "When is a value dropped?",
+      "options": [
+        "When its owner goes out of scope",
+        "After every line",
+        "Never",
+        "When you print it"
+      ],
+      "answer": 0,
+      "explain": "Rust frees it automatically."
+    }
+  ]
+}

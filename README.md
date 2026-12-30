@@ -15,7 +15,7 @@ Routes: `/` landing, `/auth`, `/onboarding`, `/learn`, `/lesson/:id`, `/results`
 `netlify.toml` is included: build `npm run build`, publish `dist`, SPA redirect to `index.html`. Connect the repo in Netlify (or drag `dist/`) and set your site name/URL there.
 
 ## What is real and what is a stub
-- **Lessons are static files, one per lesson**, in `public/lessons/<topic>/<id>.json` plus `index.json` per topic (path). Netlify serves them; there is no server. Included: Swift (5 lessons). Edit or add them in `content/build-lessons.mjs`, then `node content/build-lessons.mjs`. Set `VITE_GENERATOR_URL` to use your own generation service instead (`POST /path`, `POST /node`). Step shapes: `src/features/generator/types.ts`; every step passes `validator.ts`.
+- **Lessons are static files, one per lesson**, in `public/lessons/<topic>/<id>.json` plus `index.json` per topic (path). Netlify serves them; there is no server. Included: Swift (60 levels) and Rust (30 levels). Edit or add them in `content/build-lessons.mjs`, then `node content/build-lessons.mjs`. Set `VITE_GENERATOR_URL` to use your own generation service instead (`POST /path`, `POST /node`). Step shapes: `src/features/generator/types.ts`; every step passes `validator.ts`.
 - **Auth** is local-only (Google/GitHub/email buttons are demo sign-ins). **Super** is a demo toggle; no Stripe. **Code sandbox** is not connected: write/project steps are checked by rules (regex) from the generator.
 - Progress persists in `localStorage` (`byme-v1`). Energy is computed from a stored timestamp (no background timer).
 
@@ -30,3 +30,10 @@ Reduced motion: OS setting or Settings → Reduce motion (System/On/Off) → `da
 
 ## Known gaps vs. the spec
 Illustrations are simple generated placeholders; hero photo/WebP backgrounds, Lottie logo export, sound effects, tilt cards, cursor trail, aurora, pull-to-refresh, long-press preview and the 4-width responsive audit/Lighthouse report are not done. Bug-step wavy underline appears only after a wrong answer (so it doesn't leak the answer). Wordmark in exported SVG lockups uses `<text>` (needs the font installed). Domain: not chosen.
+
+## Reminders and momentum
+
+- `src/features/retention/model.ts` estimates on the device how likely you are to come back tomorrow (open source of the app, levels, mistakes, streak, app errors) and plans at most one reminder a day, three days in a row, then stops.
+- Android app: local notifications, also when the app is closed. Website: only while ByMe is open in a tab (a closed website would need a push server).
+- Not collected: Wi-Fi networks, ringer mode, location. Nothing is sent anywhere.
+- Daily XP goal, 10-minute double-XP window (after a flawless level or a chest) and a weekly league based only on your own XP.

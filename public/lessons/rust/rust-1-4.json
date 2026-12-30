@@ -1,0 +1,23 @@
+{
+  "id": "rust-1-4",
+  "title": "Three lines",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Write a program that prints three lines.",
+      "starter": "fn main() {\n    \n}",
+      "requirements": [
+        {
+          "text": "Has a main function",
+          "rule": "fn\\s+main\\s*\\(\\s*\\)"
+        },
+        {
+          "text": "Uses println! three times",
+          "rule": "(println![\\s\\S]*){3}"
+        }
+      ],
+      "explain": "Three println! lines inside main."
+    }
+  ]
+}

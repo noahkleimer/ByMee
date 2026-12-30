@@ -14,6 +14,7 @@ import { useReduce } from '../motion/hooks';
 import { spring } from '../motion/motion';
 import { stepSlide } from '../motion/variants';
 import { Burst } from '../components/Celebrate';
+import { BoostPill } from '../components/Momentum';
 
 import { createContext, useContext } from 'react';
 const BoCtx = createContext<{ state: BoState; kind: TeacherKind }>({ state: 'idle', kind: 'penguin' });
@@ -50,7 +51,7 @@ export default function Lesson() {
     setTimeout(() => {
       setVerdict(v); setAttempts(a => a + 1); st.markSeen(promptOf(step));
       if (attempts === 0) setGraded(g => g + 1);
-      if (v.ok) { setCombo(c => attempts === 0 ? c + 1 : 0); if (attempts === 0) setFirstTry(f => f + 1); const gain = hintUsed ? 1 : 2; setXp(x => x + gain); st.addCorrect(); setBo(firstTry + 1 === graded + 1 && i === total - 1 ? 'proud' : 'happy'); reactSay(good[Math.floor(Math.random() * good.length)]); navigator.vibrate?.(20); }
+      if (v.ok) { setCombo(c => attempts === 0 ? c + 1 : 0); if (attempts === 0) setFirstTry(f => f + 1); const bonus = attempts === 0 && (combo + 1) % 5 === 0 ? 3 : 0; if (bonus) st.toast('reward', `${combo + 1} in a row: +${bonus} bonus XP`); const gain = (hintUsed ? 1 : 2) + bonus; setXp(x => x + gain); st.addCorrect(); setBo(firstTry + 1 === graded + 1 && i === total - 1 ? 'proud' : 'happy'); reactSay(good[Math.floor(Math.random() * good.length)]); navigator.vibrate?.(20); }
       else { setCombo(0); setBo('oops'); reactSay(bad[Math.floor(Math.random() * bad.length)]); navigator.vibrate?.([30, 40, 30]); if (attempts === 0) st.addMistake({ id: `${node.id}:${promptOf(step)}`, step, given: JSON.stringify(answer), at: Date.now() }); }
     }, reduce ? 0 : 400);
   };
@@ -59,7 +60,7 @@ export default function Lesson() {
     setDone(d => d + 1);
     if (i + 1 < total) { setI(i + 1); return; }
     const acc = graded ? firstTry / graded : 1; const res = st.completeNode(node.id, acc, xp + baseXp[node.type] + 5 * (acc >= 1 ? 3 : acc >= .8 ? 2 : 1));
-    nav('/results', { replace: true, state: { nodeId: node.id, title: node.title, accuracy: acc, xp: xp + baseXp[node.type] + 5 * res.stars, stars: res.stars, streakGrew: res.streakGrew, streak: useStore.getState().streak.count, ms: Date.now() - t0.current } });
+    nav('/results', { replace: true, state: { nodeId: node.id, title: node.title, accuracy: acc, xp: res.xp, boosted: res.boosted, goalReached: res.goalReached, boostStarted: res.boostStarted, stars: res.stars, streakGrew: res.streakGrew, streak: useStore.getState().streak.count, ms: Date.now() - t0.current } });
   };
 
   const showFeedback = !!verdict;
@@ -67,6 +68,7 @@ export default function Lesson() {
     <div className="lesson-top">
       <button className="btn-icon" aria-label="Close lesson" onClick={() => setLeave(true)}><Icon name="x" /></button>
       <div style={{ flex: 1 }}><Progress value={steps ? (done + (verdict?.ok ? .999 : 0)) / total : 0} label="Lesson progress" /></div>
+      <BoostPill />
     </div>
     <div className="lesson-stage"><div className="lesson-inner">
       {err && <div className="stack" style={{ alignItems: 'center', textAlign: 'center', paddingTop: 64 }}><Bo state="oops" kind={kind} size={120} /><h1 className="h2">We could not build this lesson yet.</h1><p className="muted">Try another topic or try again in a moment.</p><div className="row"><Button onClick={() => { setErr(false); buildNode(st.topic, node, st.profile, st.seen).then(setSteps).catch(() => setErr(true)); }}>Try again</Button><Button variant="secondary" to="/onboarding">Pick another topic</Button></div></div>}

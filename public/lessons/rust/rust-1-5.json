@@ -1,0 +1,54 @@
+{
+  "id": "rust-1-5",
+  "title": "Boss: Hello Rust",
+  "type": "boss",
+  "steps": [
+    {
+      "type": "choice",
+      "prompt": "Where does a Rust program start?",
+      "options": [
+        "In main",
+        "In the first line",
+        "In println",
+        "In start"
+      ],
+      "answer": 0,
+      "explain": "main is the entry point."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "println!(\"{}\", 10 - 4);",
+      "options": [
+        "10 - 4",
+        "14",
+        "104",
+        "6"
+      ],
+      "answer": 3,
+      "explain": "10 minus 4 is 6."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does the ! in println! mean?",
+      "options": [
+        "It is loud",
+        "It is a macro",
+        "It can fail",
+        "It is private"
+      ],
+      "answer": 1,
+      "explain": "Macros are called with a !."
+    },
+    {
+      "type": "reorder",
+      "prompt": "Order the program.",
+      "lines": [
+        "fn main() {",
+        "    println!(\"Hi\");",
+        "}"
+      ],
+      "explain": "Signature, body, closing brace."
+    }
+  ]
+}

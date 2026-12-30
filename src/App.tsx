@@ -6,6 +6,7 @@ import { useReduce } from './motion/hooks';
 import { Shell } from './components/Shell';
 import { Toasts } from './components/ui';
 import { ChestOverlay } from './components/Chest';
+import { ReminderEngine } from './features/retention/Reminders';
 import { FlyProvider } from './components/Fly';
 import { Mark, Wordmark } from './brand/Logo';
 import { claimable } from './features/quests';
@@ -62,7 +63,7 @@ export default function App() {
   const [splash, setSplash] = useState(true); const reduce = useReduce(); const loc = useLocation(); const motionMode = useStore(s => s.motion);
   return <MotionConfig reducedMotion={motionMode === 'on' ? 'always' : motionMode === 'off' ? 'never' : 'user'}><FlyProvider>
     <a href="#main" className="sr-only">Skip to content</a>
-    <Effects /><OfflineBanner /><ScrollBar />
+    <Effects /><ReminderEngine /><OfflineBanner /><ScrollBar />
     <AnimatePresence>{splash && <Splash key="splash" onDone={() => setSplash(false)} />}</AnimatePresence>
     <Routes>
       <Route path="/" element={<Landing />} />

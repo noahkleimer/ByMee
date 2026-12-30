@@ -1,0 +1,27 @@
+{
+  "id": "rust-4-4",
+  "title": "Borrow a word",
+  "type": "project",
+  "steps": [
+    {
+      "type": "project",
+      "prompt": "Write a function that takes &str and prints it, then call it.",
+      "starter": "fn show() {\n}\n\nfn main() {\n    \n}",
+      "requirements": [
+        {
+          "text": "Takes a reference",
+          "rule": "fn\\s+\\w+\\s*\\(\\s*\\w+\\s*:\\s*&"
+        },
+        {
+          "text": "Prints inside",
+          "rule": "println!"
+        },
+        {
+          "text": "Calls it from main",
+          "rule": "main[\\s\\S]*\\w+\\s*\\(\\s*[&\"]"
+        }
+      ],
+      "explain": "fn show(w: &str) { println!(\"{}\", w); } and show(\"hi\");"
+    }
+  ]
+}

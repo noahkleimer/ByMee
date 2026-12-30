@@ -1,0 +1,40 @@
+{
+  "id": "rust-3-1",
+  "title": "if and else",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Choose a path",
+      "body": "No brackets are needed around the condition, but braces are.",
+      "code": "let age = 15;\nif age >= 13 {\n    println!(\"Teen\");\n} else {\n    println!(\"Kid\");\n}",
+      "lang": "rust"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let x = 4;\nif x > 5 {\n    println!(\"big\");\n} else {\n    println!(\"small\");\n}",
+      "options": [
+        "small",
+        "big",
+        "Nothing",
+        "Error"
+      ],
+      "answer": 0,
+      "explain": "4 is not greater than 5."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let n = 3;\nlet w = if n % 2 == 0 { \"even\" } else { \"odd\" };\nprintln!(\"{}\", w);",
+      "options": [
+        "even",
+        "3",
+        "odd",
+        "Error"
+      ],
+      "answer": 2,
+      "explain": "if can produce a value."
+    }
+  ]
+}

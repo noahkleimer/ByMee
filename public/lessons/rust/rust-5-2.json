@@ -1,0 +1,39 @@
+{
+  "id": "rust-5-2",
+  "title": "match",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Cover every case",
+      "body": "match compares a value against patterns. _ catches everything else.",
+      "code": "let n = 2;\nmatch n {\n    1 => println!(\"one\"),\n    2 => println!(\"two\"),\n    _ => println!(\"many\"),\n}",
+      "lang": "rust"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let n = 9;\nmatch n {\n    1 => println!(\"one\"),\n    _ => println!(\"other\"),\n}",
+      "options": [
+        "other",
+        "one",
+        "9",
+        "Error"
+      ],
+      "answer": 0,
+      "explain": "_ matches the rest."
+    },
+    {
+      "type": "choice",
+      "prompt": "What must a match do?",
+      "options": [
+        "Have two arms",
+        "Cover every possible value",
+        "Return text",
+        "End with break"
+      ],
+      "answer": 1,
+      "explain": "match is exhaustive."
+    }
+  ]
+}

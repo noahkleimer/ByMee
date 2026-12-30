@@ -1,0 +1,39 @@
+{
+  "id": "rust-2-1",
+  "title": "let and mut",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Fixed unless you say mut",
+      "body": "let makes a value that cannot change. let mut makes one that can.",
+      "code": "let name = \"Ada\";\nlet mut score = 0;\nscore += 1;",
+      "lang": "rust"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which one can change?",
+      "options": [
+        "let x = 1;",
+        "let mut x = 1;",
+        "const X: i32 = 1;",
+        "let x: i32 = 1;"
+      ],
+      "answer": 1,
+      "explain": "Only mut bindings can change."
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let mut x = 4;\nx += 1;\nprintln!(\"{}\", x);",
+      "options": [
+        "4",
+        "5",
+        "41",
+        "Error"
+      ],
+      "answer": 1,
+      "explain": "x was mutable, so adding 1 works."
+    }
+  ]
+}

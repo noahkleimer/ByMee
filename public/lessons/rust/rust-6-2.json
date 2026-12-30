@@ -1,0 +1,39 @@
+{
+  "id": "rust-6-2",
+  "title": "Option and Result",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "No null, no surprise",
+      "body": "Option is Some or None. Result is Ok or Err. You have to handle both.",
+      "code": "let n: Option<i32> = Some(3);\nmatch n {\n    Some(x) => println!(\"{}\", x),\n    None => println!(\"nothing\"),\n}",
+      "lang": "rust"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "let a: Option<i32> = None;\nprintln!(\"{}\", a.unwrap_or(5));",
+      "options": [
+        "None",
+        "0",
+        "5",
+        "Error"
+      ],
+      "answer": 2,
+      "explain": "unwrap_or gives the default."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which means success?",
+      "options": [
+        "Ok",
+        "Err",
+        "None",
+        "Fail"
+      ],
+      "answer": 0,
+      "explain": "Result is Ok or Err."
+    }
+  ]
+}

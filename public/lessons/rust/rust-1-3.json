@@ -1,0 +1,45 @@
+{
+  "id": "rust-1-3",
+  "title": "Spot the typo",
+  "type": "bug",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "The compiler helps you",
+      "body": "Rust checks everything before it runs and points at the broken line."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "fn main() {",
+        "    println(\"Hi\");",
+        "}"
+      ],
+      "bug": 1,
+      "explain": "println is a macro, so it needs a !."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "println!(\"One\");",
+        "println!(\"Two\")",
+        "println!(\"Three\");"
+      ],
+      "bug": 1,
+      "explain": "The semicolon is missing."
+    },
+    {
+      "type": "bug",
+      "prompt": "Tap the broken line.",
+      "lines": [
+        "func main() {",
+        "    println!(\"Go\");",
+        "}"
+      ],
+      "bug": 0,
+      "explain": "Functions start with fn."
+    }
+  ]
+}

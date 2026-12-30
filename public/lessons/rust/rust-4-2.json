@@ -1,0 +1,40 @@
+{
+  "id": "rust-4-2",
+  "title": "Borrowing",
+  "type": "lesson",
+  "steps": [
+    {
+      "type": "concept",
+      "title": "Lend with &",
+      "body": "A reference lets a function read a value without taking it.",
+      "code": "fn len(s: &String) -> usize {\n    s.len()\n}\nlet name = String::from(\"Bo\");\nprintln!(\"{} {}\", len(&name), name);",
+      "lang": "rust"
+    },
+    {
+      "type": "predict",
+      "prompt": "What does this print?",
+      "code": "fn len(s: &String) -> usize {\n    s.len()\n}\nlet n = String::from(\"Bo\");\nprintln!(\"{} {}\", len(&n), n);",
+      "options": [
+        "Bo 2",
+        "2",
+        "2 Bo",
+        "Error"
+      ],
+      "answer": 2,
+      "explain": "n was only borrowed."
+    },
+    {
+      "type": "fill",
+      "prompt": "Borrow name instead of moving it.",
+      "before": "greet(",
+      "after": "name);",
+      "tokens": [
+        "&",
+        "*",
+        "!"
+      ],
+      "answer": "&",
+      "explain": "& makes a reference."
+    }
+  ]
+}
