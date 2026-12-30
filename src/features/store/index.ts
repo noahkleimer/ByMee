@@ -25,7 +25,7 @@ interface State {
   ret: RetentionLog;
   feed: FeedState;
   feedAnswer: (id: string, type: string, ok: boolean) => { gain: number; streakGrew: boolean };
-  feedSkip: (type: string) => void; toggleSave: (id: string) => void;
+  feedSkip: (type: string) => void; toggleLike: (id: string, type: string) => void;
   goal: number; boostUntil: number; weekXp: { week: string; xp: number; last: number };
   // actions
   logOpen: (via: Via) => void; logCrash: () => void; patchRet: (p: Partial<RetentionLog>) => void; setReminders: (v: RetentionLog['reminders']) => void;
@@ -102,7 +102,8 @@ export const useStore = create<State>()(persist((set, get) => ({
     return { gain, streakGrew };
   },
   feedSkip: type => set(s => ({ feed: { ...s.feed, taste: bump(s.feed.taste, type, -.2) } })),
-  toggleSave: id => set(s => ({ feed: { ...s.feed, saved: s.feed.saved.includes(id) ? s.feed.saved.filter(x => x !== id) : [id, ...s.feed.saved] } })),
+  toggleLike: (id, type) => set(s => { const on = !s.feed.liked.includes(id); // a like also means "more like this"
+    return { feed: { ...s.feed, liked: on ? [id, ...s.feed.liked] : s.feed.liked.filter(x => x !== id), taste: bump(s.feed.taste, type, on ? .3 : -.3) } }; }),
   goal: 20, boostUntil: 0, weekXp: { week: '', xp: 0, last: 0 },
   logOpen: via => set(s => ({ ret: { ...s.ret, opens: [...s.ret.opens, { at: Date.now(), via }].slice(-60) } })),
   logCrash: () => set(s => ({ ret: { ...s.ret, crashes: [...s.ret.crashes, Date.now()].slice(-20) } })),
@@ -171,5 +172,6 @@ export const useStore = create<State>()(persist((set, get) => ({
   dismissToast: id => set(s => ({ toasts: s.toasts.filter(t => t.id !== id) })),
 }), {
   name: 'byme-v2',
+  merge: (saved: any, current) => ({ ...current, ...saved, feed: { ...current.feed, ...saved?.feed, liked: saved?.feed?.liked ?? saved?.feed?.saved ?? [] } }),
   partialize: s => { const { toasts, pendingChest, ...rest } = s as any; return Object.fromEntries(Object.entries(rest).filter(([, v]) => typeof v !== 'function')); },
 }));

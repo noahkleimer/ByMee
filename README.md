@@ -33,10 +33,11 @@ Illustrations are simple generated placeholders; hero photo/WebP backgrounds, Lo
 
 ## The "For you" feed
 
-`/feed` is the home screen once you are set up (and one tap from the landing page, no questions first). Every exercise plays like a short video: the teacher's captions, the code typing itself, then your answer and the result. Swipe (or arrow keys) to the next one.
+`/feed` is the home screen once you are set up (and one tap from the landing page, no questions first). Every exercise plays like a short video: the teacher cracks a joke, the question and code appear, you answer, the teacher reacts and explains. Comedy skits sit between exercises. Swipe, scroll or use the arrow keys.
 
-- `src/features/feed.ts` picks the next card on the device: wrong answers return, types you flick past show up less, later units open as you answer correctly.
-- Five answered cards count as a practice day for the streak. A chest drops every 4 to 8 right answers. Double tap saves a card, one tap pauses.
+- `src/features/feed.ts` picks the next card on the device: wrong answers return, types you flick past show up less, types you like show up more, later units open as you answer correctly.
+- Five answered cards count as a practice day for the streak. A chest drops every 4 to 8 right answers. The heart or a double tap likes a clip (kept under "Liked"), one tap pauses. Likes stay on the device; there are no public like counts.
+- Jokes and skits: `src/features/feedHumor.ts`. Silly extra exercises: `content/feed-extras.mjs`. Swipe physics: `src/components/Pager.tsx`.
 - The cards come from `public/lessons/<course>/feed.json`, written by `content/build-lessons.mjs`. No video files are involved.
 
 ## Reminders and momentum

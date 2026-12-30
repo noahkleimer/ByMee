@@ -5,9 +5,9 @@ import type { Step } from './generator/types';
 export interface FeedCard { id: string; unit: number; unitTitle: string; theme: number; step: Step }
 export interface FeedState {
   cards: Record<string, { ok: number; bad: number; t: number }>; taste: Record<string, number>;
-  saved: string[]; correct: number; today: { day: string; n: number };
+  liked: string[]; correct: number; today: { day: string; n: number };
 }
-export const emptyFeed = (): FeedState => ({ cards: {}, taste: {}, saved: [], correct: 0, today: { day: '', n: 0 } });
+export const emptyFeed = (): FeedState => ({ cards: {}, taste: {}, liked: [], correct: 0, today: { day: '', n: 0 } });
 export const bump = (t: Record<string, number>, k: string, d: number) => ({ ...t, [k]: Math.max(-1, Math.min(1, (t[k] ?? 0) + d)) });
 
 export function nextCard(all: FeedCard[], f: FeedState, shown: string[], pathUnit: number, rand = Math.random): FeedCard {
