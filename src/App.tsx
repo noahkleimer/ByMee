@@ -10,13 +10,13 @@ import { ReminderEngine } from './features/retention/Reminders';
 import { FlyProvider } from './components/Fly';
 import { Mark, Wordmark } from './brand/Logo';
 import { claimable } from './features/quests';
-import Landing from './pages/Landing'; import Auth from './pages/Auth'; import Onboarding from './pages/Onboarding';
+import Feed from './pages/Feed'; import Landing from './pages/Landing'; import Auth from './pages/Auth'; import Onboarding from './pages/Onboarding';
 import Learn from './pages/Learn'; import Lesson from './pages/Lesson'; import Results from './pages/Results'; import Review from './pages/Review';
 import Quests from './pages/Quests'; import Profile from './pages/Profile'; import Settings from './pages/Settings'; import Shop from './pages/Shop';
 import Events from './pages/Events'; import NotFound from './pages/NotFound'; import DevComponents from './pages/DevComponents';
 import { Icon } from './components/Icon';
 
-const pageNames: Record<string, string> = { '/': 'Welcome', '/learn': 'Learn', '/quests': 'Quests', '/profile': 'Profile', '/shop': 'Shop', '/settings': 'Settings', '/super': 'Super', '/review': 'Review', '/events': 'Events', '/onboarding': 'Onboarding', '/auth': 'Sign in' };
+const pageNames: Record<string, string> = { '/': 'Welcome', '/learn': 'Learn', '/feed': 'Feed', '/quests': 'Quests', '/profile': 'Profile', '/shop': 'Shop', '/settings': 'Settings', '/super': 'Super', '/review': 'Review', '/events': 'Events', '/onboarding': 'Onboarding', '/auth': 'Sign in' };
 
 function Guard({ children }: { children: JSX.Element }) {
   const user = useStore(s => s.user), onboarded = useStore(s => s.onboarded);
@@ -24,6 +24,9 @@ function Guard({ children }: { children: JSX.Element }) {
   if (!onboarded) return <Navigate to="/onboarding" replace />;
   return children;
 }
+
+/** Like a feed app: once you are set up, ByMe opens straight into content. */
+function Home() { const ready = useStore(s => !!s.user && s.onboarded); return ready ? <Navigate to="/feed" replace /> : <Landing />; }
 
 /** Theme, motion attr, tab title (A8), favicon swap (A8), offline banner (F6.10), scroll progress (F5.34), splash (F6.1). */
 function Effects() {
@@ -66,7 +69,8 @@ export default function App() {
     <Effects /><ReminderEngine /><OfflineBanner /><ScrollBar />
     <AnimatePresence>{splash && <Splash key="splash" onDone={() => setSplash(false)} />}</AnimatePresence>
     <Routes>
-      <Route path="/" element={<Landing />} />
+      <Route path="/" element={<Home />} />
+      <Route path="/feed" element={<Guard><Feed /></Guard>} />
       <Route path="/auth" element={<Auth />} />
       <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/lesson/:nodeId" element={<Guard><Lesson /></Guard>} />

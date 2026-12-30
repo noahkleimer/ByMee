@@ -31,6 +31,14 @@ Reduced motion: OS setting or Settings → Reduce motion (System/On/Off) → `da
 ## Known gaps vs. the spec
 Illustrations are simple generated placeholders; hero photo/WebP backgrounds, Lottie logo export, sound effects, tilt cards, cursor trail, aurora, pull-to-refresh, long-press preview and the 4-width responsive audit/Lighthouse report are not done. Bug-step wavy underline appears only after a wrong answer (so it doesn't leak the answer). Wordmark in exported SVG lockups uses `<text>` (needs the font installed). Domain: not chosen.
 
+## The "For you" feed
+
+`/feed` is the home screen once you are set up (and one tap from the landing page, no questions first). Every exercise plays like a short video: the teacher's captions, the code typing itself, then your answer and the result. Swipe (or arrow keys) to the next one.
+
+- `src/features/feed.ts` picks the next card on the device: wrong answers return, types you flick past show up less, later units open as you answer correctly.
+- Five answered cards count as a practice day for the streak. A chest drops every 4 to 8 right answers. Double tap saves a card, one tap pauses.
+- The cards come from `public/lessons/<course>/feed.json`, written by `content/build-lessons.mjs`. No video files are involved.
+
 ## Reminders and momentum
 
 - `src/features/retention/model.ts` estimates on the device how likely you are to come back tomorrow (open source of the app, levels, mistakes, streak, app errors) and plans at most one reminder a day, three days in a row, then stops.

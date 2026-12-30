@@ -12,7 +12,7 @@ import { dayKey, fmtMs } from '../lib/util';
 import { questList } from '../features/quests';
 
 const links = [
-  { to: '/learn', label: 'Learn', icon: 'home' }, { to: '/quests', label: 'Quests', icon: 'target' },
+  { to: '/feed', label: 'Feed', icon: 'play' }, { to: '/learn', label: 'Learn', icon: 'home' }, { to: '/quests', label: 'Quests', icon: 'target' },
   { to: '/profile', label: 'Profile', icon: 'user' }, { to: '/shop', label: 'Shop', icon: 'bag' },
 ];
 
@@ -51,7 +51,7 @@ export function SideNav() {
   </nav>;
 }
 
-function TabBar() {
+export function TabBar() {
   const [hidden, setHidden] = useState(false); const last = useRef(0);
   useEffect(() => { const f = () => { const y = scrollY; if (y > 80 && y > last.current + 4) setHidden(true); else if (y < last.current - 4) setHidden(false); last.current = y; }; addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f); }, []);
   return <motion.nav className="tabbar" aria-label="Main" animate={{ y: hidden ? '100%' : 0 }} transition={{ duration: hidden ? .24 : .2 }}>
@@ -61,7 +61,7 @@ function TabBar() {
 }
 
 const titles: Record<string, string> = { '/learn': 'Learn', '/quests': 'Quests', '/profile': 'Profile', '/shop': 'Shop', '/settings': 'Settings', '/super': 'Super', '/review': 'Review', '/events': 'Events' };
-const order = ['/learn', '/quests', '/profile', '/shop'];
+const order = ['/feed', '/learn', '/quests', '/profile', '/shop'];
 
 /** BoDock: Bo sits bottom-right, click for a random tip (D4). Bo never gives answers. */
 export function BoDock() {

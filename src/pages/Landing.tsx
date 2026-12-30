@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { buildPath } from '../features/generator';
 import { Mark } from '../brand/Logo';
 import { Bo, TEACHERS, TEACHER_ORDER } from '../brand/Bo';
 import { Button, Segmented } from '../components/ui';
@@ -31,6 +32,9 @@ export default function Landing() {
   const [course, setCourse] = useState('Swift');
   const user = useStore(s => s.user); const reduce = useReduce();
   const cta = user ? { to: '/learn', label: 'Continue learning' } : { to: '/auth', label: 'Get started' };
+  const nav = useNavigate();
+  // No questions first: guest, Swift, straight into the feed.
+  const instant = async () => { const s = useStore.getState(); s.signIn('', true); s.setPath('Swift', await buildPath('Swift', {}), {}); nav('/feed'); };
   return <div style={{ background: 'var(--bm-canvas)', minHeight: '100vh' }}>
     <div className="container">
       <header className="l3-nav">
@@ -43,8 +47,8 @@ export default function Landing() {
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={spring.gentle}>Learn <em>Swift</em> or <em>Rust</em>,<br />one level at a time.</motion.h1>
           <motion.p initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring.gentle, delay: .1 }}>Ninety short levels take you from your first print to closures in Swift and ownership in Rust. Free, in your browser, no setup.</motion.p>
           <motion.div className="cta" initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring.gentle, delay: .2 }}>
-            <Button lg block to={cta.to}>{cta.label}</Button>
-            {!user && <Button lg block variant="secondary" to="/auth">I already have an account</Button>}
+            {user ? <Button lg block to={cta.to}>{cta.label}</Button> : <Button lg block onClick={instant}>Start swiping</Button>}
+            {!user && <Button lg block variant="secondary" to="/auth">Set up my path or sign in</Button>}
           </motion.div>
         </div>
         <div className="l3-stage" aria-hidden>
@@ -78,7 +82,7 @@ export default function Landing() {
 
     <section className="l3-final"><div className="container">
       <Reveal><Bo state="celebrating" size={120} /><h2 className="h2" style={{ fontSize: 40, lineHeight: '46px', margin: '16px 0 24px' }}>Your first level takes five minutes.</h2>
-        <div style={{ maxWidth: 320, margin: '0 auto' }}><Button lg block to={cta.to}>{cta.label}</Button></div></Reveal>
+        <div style={{ maxWidth: 320, margin: '0 auto' }}>{user ? <Button lg block to={cta.to}>{cta.label}</Button> : <Button lg block onClick={instant}>Start swiping</Button>}</div></Reveal>
     </div></section>
 
     <footer className="container l3-foot">

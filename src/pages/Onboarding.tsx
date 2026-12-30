@@ -35,7 +35,7 @@ export default function Onboarding() {
     try { const units = await buildPath(topic.trim(), ans); unitsRef.current = units; const n = units.reduce((a, u) => a + u.nodes.length, 0); let i = 0; const id = setInterval(() => { i++; setBuilt(i); if (i >= n) { clearInterval(id); setTimeout(() => { setPhase('done'); }, 600); } }, reduce ? 10 : 160); }
     catch { setPhase('fail'); }
   };
-  const open = () => { setPath(topic.trim(), unitsRef.current, ans); nav('/learn'); };
+  const open = () => { setPath(topic.trim(), unitsRef.current, ans); nav('/feed'); };
   const x = reduce ? 0 : 40;
   return <div className="auth-wrap" style={{ alignItems: 'start', paddingTop: 32 }}><Blobs />
     <div className="card" style={{ width: '100%', maxWidth: 640, position: 'relative', zIndex: 1, padding: 32, minHeight: 560 }}>
@@ -60,7 +60,7 @@ export default function Onboarding() {
           <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center', gap: 10 }} aria-hidden>{Array.from({ length: Math.min(built, 15) }).map((_, i) => <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={spring.bouncy} style={{ width: 20, height: 20, borderRadius: '50%', background: unitThemes[Math.floor(i / 5) % 6][0] }} />)}</div></motion.div>}
         {phase === 'done' && <motion.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="stack" style={{ alignItems: 'center', textAlign: 'center' }}>
           <Bo state="celebrating" size={160} /><h1 className="h2">Your path is ready.</h1><p className="muted">Built around {topic.trim()}, in short sessions.</p>
-          <motion.div initial={{ scale: .8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring.bouncy}><Button variant="accent" lg onClick={open}><Icon name="sparkle" size={20} /> Open my path</Button></motion.div></motion.div>}
+          <motion.div initial={{ scale: .8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring.bouncy}><Button variant="accent" lg onClick={open}><Icon name="sparkle" size={20} /> Start swiping</Button></motion.div></motion.div>}
         {phase === 'fail' && <motion.div key="fail" className="stack" style={{ alignItems: 'center', textAlign: 'center' }}><Bo state="oops" size={160} /><h1 className="h2">We could not build this lesson yet.</h1><p className="muted">Try another topic or try again in a moment.</p>
           <div className="row"><Button onClick={generate}>Try again</Button><Button variant="secondary" onClick={() => setPhase('ask')}>Pick another topic</Button></div></motion.div>}
       </AnimatePresence></div></div>;

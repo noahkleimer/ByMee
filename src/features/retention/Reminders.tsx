@@ -48,7 +48,7 @@ export function ReminderCard() {
   const finished = Object.keys(s.stars).length; const today = dayKey();
   const ui = Math.max(0, s.path.findIndex(u => u.nodes.some(n => !(n.id in s.stars))));
   const kind = teacherFor(ui); const hour = usualHour(s.ret.hours);
-  const ask = s.ret.reminders === 'ask' && finished > 0 && supported;
+  const ask = s.ret.reminders === 'ask' && (finished > 0 || s.feed.correct >= 5) && supported;
   const hint = s.ret.reminders === 'off' && s.ret.hintDay !== today && new Date().getHours() >= hour ? topMotivation(s) : null;
   if (!ask && !hint) return null;
   return <motion.div className="card remindcard" initial={{ opacity: 0, y: -24, scale: .92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={spring.bouncy}>

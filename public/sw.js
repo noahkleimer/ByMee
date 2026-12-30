@@ -5,6 +5,6 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     if (list[0]) { list[0].postMessage({ type: 'byme-notification' }); return list[0].focus(); }
-    return self.clients.openWindow('/learn?via=notification');
+    return self.clients.openWindow('/feed?via=notification');
   }));
 });

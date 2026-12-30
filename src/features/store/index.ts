@@ -4,6 +4,7 @@ import type { Unit, LearnerProfile, Step } from '../generator/types';
 import { dayKey } from '../../lib/util';
 import type { ChestTier } from '../../components/ChestArt';
 import { BOOST_MS } from '../momentum';
+import { bump, emptyFeed, type FeedState } from '../feed';
 import { emptyLog, type RetentionLog, type Via } from '../retention/model';
 
 export const ENERGY_MAX = 5, ENERGY_REFILL_MS = 20 * 60 * 1000;
@@ -22,6 +23,9 @@ interface State {
   weekNodes: number; week: string; eventClaims: string[]; owned: string[]; equipped: string | null; achievements: string[]; accuracy: number[];
   toasts: Toast[]; pendingChest: null | { reason: string; rewards: Reward[]; tier: ChestTier };
   ret: RetentionLog;
+  feed: FeedState;
+  feedAnswer: (id: string, type: string, ok: boolean) => { gain: number; streakGrew: boolean };
+  feedSkip: (type: string) => void; toggleSave: (id: string) => void;
   goal: number; boostUntil: number; weekXp: { week: string; xp: number; last: number };
   // actions
   logOpen: (via: Via) => void; logCrash: () => void; patchRet: (p: Partial<RetentionLog>) => void; setReminders: (v: RetentionLog['reminders']) => void;
@@ -51,6 +55,21 @@ export const weekKey = () => { const d = new Date(); d.setDate(d.getDate() - ((d
 const freshDaily = () => ({ day: dayKey(), nodes: 0, xp: 0, correct: 0, claimed: [] as string[] });
 const daysBetween = (a: string, b: string) => Math.round((new Date(b).getTime() - new Date(a).getTime()) / 864e5);
 
+/** A practice day extends the streak; one missed day is covered by a freeze. */
+function bumpStreak(st: State['streak'], today: string) {
+  let { count, last, freezes, best } = st; let grew = false;
+  if (last !== today) {
+    const gap = last ? daysBetween(last, today) : 1;
+    if (!last || gap === 1) count += 1;
+    else if (gap === 2 && freezes > 0) { count += 1; freezes -= 1; }
+    else count = 1;
+    grew = true; last = today; best = Math.max(best, count);
+  }
+  return { count, last, freezes, best, grew };
+}
+/** Answered cards that make a day count, the same as finishing a level. */
+export const FEED_DAY = 5;
+
 export const useStore = create<State>()(persist((set, get) => ({
   user: null, theme: 'dark', motion: 'system', speech: true, sound: false, bo: true,
   topic: '', profile: {}, onboarded: false, path: [], stars: {}, seen: {}, mistakes: [],
@@ -59,6 +78,31 @@ export const useStore = create<State>()(persist((set, get) => ({
   eventClaims: [], owned: [], equipped: null, achievements: [], accuracy: [], toasts: [], pendingChest: null, unitChests: [],
 
   ret: emptyLog(),
+  feed: emptyFeed(),
+  feedAnswer: (id, type, ok) => {
+    const s = get(); const today = dayKey();
+    const daily = s.daily.day === today ? s.daily : freshDaily();
+    const wk = s.weekXp.week === weekKey() ? s.weekXp : { week: weekKey(), xp: 0, last: s.weekXp.xp };
+    const gain = ok ? (s.boostUntil > Date.now() ? 2 : 1) : 0;
+    const n = (s.feed.today.day === today ? s.feed.today.n : 0) + 1;
+    const c = s.feed.cards[id] ?? { ok: 0, bad: 0, t: 0 };
+    let streakPatch: Partial<State> = {}; let streakGrew = false;
+    if (n === FEED_DAY) {
+      const { grew, ...streak } = bumpStreak(s.streak, today); streakGrew = grew;
+      streakPatch = { streak, days: { ...s.days, [today]: (s.days[today] ?? 0) + 1 }, ret: { ...s.ret, hours: [...s.ret.hours, new Date().getHours()].slice(-30) } };
+    }
+    set({
+      ...streakPatch, xp: s.xp + gain,
+      daily: { ...daily, xp: daily.xp + gain, correct: daily.correct + (ok ? 1 : 0) }, week: s.week || weekKey(), weekXp: { ...wk, xp: wk.xp + gain },
+      feed: { ...s.feed, correct: s.feed.correct + (ok ? 1 : 0), today: { day: today, n },
+        cards: { ...s.feed.cards, [id]: { ok: c.ok + (ok ? 1 : 0), bad: c.bad + (ok ? 0 : 1), t: Date.now() } }, taste: bump(s.feed.taste, type, .15) },
+    });
+    if (daily.xp < s.goal && daily.xp + gain >= s.goal) get().toast('reward', 'Daily goal reached.');
+    if (streakGrew && streakPatch.streak!.count % 5 === 0) get().openChest(`${streakPatch.streak!.count}-day streak`, 'royal');
+    return { gain, streakGrew };
+  },
+  feedSkip: type => set(s => ({ feed: { ...s.feed, taste: bump(s.feed.taste, type, -.2) } })),
+  toggleSave: id => set(s => ({ feed: { ...s.feed, saved: s.feed.saved.includes(id) ? s.feed.saved.filter(x => x !== id) : [id, ...s.feed.saved] } })),
   goal: 20, boostUntil: 0, weekXp: { week: '', xp: 0, last: 0 },
   logOpen: via => set(s => ({ ret: { ...s.ret, opens: [...s.ret.opens, { at: Date.now(), via }].slice(-60) } })),
   logCrash: () => set(s => ({ ret: { ...s.ret, crashes: [...s.ret.crashes, Date.now()].slice(-20) } })),
@@ -92,19 +136,12 @@ export const useStore = create<State>()(persist((set, get) => ({
     const boostStarted = !boosted && stars === 3; // a flawless level opens a double-XP window
     const goalReached = daily.xp < s.goal && daily.xp + xpGain >= s.goal;
     const wk = s.weekXp.week === weekKey() ? s.weekXp : { week: weekKey(), xp: 0, last: s.weekXp.xp };
-    let { count, last, freezes, best } = s.streak; let grew = false;
-    if (last !== today) {
-      const gap = last ? daysBetween(last, today) : 1;
-      if (!last || gap === 1) count += 1;
-      else if (gap === 2 && freezes > 0) { count += 1; freezes -= 1; }
-      else count = 1;
-      grew = true; last = today; best = Math.max(best, count);
-    }
+    const { grew, ...streak } = bumpStreak(s.streak, today); const { count } = streak;
     const ach = new Set(s.achievements); ach.add('first-node'); if (stars === 3) ach.add('perfect'); if (count >= 3) ach.add('streak-3'); if (count >= 7) ach.add('streak-7');
     set({
       stars: { ...s.stars, [id]: Math.max(s.stars[id] ?? 0, stars) }, xp: s.xp + xpGain,
       daily: { ...daily, nodes: daily.nodes + 1, xp: daily.xp + xpGain }, weekNodes: (s.week === weekKey() ? s.weekNodes : 0) + 1, week: weekKey(),
-      days: { ...s.days, [today]: (s.days[today] ?? 0) + 1 }, streak: { count, last, freezes, best },
+      days: { ...s.days, [today]: (s.days[today] ?? 0) + 1 }, streak,
       accuracy: [...s.accuracy, Math.round(accuracy * 100)].slice(-12), achievements: [...ach],
       weekXp: { ...wk, xp: wk.xp + xpGain }, boostUntil: boostStarted ? Date.now() + BOOST_MS : s.boostUntil,
       ret: { ...s.ret, hours: [...s.ret.hours, new Date().getHours()].slice(-30) },

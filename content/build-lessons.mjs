@@ -293,6 +293,9 @@ const COURSES = { swift: ['Swift', UNITS], rust: ['Rust', rust({ choice, predict
 for (const [slug, [topic, list]] of Object.entries(COURSES)) {
   const dir = `public/lessons/${slug}`; rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
   const units = list.map(([title, theme, lessons], u) => ({ id: `${slug}-${u + 1}`, title, theme, nodes: lessons.map(([t, type, steps], i) => { const id = `${slug}-${u + 1}-${i + 1}`; writeFileSync(`${dir}/${id}.json`, JSON.stringify({ id, title: t, type, steps }, null, 2)); return { id, title: t, type }; }) }));
+  // Every tap-sized step of the course in one file, for the swipe feed.
+  const feed = list.flatMap(([unitTitle, theme, lessons], unit) => lessons.flatMap(([, , steps], i) => steps.map((step, k) => ({ id: `${slug}-${unit + 1}-${i + 1}-${k}`, unit, unitTitle, theme, step })).filter(c => ['concept', 'choice', 'predict', 'fill', 'bug'].includes(c.step.type))));
+  writeFileSync(`${dir}/feed.json`, JSON.stringify(feed));
   writeFileSync(`${dir}/index.json`, JSON.stringify({ topic, units }, null, 2));
   console.log(topic, units.length, 'units,', units.reduce((a, u) => a + u.nodes.length, 0), 'lesson files');
 }

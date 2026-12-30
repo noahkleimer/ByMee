@@ -21,7 +21,7 @@ export default function Settings() {
       <Row title="Reduce motion" sub="System follows your device. On removes loops and movement."><Segmented id="motion" value={s.motion} onChange={v => s.set({ motion: v })} options={[{ value: 'system', label: 'System' }, { value: 'on', label: 'On' }, { value: 'off', label: 'Off' }]} /></Row></Sec>
     <Sec title="Learning"><Row title="Show Bo" sub="Bo reacts to your answers. Bo never gives answers."><Switch label="Show Bo" checked={s.bo} onChange={v => s.set({ bo: v })} /></Row>
       <Row title="Mascot speech" sub="When off, Bo still reacts visually."><Switch label="Mascot speech" checked={s.speech} onChange={v => s.set({ speech: v })} /></Row>
-      <Row title="Sound effects" sub="Off by default."><Switch label="Sound effects" checked={s.sound} onChange={v => s.set({ sound: v })} /></Row>
+      <Row title="Sound and voice" sub="Off by default. Reads feed clips aloud."><Switch label="Sound effects" checked={s.sound} onChange={v => s.set({ sound: v })} /></Row>
       <Row title="Daily goal" sub="XP you want to earn each day."><Segmented id="goal" value={String(s.goal)} onChange={v => s.set({ goal: Number(v) })} options={GOALS.map(g => ({ value: String(g), label: `${g} XP` }))} /></Row>
       <Row title="Course" sub="Your progress in each course is kept."><CourseSwitch /></Row>
       <Row title="Content source" sub="Where lessons come from."><span className="chip">{providerName}</span></Row></Sec>

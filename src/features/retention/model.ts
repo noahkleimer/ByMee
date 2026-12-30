@@ -64,7 +64,7 @@ function message(s: Snapshot, at: Date, last: boolean) {
   const gap = s.streak.last ? daysBetween(s.streak.last, dayKey(at)) : 99;
   const n = s.streak.count;
   if (last) return { title: `${who}: last reminder for now`, body: 'Your path stays saved. Come back whenever you like.' };
-  if (n > 0 && gap === 1) return { title: `${who}: your ${n}-day streak ends at midnight`, body: 'One short level keeps it going.' };
+  if (n > 0 && gap === 1) return { title: `${who}: your ${n}-day streak ends at midnight`, body: 'One level or five cards keeps it going.' };
   if (n > 0 && gap === 2 && s.streak.freezes > 0) return { title: `${who}: a freeze saved your streak`, body: `Practise today to keep your ${n} days.` };
   const left = unit ? unit.nodes.filter(x => !(x.id in s.stars)).length : 0;
   if (unit && left > 0 && left <= 2) return { title: `${who}: ${left} level${left === 1 ? '' : 's'} left in ${unit.title}`, body: 'Finish the unit and open its chest.' };
